@@ -32,7 +32,7 @@ footer{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-
 #kats button{flex:none;border-radius:99px;font-size:13px;display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 11px}#kats i{width:10px;height:10px;border-radius:50%;background:var(--f)}#kats small{color:var(--leise)}
 #kats button[aria-pressed=true]{background:#e8ecf4;color:#0b1120;border-color:#e8ecf4}#kats button[aria-pressed=true] small{color:#44506b}
 .z{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}#anzahl{margin-left:auto;color:var(--leise);font-size:13px}#stand{color:var(--leise);font-size:12px}
-#ebenen{position:absolute;left:14px;bottom:100%;margin-bottom:8px;padding:12px 14px;display:grid;gap:10px}
+#ebenen{z-index:5;background:#101a30!important;position:absolute;left:14px;bottom:100%;margin-bottom:8px;padding:12px 14px;display:grid;gap:10px}
 #dichte{display:block;width:100%;height:34px;margin-top:6px}#zeit{display:block;width:100%;accent-color:var(--akzent);margin:0;height:22px}
 .skala{position:relative;height:16px;font-size:11px;color:var(--leise)}.skala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 #hinweis{position:fixed;left:50%;bottom:calc(var(--fuss,200px) + 8px);transform:translateX(-50%);background:#e8ecf4;color:#0b1120;border-radius:8px;padding:8px 14px;z-index:10;max-width:90vw}#hinweis:empty{display:none}
@@ -67,6 +67,7 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px}#zuruec
 <label><input type="checkbox" id="nurVideo"> <span data-t="nurVideo"></span></label>
 <label><input type="checkbox" id="reiche" checked> <span data-t="reiche"></span></label>
 <label><input type="checkbox" id="wege" checked> <span data-t="wege"></span></label>
+<label><input type="checkbox" id="nacht"> <span data-t="nacht"></span></label>
 <select id="ebene"><option value=""></option><option value="bevoelkerung"></option><option value="wirtschaft"></option><option value="co2"></option><option value="strom"></option></select>
 </div>
 <div id="kats" role="group"></div>
@@ -260,14 +261,14 @@ de:{appKurz:'App & Teilen',installieren:'Als App installieren',datei:'Als Datei 
 quellen:'Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
 teilen:'Diesen Eintrag teilen',play:'▶ Zeitreise',pause:'❚❚ Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'alle Daten (Wikidata)',nurVideo:'nur mit Video',reiche:'Historische Reiche',wege:'Feldzüge',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
 ereignisse:'Einträge',von:'von',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',ytSuchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',zu:'Schließen',zeitleiste:'Zeitleiste',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
-ohneEbene:'Länderdaten: aus',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
+ohneEbene:'Länderdaten: aus',nacht:'Nachtlichter (heute, NASA)',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 ios:'Auf dem iPhone: unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.',browser:'Im Menü des Browsers „App installieren“ oder „Zum Startbildschirm“ wählen.'},
 en:{appKurz:'App & Share',installieren:'Install as app',datei:'Download as a file',appTeilen:'Share ChronoGlobe',offline:'The installed app also opens without internet. Videos and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
 quellen:'Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
 teilen:'Share this entry',play:'▶ Time travel',pause:'❚❚ Pause',jahre:'years',alleZeiten:'all times',mehr:'all data (Wikidata)',nurVideo:'with video only',reiche:'Historical realms',wege:'Campaigns',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
 ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',ytSuchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',zu:'Close',zeitleiste:'Timeline',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
-ohneEbene:'Country data: off',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
+ohneEbene:'Country data: off',nacht:'Night lights (today, NASA)',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
 epochen:['Early civilisations','Antiquity','Middle Ages','Early modern period','Industrial age','20th century','Present day'],
 ios:'On iPhone: tap “Share” at the bottom, then “Add to Home Screen”.',browser:'Choose “Install app” or “Add to Home screen” in your browser menu.'}};
 const t=k=>TEXTE[L][k];
@@ -438,6 +439,7 @@ $('play').onclick=()=>{if(lauf)return stopp();if(+$('zeit').value>=1000)$('zeit'
  lauf=setInterval(()=>{gehe(3);const d=gezeigt[gezeigt.length-1];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);if(+$('zeit').value>=1000)stopp()},450)};
 $('zeit').oninput=()=>{stopp();if(offen)schliessen();neu()};
 $('reiche').onchange=$('wege').onchange=$('ebene').onchange=()=>grenzen(offen?offen.jahr:jahrVon(+$('zeit').value));
+$('nacht').onchange=()=>globe.globeImageUrl($('nacht').checked?'ebenen/nacht.jpg':BILD);
 $('fenster').onchange=$('nurVideo').onchange=$('mehr').onchange=neu;
 $('ebenenAuf').onclick=()=>{$('ebenen').hidden=!$('ebenen').hidden;$('ebenenAuf').setAttribute('aria-expanded',!$('ebenen').hidden)};
 for(const j of [-3000,1,1000,1500,1800,1900,2000]){const s=document.createElement('span');s.dataset.jahr=j;s.style.left=reglerVon(j)/10+'%';if(j==-3000)s.style.transform='none';$('skala').append(s)}
