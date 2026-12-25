@@ -15,12 +15,12 @@ en = {p[0]: p[1:] for p in (l.split(";", 3) for l in (root/"src/ereignisse_en.cs
 for d in daten:
     d["en"] = dict(zip(("name", "thema", "text"), en[d["name"]]))
 daten.sort(key=lambda d: d["jahr"])
-js = "const t=require(process.argv[1]+'/topojson-client');const w=require(process.argv[1]+'/world-atlas/countries-110m.json');console.log(JSON.stringify(t.feature(w,w.objects.countries).features))"
+js = "const t=require(process.argv[1]+'/topojson-client');const w=require(process.argv[1]+'/world-atlas/countries-110m.json');const c=require(process.argv[1]+'/i18n-iso-countries');c.registerLocale(require(process.argv[1]+'/i18n-iso-countries/langs/de.json'));console.log(JSON.stringify(t.feature(w,w.objects.countries).features.map(f=>{const i=c.numericToAlpha3(f.id);f.properties={en:f.properties.name,de:(i&&c.getName(i,'de'))||f.properties.name,iso:i||null};return f})))"
 laender = subprocess.check_output(["node", "-e", js, str(nm)], text=True).strip()
 bild = "data:image/jpeg;base64," + base64.b64encode((nm/"three-globe/example/img/earth-blue-marble.jpg").read_bytes()).decode()
 lib = (nm/"globe.gl/dist/globe.gl.min.js").read_text().replace("</script", "<\\/script")
 html = (root/"src/app.html").read_text(encoding="utf-8")
-for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*REICHE*/", (root/"src/reiche_de.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*BILD*/", bild), ("/*LIB*/", lib)):
+for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", (root/"src/reiche_de.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*BILD*/", bild), ("/*LIB*/", lib)):
     html = html.replace(k, v, 1)
 (root/"index.html").write_text(html, encoding="utf-8")
 print(len(daten), "Ereignisse,", sum(bool(d["video"]) for d in daten), "mit Video")

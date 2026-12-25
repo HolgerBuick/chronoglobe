@@ -42,3 +42,10 @@ Neu erzeugen: `npm ci && python3 grenzen.py`.
 ## Sprachen
 
 Deutsch und Englisch, umschaltbar in der App oder per `?lang=en`. Englische Texte: `src/ereignisse_en.csv`.
+
+## Länderdaten und Feldzüge
+
+`python3 daten.py` holt Bevölkerung, BIP pro Kopf, CO₂ und Strom pro Kopf nach `ebenen/`
+([Our World in Data](https://github.com/owid/co2-data), [energy-data](https://github.com/owid/energy-data), CC BY 4.0; BIP aus dem Maddison-Projekt)
+und die Welttemperatur ([NASA GISTEMP](https://github.com/datasets/global-temp)).
+Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
