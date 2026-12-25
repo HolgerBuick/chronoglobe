@@ -31,3 +31,10 @@ Sie gehören ihren jeweiligen Urhebern.
 Verwendet: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), Erdtextur aus
 [three-globe](https://github.com/vasturiano/three-globe), Ländergrenzen aus
 [world-atlas](https://github.com/topojson/world-atlas) (Natural Earth).
+
+## Historische Grenzen
+
+`grenzen/` stammt aus [historical-basemaps](https://github.com/aourednik/historical-basemaps)
+von André Ourednik und Mitwirkenden und steht wie das Original unter GPL-3.0 (`grenzen/LICENSE`).
+Die Daten sind vereinfacht und teils ins Deutsche übersetzt (`src/reiche_de.json`).
+Neu erzeugen: `npm ci && python3 grenzen.py`.

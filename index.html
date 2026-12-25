@@ -26,7 +26,8 @@ footer{position:fixed;left:0;right:0;bottom:0;padding:8px 14px calc(12px + env(s
 #hinweis{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);background:#e8ecf4;color:#0b1120;border-radius:8px;padding:8px 14px;z-index:9;max-width:90vw}#hinweis:empty{display:none}
 #listeAuf{display:none}@media(max-width:360px){.breit{display:none}}@media(min-width:1000px){#kats{flex-wrap:wrap}}
 @media(max-width:700px){#listeAuf{display:inline-block}#liste{display:none;left:10px;right:10px;width:auto}body.mitListe #liste{display:block}
-aside{top:auto;bottom:178px;right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 260px)}.z{gap:8px;font-size:13px}.z label span{display:none}}
+aside{top:auto;bottom:178px;right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 260px)}.z{gap:8px;font-size:13px}.z label span,#stand{display:none}}
+#stand{color:#8896b3;font-size:12px}
 </style></head><body>
 <div id="globe"></div>
 <header><div><h1>ChronoGlobe</h1><div id="jahr"></div></div><nav><button id="listeAuf" aria-expanded="false">☰ Liste</button><button id="appAuf" aria-expanded="false">⤓ App<span class="breit"> &amp; Teilen</span></button></nav></header>
@@ -34,6 +35,7 @@ aside{top:auto;bottom:178px;right:10px;width:calc(100vw - 20px);max-height:calc(
 <button id="installieren">Als App installieren</button>
 <a class="knopf" href="index.html" download="ChronoGlobe.html">Als Datei herunterladen</a>
 <button id="teilen">ChronoGlobe teilen</button>
+<p>Historische Grenzen: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (<a href="grenzen/LICENSE">GPL-3.0</a>), vereinfacht. Sie sind nur Näherungen.</p>
 <p>Die installierte App öffnet auch ohne Internet. Videos brauchen immer eine Verbindung.</p>
 </div>
 <div id="liste"></div>
@@ -41,7 +43,7 @@ aside{top:auto;bottom:178px;right:10px;width:calc(100vw - 20px);max-height:calc(
 <div id="hinweis" role="status"></div>
 <footer>
 <div id="kats" role="group" aria-label="Kategorien"></div>
-<div class="z"><button id="play">▶ Zeitreise</button><label><span>Zeitfenster </span><select id="fenster"><option value="50">± 50 Jahre</option><option value="250" selected>± 250 Jahre</option><option value="1000">± 1000 Jahre</option><option value="9999">alle Zeiten</option></select></label><label><input type="checkbox" id="nurVideo"> mit Video</label><span id="anzahl"></span></div>
+<div class="z"><button id="play">▶ Zeitreise</button><label><span>Zeitfenster </span><select id="fenster"><option value="50">± 50 Jahre</option><option value="250" selected>± 250 Jahre</option><option value="1000">± 1000 Jahre</option><option value="9999">alle Zeiten</option></select></label><label><input type="checkbox" id="nurVideo"> mit Video</label><label><input type="checkbox" id="reiche" checked> Reiche</label><span id="stand"></span><span id="anzahl"></span></div>
 <input type="range" id="zeit" min="0" max="1000" aria-label="Zeitleiste"><div class="skala" id="skala"></div>
 </footer>
 <script>// Version 2.46.2 globe.gl - https://github.com/vasturiano/globe.gl
@@ -77,13 +79,35 @@ const KATS={macht:['Macht & Krieg','#ff5a36'],freiheit:['Freiheit & Rechte','#ff
 const slug=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let kat='alle', offen=null;
 const globe=new Globe($('globe')).globeImageUrl(BILD).backgroundColor('#070b14')
- .polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonAltitude(.003)
+ .polygonsTransitionDuration(0).polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonAltitude(.003)
  .pointLat('lat').pointLng('lon').pointColor(d=>KATS[d.kat][1]).pointAltitude(.012).pointRadius(.55)
  .pointLabel(d=>`<b>${d.name}</b><br>${fmt(d.jahr)}`).onPointClick(zeige);
 globe.pointOfView({lat:40,lng:20,altitude:2});
 addEventListener('resize',()=>globe.width(innerWidth).height(innerHeight));
+// Historische Grenzen: der letzte Kartenstand, der nicht nach dem gewählten Jahr liegt
+let jahre, karte=null, laden=0; const cache={};
+const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},65%,55%,${a})`};
+const hole=u=>fetch(u).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
+async function grenzen(j){
+ const nr=++laden;
+ try{
+  if(!$('reiche').checked)throw 0;
+  jahre=jahre||await hole('grenzen/jahre.json');
+  const stand=jahre.filter(x=>x<=j).pop()??jahre[0];
+  const f=cache[stand]||(cache[stand]=await hole(`grenzen/${stand}.json`));
+  if(nr!==laden)return;
+  $('stand').textContent=`Grenzen: ${fmt(stand)}`;
+  if(karte===stand)return; karte=stand;
+  globe.polygonsData(f).polygonCapColor(p=>farbe(p.properties.s,.38)).polygonStrokeColor(()=>'rgba(255,255,255,.35)')
+   .polygonLabel(p=>`<b>${p.properties.n}</b>${p.properties.s!==p.properties.n?`<br>${p.properties.s}`:''}`);
+ }catch(e){
+  // abgeschaltet, ohne Netz oder als lokale Datei: heutige Grenzen
+  if(nr!==laden)return; karte=null; $('stand').textContent=$('reiche').checked?'Grenzen: heute':'';
+  globe.polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonLabel(()=>'');
+ }
+}
 function zeige(d){
- stopp(); offen=d; history.replaceState(null,'','#'+slug(d.name)); $('menue').hidden=true; document.body.classList.remove('mitListe'); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:1.4},900);
+ stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+slug(d.name)); $('menue').hidden=true; document.body.classList.remove('mitListe'); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:1.4},900);
  $('titel').textContent=d.name; $('info').textContent=`${fmt(d.jahr)} · ${KATS[d.kat][0]} · ${d.thema}`; $('text').textContent=d.text;
  const suche='https://www.youtube.com/results?search_query='+encodeURIComponent(d.name+' Doku');
  // Aus einer lokalen Datei verweigert YouTube das Einbetten
@@ -94,20 +118,21 @@ function zeige(d){
   :`<iframe src="https://www.youtube-nocookie.com/embed/${d.video}" title="${d.name}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
  document.querySelector('aside').style.display='block';
 }
-function schliessen(){document.querySelector('aside').style.display='none';$('video').innerHTML='';offen=null;history.replaceState(null,'',location.pathname+location.search)}
+function schliessen(){document.querySelector('aside').style.display='none';$('video').innerHTML='';offen=null;history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
 $('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){schliessen();$('menue').hidden=true}});
 function neu(){
  const j=jahrVon(+$('zeit').value), f=+$('fenster').value;
  const s=DATEN.filter(d=>(f==9999||Math.abs(d.jahr-j)<=f)&&(kat=='alle'||d.kat==kat)&&(!$('nurVideo').checked||d.video));
  $('jahr').textContent=fmt(j||1); $('anzahl').textContent=`${s.length} ${s.length==1?'Ereignis':'Ereignisse'}`;
  globe.pointsData(s);
+ if(!offen)grenzen(j);
  $('liste').replaceChildren(...s.map(d=>{const b=document.createElement('button');b.textContent=`${fmt(d.jahr)} · ${d.name}`;b.style.setProperty('--f',KATS[d.kat][1]);b.onclick=()=>zeige(d);return b}));
 }
 let lauf;
 function stopp(){clearInterval(lauf);lauf=null;$('play').textContent='▶ Zeitreise'}
 $('play').onclick=()=>{if(lauf)return stopp();if(+$('zeit').value>=1000)$('zeit').value=0;$('play').textContent='❚❚ Pause';
  lauf=setInterval(()=>{$('zeit').value=+$('zeit').value+3;neu();const s=globe.pointsData();if(s.length){const d=s[s.length-1];globe.pointOfView({lat:d.lat,lng:d.lon},600)}if(+$('zeit').value>=1000)stopp()},220)};
-$('zeit').oninput=()=>{stopp();neu()};$('fenster').onchange=$('nurVideo').onchange=neu;
+$('zeit').oninput=()=>{stopp();if(offen)schliessen();neu()};$('reiche').onchange=()=>grenzen(offen?offen.jahr:jahrVon(+$('zeit').value));$('fenster').onchange=$('nurVideo').onchange=neu;
 for(const j of [-3000,1,1000,1500,1800,1900,2000]){const s=document.createElement('span');s.textContent=fmt(j);s.style.left=reglerVon(j)/10+'%';if(j==2000)s.style.transform='translateX(-100%)';if(j==-3000)s.style.transform='none';$('skala').append(s)}
 for(const [k,[name,farbe]] of [['alle',['Alles','#e8ecf4']],...Object.entries(KATS)]){
  const b=document.createElement('button'),i=document.createElement('i');b.style.setProperty('--f',farbe);b.setAttribute('aria-pressed',k=='alle');b.append(i,name);
