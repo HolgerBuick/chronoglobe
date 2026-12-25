@@ -2,7 +2,6 @@
 import json, pathlib, re, shutil, subprocess, tarfile, tempfile, urllib.request
 root = pathlib.Path(__file__).parent; ziel = root/"grenzen"; ziel.mkdir(exist_ok=True)
 COMMIT = "master"
-de = json.loads((root/"src/reiche_de.json").read_text(encoding="utf-8"))
 def ringe(poly):
     """Außenring im Uhrzeigersinn, Löcher dagegen; zu flache Ringe weg (sonst füllt globe.gl den ganzen Globus)."""
     aus = []
@@ -37,7 +36,7 @@ with tempfile.TemporaryDirectory() as tmp:
             polys = [p for p in map(ringe, polys) if p]
             if not polys: continue
             n = x["properties"]["NAME"].strip(); s = (x["properties"].get("SUBJECTO") or n).strip()
-            features.append({"type": "Feature", "properties": {"n": de.get(n, n), "s": de.get(s, s)}, "geometry": {"type": "MultiPolygon", "coordinates": polys}})
+            features.append({"type": "Feature", "properties": {"n": n, "s": s}, "geometry": {"type": "MultiPolygon", "coordinates": polys}})
         aus.write_text(json.dumps(features, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         jahre.append(jahr)
 (ziel/"jahre.json").write_text(json.dumps(sorted(jahre)))

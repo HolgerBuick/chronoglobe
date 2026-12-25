@@ -36,5 +36,9 @@ Verwendet: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), Erdtextur a
 
 `grenzen/` stammt aus [historical-basemaps](https://github.com/aourednik/historical-basemaps)
 von André Ourednik und Mitwirkenden und steht wie das Original unter GPL-3.0 (`grenzen/LICENSE`).
-Die Daten sind vereinfacht und teils ins Deutsche übersetzt (`src/reiche_de.json`).
+Die Daten sind vereinfacht; deutsche Namen stehen in `src/reiche_de.json`.
 Neu erzeugen: `npm ci && python3 grenzen.py`.
+
+## Sprachen
+
+Deutsch und Englisch, umschaltbar in der App oder per `?lang=en`. Englische Texte: `src/ereignisse_en.csv`.
