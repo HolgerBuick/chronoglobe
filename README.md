@@ -50,7 +50,12 @@ Deutsch und Englisch, umschaltbar in der App oder per `?lang=en`. Englische Text
 und die Welttemperatur ([NASA GISTEMP](https://github.com/datasets/global-temp)).
 Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
-## Schlachten
+## Daten von Wikidata
 
-`python3 schlachten.py` holt Schlachten und Belagerungen mit Ort und Jahr von Wikidata (CC0) nach `schlachten/alle.json`.
-Die Zuordnung zu den eigenen Ereignissen steht in `src/schlacht_ids.json`.
+Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die App rund 55.000 Einträge von [Wikidata](https://www.wikidata.org) (CC0): Schlachten, Revolutionen, Naturkatastrophen, Expeditionen, Bauwerke, Städte, Erfindungsorte wie Universitäten und Sternwarten, Olympische Spiele und die Geburtsorte bekannter Menschen.
+
+- `python3 wikidata.py` holt sie nach `punkte/<kategorie>.json`. Welche Arten geholt werden und wie bekannt ein Eintrag sein muss, steht oben im Skript.
+- `python3 schlachten.py` holt Beteiligte und Opferzahlen der Schlachten.
+- Auf dem Globus erscheinen die bekanntesten Einträge des gewählten Zeitraums, gerecht auf die Kategorien verteilt. Die Suche findet alle.
+- Einleitung und Bild kommen beim Anklicken direkt von Wikipedia.
+- Die Daten sind nicht geprüft: Jahre und Orte können bei Wikidata falsch oder nur ungefähr sein.

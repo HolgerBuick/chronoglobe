@@ -4,53 +4,78 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="ChronoGlobe"><meta property="og:description" content="Weltgeschichte auf dem Globus, mit Videos."><meta property="og:image" content="https://holgerbuick.github.io/chronoglobe/icon-512.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#070b14;color:#e8ecf4;font:15px/1.4 system-ui,sans-serif;overflow:hidden}
-#globe{position:fixed;inset:0}
-header{position:fixed;top:calc(12px + env(safe-area-inset-top));left:18px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}h1{margin:0;font-size:20px}#jahr{font-size:38px;font-weight:700;color:#ffb347;line-height:1.15}
-nav{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
-button,select,.knopf{font:inherit;background:#1a2540;color:inherit;border:1px solid #33456a;border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;min-height:38px}
-#liste{position:fixed;left:18px;top:170px;bottom:178px;width:260px;overflow:auto;z-index:4}
-#liste button{display:block;width:100%;text-align:left;background:#111a2ce6;border-color:#26344f;border-left:5px solid var(--f);margin-bottom:5px}
-#liste button:hover{border-color:#ffb347;border-left-color:var(--f)}
-aside{position:fixed;right:14px;top:66px;width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 250px);overflow:auto;background:#111a2cf7;border:1px solid #26344f;border-radius:12px;padding:14px;display:none;z-index:5}
-aside h2{margin:0 40px 4px 0;font-size:18px}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}a{color:#ffb347}
-#zu{position:absolute;right:8px;top:8px;background:none;border:0;font-size:22px}
-#menue{position:fixed;right:14px;top:62px;z-index:7;background:#111a2cf7;border:1px solid #33456a;border-radius:12px;padding:12px;display:grid;gap:8px;width:min(300px,calc(100vw - 28px))}
-#menue[hidden]{display:none}#menue .knopf{text-align:center}#menue p{margin:0;font-size:13px;color:#aab6d0}
-footer{position:fixed;left:0;right:0;bottom:0;padding:8px 14px calc(12px + env(safe-area-inset-bottom));background:#0b1120f2;border-top:1px solid #26344f;z-index:6}
-.z{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}#zeit{width:100%;accent-color:#ffb347;margin:4px 0 0;height:26px}
+:root{--glas:#101a30e0;--rand:#2b3b5e;--leise:#93a3c4;--akzent:#ffb347}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#060a13;color:#e8ecf4;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#globe{position:fixed;inset:0}[hidden]{display:none!important}a{color:var(--akzent)}
+button,select,input[type=search],.knopf{font:inherit;color:inherit;background:#1a2642;border:1px solid var(--rand);border-radius:10px;padding:7px 12px;min-height:38px;text-decoration:none}
+button,select,.knopf{cursor:pointer}button:hover,select:hover,.knopf:hover{border-color:var(--akzent)}
+.glas{background:var(--glas);border:1px solid var(--rand);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 40px #0008}
+header{position:fixed;z-index:8;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:grid;grid-template-columns:300px 1fr auto;gap:12px;align-items:start;pointer-events:none}
+header>*{pointer-events:auto}
+#marke{pointer-events:none;text-shadow:0 1px 8px #000}h1{margin:0;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--leise)}
+#jahr{font-size:44px;font-weight:800;color:var(--akzent);line-height:1.05;font-variant-numeric:tabular-nums}#epoche{font-size:14px;font-weight:600}#klima{font-size:12px;color:var(--leise)}
+#legende{display:grid;grid-template-columns:auto auto;column-gap:8px;width:190px;font-size:11px;margin-top:6px}#legende b{grid-column:1/3;font-size:12px}#legende i{grid-column:1/3;height:8px;border-radius:4px;background:linear-gradient(90deg,#3b2a6b,#2b6f9e,#2fae7b,#f4e04d)}#legende span:last-child{text-align:right}
+#suche{justify-self:center;width:min(440px,100%);position:relative}#frage{width:100%;border-radius:99px;padding:8px 18px;background:var(--glas)}
+#treffer{position:absolute;left:0;right:0;top:44px;max-height:55vh;overflow:auto;padding:6px}
+.eintrag{display:flex;gap:9px;width:100%;text-align:left;align-items:baseline;background:none;border-color:transparent;border-radius:8px;padding:5px 8px;min-height:0}
+.eintrag i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--f)}.eintrag b{flex:none;font-weight:600;font-size:12px;color:var(--leise);min-width:4.6em}.eintrag span{flex:1}.eintrag em{color:var(--akzent);font-style:normal}
+nav{display:flex;gap:8px}
+#liste{position:fixed;z-index:4;left:14px;top:176px;bottom:var(--fuss,200px);width:300px;overflow:auto;padding:6px}
+aside{position:fixed;z-index:7;right:14px;top:66px;width:min(430px,calc(100vw - 28px));max-height:calc(100% - 78px - var(--fuss,200px));overflow:auto;padding:16px}
+aside h2{margin:0 36px 6px 0;font-size:21px;line-height:1.25}#zu{position:absolute;right:8px;top:8px;background:none;border:0;font-size:24px}
+#info{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}#info span{border:1px solid var(--rand);border-radius:99px;padding:2px 10px}
+#bild{width:100%;max-height:230px;object-fit:cover;border-radius:10px;margin-top:12px}#auszug{color:#c6d0e6;font-size:14px}#quelle,#cc{display:block;color:var(--leise);font-size:12px}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+#menue{position:fixed;right:14px;top:62px;z-index:9;padding:12px;display:grid;gap:8px;width:min(320px,calc(100vw - 28px));max-height:70vh;overflow:auto}#menue .knopf{text-align:center}#menue p{margin:0;font-size:12px;color:var(--leise)}
+footer{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:10px 14px 6px}
 #kats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
-#kats button{flex:none;border-radius:99px;font-size:14px;display:flex;align-items:center;gap:6px}#kats i{width:10px;height:10px;border-radius:50%;background:var(--f)}
-#kats button[aria-pressed=true]{background:#e8ecf4;color:#0b1120;border-color:#e8ecf4}
-.skala{position:relative;height:16px;font-size:11px;color:#8896b3}.skala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-#hinweis{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);background:#e8ecf4;color:#0b1120;border-radius:8px;padding:8px 14px;z-index:9;max-width:90vw}#hinweis:empty{display:none}
-#listeAuf{display:none}@media(max-width:420px){.breit{display:none}}@media(min-width:1000px){#kats{flex-wrap:wrap}}
-@media(max-width:700px){#listeAuf{display:inline-block}#liste{display:none;left:10px;right:10px;width:auto}body.mitListe #liste{display:block}
-aside{top:auto;bottom:178px;right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 260px)}.z{gap:8px;font-size:13px}.z label span:not(.t),#stand{display:none}}
-#stand{color:#8896b3;font-size:12px}#klima{font-size:12px;color:#aab6d0;text-shadow:0 0 4px #000}
-#legende{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:8px;width:180px;font-size:11px;margin-top:4px;text-shadow:0 0 4px #000}#legende[hidden]{display:none}#legende b{grid-column:1/3;font-size:12px}#legende i{grid-column:1/3;height:8px;border-radius:4px;background:linear-gradient(90deg,#3b2a6b,#2b6f9e,#2fae7b,#f4e04d)}#legende span:last-child{text-align:right}
+#kats button{flex:none;border-radius:99px;font-size:13px;display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 11px}#kats i{width:10px;height:10px;border-radius:50%;background:var(--f)}#kats small{color:var(--leise)}
+#kats button[aria-pressed=true]{background:#e8ecf4;color:#0b1120;border-color:#e8ecf4}#kats button[aria-pressed=true] small{color:#44506b}
+.z{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}#anzahl{margin-left:auto;color:var(--leise);font-size:13px}#stand{color:var(--leise);font-size:12px}
+#ebenen{position:absolute;left:14px;bottom:100%;margin-bottom:8px;padding:12px 14px;display:grid;gap:10px}
+#dichte{display:block;width:100%;height:34px;margin-top:6px}#zeit{display:block;width:100%;accent-color:var(--akzent);margin:0;height:22px}
+.skala{position:relative;height:16px;font-size:11px;color:var(--leise)}.skala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#hinweis{position:fixed;left:50%;bottom:calc(var(--fuss,200px) + 8px);transform:translateX(-50%);background:#e8ecf4;color:#0b1120;border-radius:8px;padding:8px 14px;z-index:10;max-width:90vw}#hinweis:empty{display:none}
+#listeAuf{display:none}
+@media(min-width:701px){#kats{flex-wrap:wrap;overflow:visible}}
+@media(max-width:1000px){header{grid-template-columns:1fr auto}#suche{grid-column:1/3;grid-row:2;justify-self:stretch;width:auto}#marke{grid-row:1}nav{grid-row:1;grid-column:2}#liste{top:200px}}
+@media(max-width:700px){#listeAuf{display:inline-block}#liste{display:none;left:8px;right:8px;width:auto;top:146px;z-index:7}body.mitListe #liste{display:block}
+header{left:10px;right:10px;gap:6px}#jahr{font-size:32px}h1{font-size:11px}.breit{display:none}#marke{position:relative}#klima,#legende{position:relative;top:46px}
+aside{top:auto;bottom:calc(var(--fuss,200px) + 4px);right:8px;width:calc(100vw - 16px);max-height:calc(100dvh - var(--fuss,200px) - 130px)}
+footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px}#zurueck,#vor{display:none}.z .breit,#stand{display:none}#anzahl{width:100%;font-size:12px}#dichte{height:22px}}
 </style></head><body>
 <div id="globe"></div>
-<header><div><h1>ChronoGlobe</h1><div id="jahr"></div><div id="klima"></div><div id="legende" hidden><b></b><i></i><span></span><span></span></div></div><nav><button id="sprache"></button><button id="listeAuf" aria-expanded="false">☰ Liste</button><button id="appAuf" aria-expanded="false">⤓ App<span class="breit"> &amp; Teilen</span></button></nav></header>
-<div id="menue" hidden>
-<button id="installieren">Als App installieren</button>
-<a class="knopf" href="index.html" download="ChronoGlobe.html">Als Datei herunterladen</a>
-<button id="teilen">ChronoGlobe teilen</button>
-<p>Historische Grenzen: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (<a href="grenzen/LICENSE">GPL-3.0</a>), vereinfacht. Sie sind nur Näherungen.</p>
-<p>Die installierte App öffnet auch ohne Internet. Videos brauchen immer eine Verbindung.</p>
-<p id="datenquellen"></p>
+<header>
+<div id="marke"><h1>ChronoGlobe</h1><div id="jahr"></div><div id="epoche"></div><div id="klima"></div><div id="legende" hidden><b></b><i></i><span></span><span></span></div></div>
+<div id="suche"><input type="search" id="frage" autocomplete="off"><div id="treffer" class="glas" hidden></div></div>
+<nav><button id="sprache"></button><button id="listeAuf" aria-expanded="false">☰</button><button id="appAuf" aria-expanded="false">⤓ <span class="breit" data-t="appKurz"></span></button></nav>
+</header>
+<div id="menue" class="glas" hidden>
+<button id="installieren" data-t="installieren"></button>
+<a class="knopf" href="index.html" download="ChronoGlobe.html" data-t="datei"></a>
+<button id="teilen" data-t="appTeilen"></button>
+<p data-t="offline"></p>
+<p data-t="quellen"></p>
+<p><a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (<a href="grenzen/LICENSE">GPL-3.0</a>)</p>
 </div>
-<div id="liste"></div>
-<aside><button id="zu" aria-label="Schließen">×</button><h2 id="titel"></h2><div id="info"></div><p id="text"></p><div id="fakten"></div><div id="video"></div><p><button id="teilenEreignis">Dieses Ereignis teilen</button></p><small id="quelle"></small></aside>
+<div id="liste" class="glas"></div>
+<aside class="glas" hidden><button id="zu">×</button><h2 id="titel"></h2><div id="info"></div><img id="bild" alt="" hidden><p id="text"></p><p id="auszug"></p><small id="cc"></small><div id="fakten"></div><div id="video"></div><p><button id="teilenEreignis" data-t="teilen"></button></p><small id="quelle"></small></aside>
 <div id="hinweis" role="status"></div>
-<footer>
-<div id="kats" role="group" aria-label="Kategorien"></div>
-<div class="z"><button id="play">▶ Zeitreise</button><label><span data-t="fenster"></span> <select id="fenster"><option value="50">± 50 Jahre</option><option value="250" selected>± 250 Jahre</option><option value="1000">± 1000 Jahre</option><option value="9999">alle Zeiten</option></select></label><label><input type="checkbox" id="nurVideo"> <span class="t" data-t="nurVideo"></span></label><label><input type="checkbox" id="reiche" checked> <span class="t" data-t="reiche"></span></label><label><input type="checkbox" id="wege" checked> <span class="t" data-t="wege"></span></label><label><input type="checkbox" id="mehr" checked> <span class="t" data-t="mehr"></span></label><select id="ebene"><option value=""></option><option value="bevoelkerung"></option><option value="wirtschaft"></option><option value="co2"></option><option value="strom"></option></select><span id="stand"></span><span id="anzahl"></span></div>
-<input type="range" id="zeit" min="0" max="1000" aria-label="Zeitleiste"><div class="skala" id="skala"></div>
+<footer class="glas">
+<div id="ebenen" class="glas" hidden>
+<label><input type="checkbox" id="mehr" checked> <span data-t="mehr"></span></label>
+<label><input type="checkbox" id="nurVideo"> <span data-t="nurVideo"></span></label>
+<label><input type="checkbox" id="reiche" checked> <span data-t="reiche"></span></label>
+<label><input type="checkbox" id="wege" checked> <span data-t="wege"></span></label>
+<select id="ebene"><option value=""></option><option value="bevoelkerung"></option><option value="wirtschaft"></option><option value="co2"></option><option value="strom"></option></select>
+</div>
+<div id="kats" role="group"></div>
+<div class="z"><button id="zurueck">‹</button><button id="play"></button><button id="vor">›</button><select id="fenster"><option value="10">10</option><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="1000">1000</option><option value="9999"></option></select><button id="ebenenAuf" aria-expanded="false">◧ <span data-t="ebenen"></span></button><span id="stand"></span><span id="anzahl"></span></div>
+<canvas id="dichte"></canvas><input type="range" id="zeit" min="0" max="1000"><div class="skala" id="skala"></div>
 </footer>
 <script>/*LIB*/</script>
 <script>
-const DATEN=/*DATEN*/, LAENDER=/*LAENDER*/, REICHE_DE=/*REICHE*/, FELDZUEGE=/*FELDZUEGE*/, BILD="/*BILD*/";
+const DATEN=/*DATEN*/, LAENDER=/*LAENDER*/, FELDZUEGE=/*FELDZUEGE*/, REICHE_DE=/*REICHE*/, BILD="/*BILD*/";
 // Zeitleiste nicht linear: [Reglerposition, Jahr]
 const STUETZ=[[0,-3000],[130,-500],[260,1],[380,1000],[500,1500],[680,1800],[820,1900],[1000,2025]];
 const interp=(v,a,b)=>{for(let i=1;i<STUETZ.length;i++){const p=STUETZ[i-1],q=STUETZ[i];if(v<=q[a]||i==STUETZ.length-1)return p[b]+(v-p[a])/(q[a]-p[a])*(q[b]-p[b])}};
@@ -60,38 +85,31 @@ const $=id=>document.getElementById(id);
 let merk;try{merk=localStorage.getItem('sprache')}catch{}
 let L=new URLSearchParams(location.search).get('lang')||merk||(navigator.language.startsWith('de')?'de':'en'); if(L!='de')L='en';
 const fmt=j=>j<0?`${-j} ${L=='de'?'v. Chr.':'BC'}`:`${j}`;
-const feld=(d,k)=>d.kurz?k=='name'?d[L]||d.de||d.en:'':L=='de'?d[k]:d.en[k];
-const sicher=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-// Weitere Schlachten von Wikidata, erst bei Bedarf geladen; die eigenen Ereignisse nicht doppelt
-let schlachten=[], laedt;
-function ladeSchlachten(){
- return laedt||(laedt=fetch('schlachten/alle.json').then(a=>{if(!a.ok)throw new Error(a.status);return a.json()}).then(a=>{
-  const eigene=new Set(DATEN.map(d=>d.q));
-  schlachten=a.filter(e=>!eigene.has(e.q)).map(e=>({...e,kurz:true,kat:'macht',jahr:e.j}))}).catch(()=>{laedt=null;throw 0}));
-}
 const reich=n=>L=='de'?REICHE_DE[n]||n:n;
 const TEXTE={
-de:{liste:'☰ Liste',teilenKurz:' &amp; Teilen',installieren:'Als App installieren',datei:'Als Datei herunterladen',appTeilen:'ChronoGlobe teilen',offline:'Die installierte App öffnet auch ohne Internet. Videos brauchen immer eine Verbindung.',
- quellen:'Historische Grenzen',naeherung:'), vereinfacht. Sie sind nur Näherungen.',teilen:'Dieses Ereignis teilen',wege:'Feldzüge',mehr:'alle Schlachten',schlachten:'Schlachten',von:'von',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',ohneEbene:'Länderdaten …',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',datenquellen:'Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Feldzüge: grobe, von Hand gesetzte Routen. Schlachten: Wikidata (CC0).',play:'▶ Zeitreise',pause:'❚❚ Pause',fenster:'Zeitfenster',jahre:'Jahre',alleZeiten:'alle Zeiten',nurVideo:'mit Video',reiche:'Reiche',
- ereignis:'Ereignis',ereignisse:'Ereignisse',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',suchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',zu:'Schließen',zeitleiste:'Zeitleiste',kopiert:'Link kopiert',
- ios:'Auf dem iPhone: unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.',browser:'Im Menü des Browsers „App installieren“ oder „Zum Startbildschirm“ wählen.'},
-en:{liste:'☰ List',teilenKurz:' &amp; Share',installieren:'Install as app',datei:'Download as a file',appTeilen:'Share ChronoGlobe',offline:'The installed app also opens without internet. Videos always need a connection.',
- quellen:'Historical borders',naeherung:'), simplified. They are only approximations.',teilen:'Share this event',wege:'Campaigns',mehr:'all battles',schlachten:'battles',von:'of',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',ohneEbene:'Country data …',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',datenquellen:'Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Campaigns: rough hand-drawn routes. Battles: Wikidata (CC0).',play:'▶ Time travel',pause:'❚❚ Pause',fenster:'Time window',jahre:'years',alleZeiten:'all times',nurVideo:'with video',reiche:'Realms',
- ereignis:'event',ereignisse:'events',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',suchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',zu:'Close',zeitleiste:'Timeline',kopiert:'Link copied',
- ios:'On iPhone: tap “Share” at the bottom, then “Add to Home Screen”.',browser:'Choose “Install app” or “Add to Home screen” in your browser menu.'}};
+de:{appKurz:'App & Teilen',installieren:'Als App installieren',datei:'Als Datei herunterladen',appTeilen:'ChronoGlobe teilen',offline:'Die installierte App öffnet auch ohne Internet. Videos und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
+quellen:'Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
+teilen:'Diesen Eintrag teilen',play:'▶ Zeitreise',pause:'❚❚ Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'alle Daten (Wikidata)',nurVideo:'nur mit Video',reiche:'Historische Reiche',wege:'Feldzüge',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',
+ereignisse:'Einträge',von:'von',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',ytSuchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',zu:'Schließen',zeitleiste:'Zeitleiste',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
+ohneEbene:'Länderdaten: aus',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
+epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
+ios:'Auf dem iPhone: unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.',browser:'Im Menü des Browsers „App installieren“ oder „Zum Startbildschirm“ wählen.'},
+en:{appKurz:'App & Share',installieren:'Install as app',datei:'Download as a file',appTeilen:'Share ChronoGlobe',offline:'The installed app also opens without internet. Videos and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
+quellen:'Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
+teilen:'Share this entry',play:'▶ Time travel',pause:'❚❚ Pause',jahre:'years',alleZeiten:'all times',mehr:'all data (Wikidata)',nurVideo:'with video only',reiche:'Historical realms',wege:'Campaigns',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',
+ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',ytSuchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',zu:'Close',zeitleiste:'Timeline',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
+ohneEbene:'Country data: off',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
+epochen:['Early civilisations','Antiquity','Middle Ages','Early modern period','Industrial age','20th century','Present day'],
+ios:'On iPhone: tap “Share” at the bottom, then “Add to Home Screen”.',browser:'Choose “Install app” or “Add to Home screen” in your browser menu.'}};
 const t=k=>TEXTE[L][k];
-const KATS={macht:['Macht & Krieg','#ff5a36','Power & War'],freiheit:['Freiheit & Rechte','#ffb347','Freedom & Rights'],entdecken:['Entdecken','#4fd1ff','Exploration'],wissen:['Erfinden & Erkennen','#7cf29a','Invention & Discovery'],kunst:['Bauen & Gestalten','#f48fd8','Building & Art'],klang:['Wort & Klang','#c29bff','Words & Music'],glaube:['Glauben & Denken','#fff07a','Faith & Thought'],natur:['Naturgewalten','#d9a066','Forces of Nature']};
+const KATS={macht:['Macht & Krieg','#ff5a36','Power & War'],freiheit:['Freiheit & Rechte','#ffa630','Freedom & Rights'],entdecken:['Entdecken','#4fd1ff','Exploration'],wissen:['Wissen & Erfinden','#6ff29a','Science & Invention'],kunst:['Bauen & Gestalten','#ff7fd0','Building & Art'],klang:['Wort & Klang','#b18cff','Words & Music'],glaube:['Glauben & Denken','#ffef6a','Faith & Thought'],natur:['Naturgewalten','#d9a066','Forces of Nature'],staedte:['Städte','#ffffff','Cities'],technik:['Technik & Verkehr','#8fa8ff','Technology & Transport'],sport:['Sport','#c6f34a','Sports']};
 const katName=k=>KATS[k][L=='de'?0:2];
 const slug=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-let kat='alle', offen=null;
-const globe=new Globe($('globe')).globeImageUrl(BILD).backgroundColor('#070b14')
- .polygonsTransitionDuration(0).polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonAltitude(.003)
- .pathPoints('weg').pathColor(f=>f.farbe).pathStroke(2).pathPointAlt(.008).pathDashLength(.04).pathDashGap(.015).pathDashAnimateTime(30000).pathTransitionDuration(0)
- .pathLabel(f=>`<b>${f[L]}</b><br>${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`).onPathClick(f=>sage(`${f[L]}, ${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`))
- .pointLat('lat').pointLng('lon').pointColor(d=>KATS[d.kat][1]).pointAltitude(d=>d.kurz?.006:.012).pointRadius(d=>d.kurz?.28:.55)
- .pointLabel(d=>`<b>${feld(d,'name')}</b><br>${fmt(d.jahr)}`).onPointClick(zeige);
-globe.pointOfView({lat:40,lng:20,altitude:2});
-addEventListener('resize',()=>globe.width(innerWidth).height(innerHeight));
+const sicher=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+// Name, Untertitel und Text eines Eintrags: eigene Ereignisse haben alles selbst, die von Wikidata kommen kompakt
+const feld=(d,k)=>d.kurz?(k=='name'?d[L]||d.de||d.en:k=='thema'?d.art[L=='de'?0:1]+(d.person?', '+t('geboren'):d.bau?', '+t('gegruendet'):''):d[L=='de'?'xde':'xen']):L=='de'?d[k]:d.en[k];
+const artikel=(d,l)=>d['w'+l]?String(d['w'+l]).replace(/_/g,' '):'';
+let kat='alle', offen=null, gezeigt=[];
 // Historische Grenzen: der letzte Kartenstand, der nicht nach dem gewählten Jahr liegt
 let jahre, karte=null, laden=0; const cache={};
 const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},65%,55%,${a})`};
@@ -142,87 +160,152 @@ async function grenzen(j){
   globe.polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonLabel(()=>'');
  }
 }
-function fakten(d){
- const b=(d.b||[]).map(p=>p[L=='de'?0:1]), art=d[L=='de'?'wde':'wen'], sp=art?L:L=='de'?'en':'de', titel=art||d[L=='de'?'wen':'wde'];
- $('fakten').innerHTML=(b.length?`<p><b>${t('beteiligte')}:</b> ${b.map(sicher).join(', ')}</p>`:'')+(d.t?`<p><b>${t('tote')}:</b> ${d.t.toLocaleString(L)}</p>`:'')+
-  (titel?`<p><a href="https://${sp}.wikipedia.org/wiki/${encodeURIComponent(titel)}" target="_blank" rel="noopener">${t('wiki')}</a></p>`:'');
+// Daten von Wikidata, je Kategorie eine Datei (bekannteste zuerst)
+let daten=[], fakten=null;
+const eigene=new Set(DATEN.flatMap(d=>[d.q,d.name]));
+const laedt=Promise.all(Object.keys(KATS).map(k=>hole(`punkte/${k}.json`).then(a=>{
+ for(const [q,jahr,lat,lon,n,de,en,wde,wen,xde,xen,ade,aen,person] of a){if(eigene.has(q)||eigene.has(de))continue;
+  daten.push({kurz:true,q,kat:k,jahr,lat,lon,n,de,en:en||de,wde:wde===1?de:wde||'',wen:wen===1?en||de:wen||'',xde,xen,art:[ade,aen],person,
+   bau:!person&&['staedte','kunst','glaube','wissen','klang'].includes(k)})}
+ neu()},()=>{})));
+const imFenster=(d,j,f)=>f==9999||Math.abs(d.jahr-j)<=f;
+// Höchstens so viele Punkte, gerecht auf die Kategorien verteilt
+function auswahl(liste,max){
+ if(liste.length<=max)return liste;
+ const nach={};for(const d of liste)(nach[d.kat]||(nach[d.kat]=[])).push(d);
+ const g=Object.values(nach).map(a=>a.sort((x,y)=>y.n-x.n)).sort((a,b)=>a.length-b.length), aus=[];
+ g.forEach((a,i)=>aus.push(...a.slice(0,Math.ceil((max-aus.length)/(g.length-i)))));
+ return aus;
+}
+let zoom=1;
+const radius=d=>(d.kurz?.14+Math.min(d.n,150)/600:.5)*zoom;
+const globe=new Globe($('globe')).globeImageUrl(BILD).backgroundColor('#060a13').atmosphereColor('#6fa8ff').atmosphereAltitude(.18)
+ .polygonsTransitionDuration(0).polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonAltitude(.003)
+ .pathPoints('weg').pathColor(f=>f.farbe).pathStroke(2).pathPointAlt(.008).pathDashLength(.04).pathDashGap(.015).pathDashAnimateTime(30000).pathTransitionDuration(0)
+ .pathLabel(f=>`<b>${f[L]}</b><br>${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`).onPathClick(f=>sage(`${f[L]}, ${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`))
+ .pointsTransitionDuration(0).pointResolution(8).pointLat('lat').pointLng('lon').pointColor(d=>KATS[d.kat][1]).pointAltitude(d=>d.kurz?.006:.014).pointRadius(radius)
+ .pointLabel(d=>`<b>${sicher(feld(d,'name'))}</b><br>${fmt(d.jahr)} · ${sicher(feld(d,'thema'))}`).onPointClick(d=>zeige(d));
+// Beim Hineinzoomen die Punkte verkleinern, damit sich dichte Gegenden auflösen
+globe.onZoom(({altitude})=>{const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;globe.pointRadius(d=>radius(d))}});
+globe.pointOfView({lat:40,lng:20,altitude:2});
+addEventListener('resize',()=>{globe.width(innerWidth).height(innerHeight);masse();dichte()});
+const masse=()=>document.documentElement.style.setProperty('--fuss',document.querySelector('footer').offsetHeight+16+'px');
+function eintrag(d,klick){
+ const b=document.createElement('button');b.className='eintrag';b.style.setProperty('--f',KATS[d.kat][1]);
+ b.innerHTML=`<i></i><b>${fmt(d.jahr)}</b><span>${sicher(feld(d,'name'))}${d.kurz?'':' <em>★</em>'}</span>`;b.onclick=klick;return b;
+}
+function fuelleFakten(d){
+ const e=fakten&&d.q&&fakten.get(d.q), b=(e&&e.b||d.b||[]).map(p=>p[L=='de'?0:1]), tote=e&&e.t||d.t;
+ $('fakten').innerHTML=(b.length?`<p><b>${t('beteiligte')}:</b> ${b.map(sicher).join(', ')}</p>`:'')+(tote?`<p><b>${t('tote')}:</b> ${tote.toLocaleString(L)}</p>`:'');
+}
+// Einleitung und Bild direkt von Wikipedia
+async function wikipedia(d){
+ const sp=artikel(d,L)?L:L=='de'?'en':'de', titel=artikel(d,sp);
+ $('bild').hidden=true;$('auszug').textContent='';$('cc').textContent='';
+ if(!titel)return;
+ const url=`https://${sp}.wikipedia.org/wiki/${encodeURIComponent(titel.replace(/ /g,'_'))}`;
+ $('cc').innerHTML=`<a href="${url}" target="_blank" rel="noopener">${t('wiki')}</a>`;
+ try{const a=await hole(`https://${sp}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titel.replace(/ /g,'_'))}`);
+  if(offen!==d)return;
+  $('auszug').textContent=a.extract||'';if(a.extract)$('cc').innerHTML+=' · CC BY-SA 4.0';
+  if(a.thumbnail){$('bild').src=a.thumbnail.source;$('bild').hidden=false}
+ }catch{}
 }
 function zeige(d){
- stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+(d.kurz?d.q.toLowerCase():slug(d.name))); $('menue').hidden=true; document.body.classList.remove('mitListe'); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:1.4},900);
- $('titel').textContent=feld(d,'name'); $('info').textContent=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].filter(Boolean).join(' · ');
- fakten(d); $('text').textContent=feld(d,'text');
+ stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+(d.kurz?d.q.toLowerCase():slug(d.name))); $('menue').hidden=true; $('ebenen').hidden=true; document.body.classList.remove('mitListe'); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
+ $('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
+ fuelleFakten(d);wikipedia(d);
+ if(d.kat=='macht'&&!fakten)hole('schlachten/alle.json').then(a=>{fakten=new Map(a.map(e=>[e.q,e]));if(offen===d)fuelleFakten(d)},()=>{});
  const suche='https://www.youtube.com/results?search_query='+encodeURIComponent(feld(d,'name')+(L=='de'?' Doku':' documentary'));
  // Aus einer lokalen Datei verweigert YouTube das Einbetten
  const v=$('video'); $('quelle').textContent=d.titel?d.titel+(d.kanal?` (${t('kanal')}: ${d.kanal})`:''):'';
- if(!d.video) v.innerHTML=`${d.kurz?'':`<p>${t('keinVideo')}</p>`}<a href="${suche}" target="_blank" rel="noopener">${t('suchen')}</a>`;
+ if(!d.video) v.innerHTML=`${d.kurz?'':`<p>${t('keinVideo')}</p>`}<p><a href="${suche}" target="_blank" rel="noopener">${t('ytSuchen')}</a></p>`;
  else{const link=`<a href="https://www.youtube.com/watch?v=${d.video}" target="_blank" rel="noopener">${t('oeffnen')}</a>`;
-  v.innerHTML=location.protocol=='file:'?`<a href="https://www.youtube.com/watch?v=${d.video}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${d.video}/hqdefault.jpg" alt="${t('ansehen')}" style="width:100%;border-radius:6px"></a><p>${link}</p>`
-  :`<iframe src="https://www.youtube-nocookie.com/embed/${d.video}" title="${feld(d,'name')}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
- document.querySelector('aside').style.display='block';
+  v.innerHTML=location.protocol=='file:'?`<a href="https://www.youtube.com/watch?v=${d.video}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${d.video}/hqdefault.jpg" alt="${t('ansehen')}" style="width:100%;border-radius:10px"></a><p>${link}</p>`
+  :`<iframe src="https://www.youtube-nocookie.com/embed/${d.video}" title="${sicher(feld(d,'name'))}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
+ const a=document.querySelector('aside');a.hidden=false;a.scrollTop=0;
 }
-function schliessen(){document.querySelector('aside').style.display='none';$('video').innerHTML='';offen=null;history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
-$('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){schliessen();$('menue').hidden=true}});
+function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;$('video').innerHTML='';offen=null;history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
+$('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){schliessen();$('menue').hidden=$('ebenen').hidden=$('treffer').hidden=true}});
+const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 function neu(){
- const j=jahrVon(+$('zeit').value), f=+$('fenster').value;
- const s=DATEN.filter(d=>(f==9999||Math.abs(d.jahr-j)<=f)&&(kat=='alle'||d.kat==kat)&&(!$('nurVideo').checked||d.video));
- $('jahr').textContent=fmt(j||1); $('anzahl').textContent=`${s.length} ${t(s.length==1?'ereignis':'ereignisse')}`;
- // Von den Wikidata-Schlachten nur die 300 bekanntesten im Zeitfenster
- let w=[];
- if($('mehr').checked&&!$('nurVideo').checked&&(kat=='alle'||kat=='macht')){
-  if(!schlachten.length)ladeSchlachten().then(neu,()=>{});
-  const alle=schlachten.filter(d=>f==9999||Math.abs(d.jahr-j)<=f);
-  w=alle.slice().sort((a,b)=>b.n-a.n).slice(0,300);
-  if(alle.length)$('anzahl').textContent+=` + ${w.length}${alle.length>w.length?` ${t('von')} ${alle.length}`:''} ${t('schlachten')}`;
- }
- gezeigt=s;globe.pointsData([...w,...s]);
+ const j=jahrVon(+$('zeit').value)||1, f=+$('fenster').value;
+ const quelle=$('mehr').checked&&!$('nurVideo').checked?DATEN.concat(daten):DATEN.filter(d=>!$('nurVideo').checked||d.video);
+ const zeit=quelle.filter(d=>imFenster(d,j,f)), zahl={alle:zeit.length};
+ for(const d of zeit)zahl[d.kat]=(zahl[d.kat]||0)+1;
+ for(const b of $('kats').children)b.lastChild.textContent=(zahl[b.dataset.kat]||0).toLocaleString(L);
+ const s=kat=='alle'?zeit:zeit.filter(d=>d.kat==kat);
+ gezeigt=s.filter(d=>!d.kurz);
+ const punkte=gezeigt.concat(auswahl(s.filter(d=>d.kurz),innerWidth<700?350:900));
+ $('jahr').textContent=fmt(j); $('epoche').textContent=epoche(j);
+ $('anzahl').textContent=(punkte.length<s.length?`${punkte.length.toLocaleString(L)} ${t('von')} `:'')+`${s.length.toLocaleString(L)} ${s.length==1?(L=='de'?'Eintrag':'entry'):t('ereignisse')}`;
+ globe.pointsData(punkte);
  if(!offen)grenzen(j);
- $('liste').replaceChildren(...s.map(d=>{const b=document.createElement('button');b.textContent=`${fmt(d.jahr)} · ${feld(d,'name')}`;b.style.setProperty('--f',KATS[d.kat][1]);b.onclick=()=>zeige(d);return b}));
+ // Liste: eigene Ereignisse und die bekanntesten Einträge, nach Jahr
+ const top=punkte.filter(d=>d.kurz).sort((a,b)=>b.n-a.n).slice(0,120);
+ $('liste').replaceChildren(...gezeigt.concat(top).sort((a,b)=>a.jahr-b.jahr).map(d=>eintrag(d,()=>zeige(d))));
 }
-let lauf, gezeigt=[];
+// Balken über der Zeitleiste: wo gibt es wie viel
+function dichte(){
+ const c=$('dichte'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio,g=c.getContext('2d'),N=Math.round(c.clientWidth/5),n=new Array(N).fill(0);
+ for(const d of DATEN.concat(daten))if((kat=='alle'||d.kat==kat)&&d.jahr>=-3000&&d.jahr<=2025)n[Math.min(N-1,Math.floor(reglerVon(d.jahr)/1000*N))]++;
+ const max=Math.max(...n,1);g.fillStyle=kat=='alle'?'#5d7fc4':KATS[kat][1];
+ n.forEach((v,i)=>{if(v){const y=Math.max(2,Math.sqrt(v/max)*h);g.fillRect(i*w/N,h-y,w/N-devicePixelRatio,y)}});
+}
+let lauf;
 function stopp(){clearInterval(lauf);lauf=null;$('play').textContent=t('play')}
+function gehe(schritt){$('zeit').value=+$('zeit').value+schritt;if(offen)schliessen();neu()}
+$('zurueck').onclick=()=>{stopp();gehe(-5)};$('vor').onclick=()=>{stopp();gehe(5)};
 $('play').onclick=()=>{if(lauf)return stopp();if(+$('zeit').value>=1000)$('zeit').value=0;$('play').textContent=t('pause');
- lauf=setInterval(()=>{$('zeit').value=+$('zeit').value+3;neu();const s=gezeigt;if(s.length){const d=s[s.length-1];globe.pointOfView({lat:d.lat,lng:d.lon},600)}if(+$('zeit').value>=1000)stopp()},220)};
-$('zeit').oninput=()=>{stopp();if(offen)schliessen();neu()};$('reiche').onchange=$('wege').onchange=$('ebene').onchange=()=>grenzen(offen?offen.jahr:jahrVon(+$('zeit').value));$('fenster').onchange=$('nurVideo').onchange=$('mehr').onchange=neu;
+ lauf=setInterval(()=>{gehe(3);const d=gezeigt[gezeigt.length-1];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);if(+$('zeit').value>=1000)stopp()},450)};
+$('zeit').oninput=()=>{stopp();if(offen)schliessen();neu()};
+$('reiche').onchange=$('wege').onchange=$('ebene').onchange=()=>grenzen(offen?offen.jahr:jahrVon(+$('zeit').value));
+$('fenster').onchange=$('nurVideo').onchange=$('mehr').onchange=neu;
+$('ebenenAuf').onclick=()=>{$('ebenen').hidden=!$('ebenen').hidden;$('ebenenAuf').setAttribute('aria-expanded',!$('ebenen').hidden)};
 for(const j of [-3000,1,1000,1500,1800,1900,2000]){const s=document.createElement('span');s.dataset.jahr=j;s.style.left=reglerVon(j)/10+'%';if(j==-3000)s.style.transform='none';$('skala').append(s)}
-for(const [k,[,farbe]] of [['alle',['Alles','#e8ecf4','All']],...Object.entries(KATS)]){
- const b=document.createElement('button'),i=document.createElement('i');b.style.setProperty('--f',farbe);b.setAttribute('aria-pressed',k=='alle');b.dataset.kat=k;b.append(i,'');
+for(const [k,[,farbe]] of [['alle',['','#e8ecf4']],...Object.entries(KATS)]){
+ const b=document.createElement('button');b.style.setProperty('--f',farbe);b.setAttribute('aria-pressed',k=='alle');b.dataset.kat=k;b.append(document.createElement('i'),document.createElement('span'),document.createElement('small'));
  b.onclick=()=>{kat=k;stopp();[...$('kats').children].forEach(c=>c.setAttribute('aria-pressed',c===b));
   // Ist im Zeitfenster nichts aus der Kategorie, alle Zeiten zeigen
-  neu();if(!gezeigt.length){$('fenster').value='9999';neu()}};
+  neu();if(!globe.pointsData().length){$('fenster').value='9999';neu()}dichte()};
  $('kats').append(b);
 }
+// Suche über alles
+function springe(d){$('treffer').hidden=true;$('frage').blur();$('zeit').value=Math.round(reglerVon(d.jahr));kat='alle';for(const b of $('kats').children)b.setAttribute('aria-pressed',b.dataset.kat=='alle');neu();dichte();zeige(d)}
+$('frage').oninput=()=>{
+ const q=slug($('frage').value);$('treffer').hidden=q.length<2;if(q.length<2)return;
+ const a=DATEN.concat(daten).filter(d=>slug(feld(d,'name')).includes(q)).sort((x,y)=>(y.n||1000)-(x.n||1000)).slice(0,30);
+ $('treffer').replaceChildren(...a.map(d=>eintrag(d,()=>springe(d))));if(!a.length)$('treffer').textContent=t('nichts');
+};
 // Alle festen Beschriftungen in der gewählten Sprache
 function beschrifte(){
  document.documentElement.lang=L; $('sprache').textContent=L=='de'?'EN':'DE'; $('sprache').title=L=='de'?'Switch to English':'Auf Deutsch umschalten';
- $('listeAuf').textContent=t('liste'); $('appAuf').innerHTML=`⤓ App<span class="breit">${t('teilenKurz')}</span>`;
- $('installieren').textContent=t('installieren'); document.querySelector('#menue a.knopf').textContent=t('datei'); $('teilen').textContent=t('appTeilen');
- const [grenz,app]=document.querySelectorAll('#menue p'); app.textContent=t('offline'); grenz.firstChild.textContent=t('quellen')+': '; grenz.lastChild.textContent=t('naeherung');
- $('teilenEreignis').textContent=t('teilen'); $('zu').setAttribute('aria-label',t('zu')); $('zeit').setAttribute('aria-label',t('zeitleiste'));
- $('play').textContent=t(lauf?'pause':'play'); document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('zu').setAttribute('aria-label',t('zu')); $('zeit').setAttribute('aria-label',t('zeitleiste')); $('frage').placeholder=t('suchen'); $('play').textContent=t(lauf?'pause':'play');
  for(const o of $('fenster').options)o.textContent=o.value=='9999'?t('alleZeiten'):`± ${o.value} ${t('jahre')}`;
- $('datenquellen').textContent=t('datenquellen');
  for(const o of $('ebene').options)o.textContent=t(o.value||'ohneEbene');
  for(const s of $('skala').children)s.textContent=fmt(+s.dataset.jahr);
- for(const b of $('kats').children)b.lastChild.textContent=b.dataset.kat=='alle'?(L=='de'?'Alles':'All'):katName(b.dataset.kat);
+ for(const b of $('kats').children)b.children[1].textContent=b.dataset.kat=='alle'?(L=='de'?'Alles':'All'):katName(b.dataset.kat);
 }
 $('sprache').onclick=()=>{L=L=='de'?'en':'de';try{localStorage.setItem('sprache',L)}catch{}
  const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);
  const d=offen;beschrifte();karte=null;neu();if(d)zeige(d);else grenzen(jahrVon(+$('zeit').value))};
-$('zeit').value=Math.round(reglerVon(1700));beschrifte();neu();
+$('zeit').value=Math.round(reglerVon(1700));beschrifte();masse();neu();dichte();laedt.then(()=>{neu();dichte();masse()});
 // Teilen und Installieren
 let tipp;const sage=t=>{$('hinweis').textContent=t;clearTimeout(tipp);tipp=setTimeout(()=>$('hinweis').textContent='',6000)};
 const BASIS=location.protocol=='file:'?'https://holgerbuick.github.io/chronoglobe/':location.origin+location.pathname.replace(/index\.html$/,'');
 async function teile(title,url){try{if(navigator.share)await navigator.share({title,url});else{await navigator.clipboard.writeText(url);sage(t('kopiert'))}}catch(e){if(e.name!=='AbortError')sage(url)}}
 $('teilen').onclick=()=>teile('ChronoGlobe',BASIS+'?lang='+L);
 $('teilenEreignis').onclick=()=>offen&&teile(`${feld(offen,'name')} (${fmt(offen.jahr)})`,BASIS+'?lang='+L+location.hash);
-const menue=()=>{$('menue').hidden=!$('menue').hidden;$('appAuf').setAttribute('aria-expanded',!$('menue').hidden);if(!$('menue').hidden)schliessen()};
+const menue=()=>{$('menue').hidden=!$('menue').hidden;$('appAuf').setAttribute('aria-expanded',!$('menue').hidden);if(!$('menue').hidden){schliessen();$('ebenen').hidden=true}};
 $('appAuf').onclick=menue;
 $('listeAuf').onclick=()=>{const a=document.body.classList.toggle('mitListe');$('listeAuf').setAttribute('aria-expanded',a);$('menue').hidden=true;if(a)schliessen()};
+addEventListener('pointerdown',e=>{if(!$('suche').contains(e.target))$('treffer').hidden=true});
 let angebot;addEventListener('beforeinstallprompt',e=>{e.preventDefault();angebot=e});
 $('installieren').onclick=async()=>{if(angebot){angebot.prompt();await angebot.userChoice;angebot=null}else sage(t(/iphone|ipad/i.test(navigator.userAgent)?'ios':'browser'))};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-// Direktlinks wie …/#fall-der-berliner-mauer
-async function ausLink(){const h=location.hash.slice(1);if(/^q\d+$/.test(h))await ladeSchlachten().catch(()=>{});
- const d=DATEN.find(d=>slug(d.name)===h)||schlachten.find(d=>d.q.toLowerCase()===h);if(!d)return;$('zeit').value=Math.round(reglerVon(d.jahr));kat='alle';neu();zeige(d)}
+// Direktlinks wie …/#fall-der-berliner-mauer oder …/#q131969
+async function ausLink(){const h=location.hash.slice(1);if(!h)return;if(/^q\d+$/.test(h))await laedt;
+ const d=DATEN.find(d=>slug(d.name)===h||(d.q||'').toLowerCase()===h)||daten.find(d=>d.q.toLowerCase()===h);if(d)springe(d)}
 addEventListener('hashchange',ausLink);ausLink();
 </script></body></html>
