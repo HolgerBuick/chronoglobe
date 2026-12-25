@@ -1,10 +1,11 @@
 """Ordnet Videos bekannter Doku-Kanäle den Einträgen zu -> punkte/videos.json. Aufruf: python3 videos.py
 Liest die ganzen Upload-Listen (1 Einheit je 50 Videos statt 100 je Suche). Zwischenstand in .cache/."""
 import json, pathlib, re, unicodedata, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 root = pathlib.Path(__file__).parent; cache = root/".cache"; cache.mkdir(exist_ok=True)
 KANAELE = {  # Reihenfolge = Vorrang
- "de": "TerraXHistory MrWissen2goGeschichte ARTEde TerraXLeschundCo DWDoku kurzgesagtDE SWRDoku WDRDoku NDRDoku ZDF WELTDoku 100SekundenPhysik Kommandokunst",
- "en": "KingsandGenerals EpicHistoryTV TEDEd HistoriaCivilis OverSimplified HistoryMarche ExtraHistory DWDocumentary TheGreatWar WorldWarTwo RealTimeHistory FallofCivilizations kurzgesagt veritasium crashcourse TimelineChannel RealEngineering HISTORY"}
+ "de": "TerraXHistory MrWissen2goGeschichte ARTEde TerraXLeschundCo DWDoku kurzgesagtDE SWRDoku WDRDoku NDRDoku ZDF WELTDoku 100SekundenPhysik Kommandokunst Geschichtsfenster MrWissen2go PlanetSchule deutschesmuseum Doktorwhatson BayerischerRundfunk",
+ "en": "KingsandGenerals EpicHistoryTV TEDEd HistoriaCivilis OverSimplified HistoryMarche ExtraHistory DWDocumentary TheGreatWar WorldWarTwo RealTimeHistory FallofCivilizations kurzgesagt veritasium crashcourse TimelineChannel RealEngineering HISTORY BazBattles SandRhomanHistory HistoryHit InvictaHistory thearmchairhistorian TheOperationsRoom Biographics geographicstravel ToldinStone HistoryTime Voicesofthepast FeatureHistory Knowledgia SimpleHistory MarkFeltonProductions AmericanBattlefieldTrust ReligionForBreakfast LetsTalkReligion greatartexplained CuriousMuse TheB1M PracticalEngineeringChannel NativLang smithsonianchannel BritishMuseum metmuseum tate UNESCO DeutscheGrammophon NatGeo"}
 
 def api(pfad, **p):
     req = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/{pfad}?{urllib.parse.urlencode(p)}")
@@ -35,13 +36,20 @@ def worte(s):
 # Namen, die als Wort in Titeln zu oft etwas anderes meinen
 ZU_ALLGEMEIN = set("revolution tsunami erdbeben freiheit frieden liberty america europa africa national universal titanic phoenix atlantis pompeii genesis aurora olympia cornelius franziskus elisabeth".split()) - {"titanic", "pompeii", "atlantis"}
 
+NICHT = {"Q1427503", "Q707008"}  # Goldenes Tor (Kiew) und Rapper Jim Jones: Titel meinen anderes
+
+# Einwortnamen, bei denen die Titel jemand oder etwas anderes meinen
+NICHT_SO = {"de": "Johannes Christina Victoria Madonna Babylon Königsberg", "en": "Victoria Madonna Martial Clement Ferdowsi Solomon Persepolis Ctesiphon Pergamon Ptolemy Taranto D’Angelo Palenque"}
+
 def register(sprache):
     namen = {}
     for datei in (root/"punkte").glob("*.json"):
-        if datei.stem in ("videos", "staedte"): continue
+        if datei.stem in ("videos", "staedte", "noaa", "ucdp"): continue
         for z in json.loads(datei.read_text(encoding="utf-8")):
             q, jahr, n, person = z[0], z[1], z[4], z[13]
+            if q in NICHT: continue
             name = z[5] if sprache == "de" else (z[6] or z[5])
+            if name in NICHT_SO[sprache].split(): continue
             w = worte(re.sub(r"\(.*?\)", "", name))
             if not w: continue
             if len(w) == 1 and (len(w[0]) < 6 or n < (80 if person else 50) or w[0] in ZU_ALLGEMEIN): continue
@@ -53,16 +61,20 @@ def register(sprache):
         if len(l) == 1 or l[0][0] >= 3 * l[1][0]: aus[w] = l[0][1]
     return aus
 
+with ThreadPoolExecutor(6) as p:  # Listen gleichzeitig laden, danach aus dem Zwischenstand
+    list(p.map(uploads, " ".join(KANAELE.values()).split()))
+
 kandidaten = {}  # (sprache, q) -> [(wert, id, titel, kanal)]
 for sprache, handles in KANAELE.items():
     reg = register(sprache); laengste = max(map(len, reg))
     for vorrang, handle in enumerate(handles.split()):
         for vid, titel, kanal in uploads(handle):
-            if re.search(r"#shorts|trailer|teaser|livestream|\blive\b|podcast", titel, re.I): continue
+            if re.search(r"#shorts|trailer|teaser|livestream|\blive\b|podcast|running wild|#sponsor$|online battle|total war:|kunst \+ krempel|zaungespräche", titel, re.I): continue
             w = worte(titel); i = 0
             while i < len(w):
                 for l in range(min(laengste, len(w) - i), 0, -1):
                     q = reg.get(tuple(w[i:i+l]))
+                    if q and i and w[i-1] in ("uss", "hms", "ss"): q = None  # Schiffe, nicht Personen
                     if q:  # früh im Titel = Hauptthema
                         kandidaten.setdefault((sprache, q), []).append(((i > 6, vorrang, i), vid, titel, kanal)); i += l - 1; break
                 i += 1

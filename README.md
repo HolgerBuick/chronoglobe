@@ -48,6 +48,7 @@ Deutsch und Englisch, umschaltbar in der App oder per `?lang=en`. Englische Text
 `python3 daten.py` holt Bevölkerung, BIP pro Kopf, CO₂ und Strom pro Kopf nach `ebenen/`
 ([Our World in Data](https://github.com/owid/co2-data), [energy-data](https://github.com/owid/energy-data), CC BY 4.0; BIP aus dem Maddison-Projekt)
 und die Welttemperatur ([NASA GISTEMP](https://github.com/datasets/global-temp)).
+Lebenserwartung, Kindersterblichkeit, Lese- und Schreibfähigkeit, Stadtbevölkerung und Kalorien kommen aus dem Archiv [owid-datasets](https://github.com/owid/owid-datasets) (Gapminder, UN, Clio Infra u. a.).
 Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 ## Daten von Wikidata

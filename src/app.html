@@ -29,6 +29,7 @@ nav{display:flex;gap:8px}
 .kopf{display:flex;gap:6px;margin-bottom:10px;padding-right:40px}.kopf button{min-height:32px;padding:3px 12px}
 #fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}#fakten:empty{display:none}#fakten div{background:#1a2642;border-radius:10px;padding:8px 10px;font-size:14px}#fakten .ganz{grid-column:1/-1}#fakten small{display:block;color:var(--leise);font-size:11px}#fakten .klein{background:none;padding:0 2px;font-size:11px;color:var(--leise)}
 #mehrDazu h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--leise);margin:16px 0 4px}
+#verlauf{margin-top:8px;color:var(--text,#e8eefc)}#verlauf svg{display:block;width:100%;height:56px;overflow:visible}#verlauf div{display:flex;justify-content:space-between;color:var(--leise);font-size:11px}
 #gruss{position:fixed;z-index:11;left:50%;bottom:calc(var(--fuss,200px) + 14px);transform:translateX(-50%);width:min(430px,calc(100vw - 24px));padding:16px 18px;background:#101a30f5}#gruss h2{margin:0 0 6px;font-size:19px}#gruss ul{margin:0 0 12px;padding-left:20px;color:#c6d0e6}#gruss li{margin:3px 0}#gruss div{display:flex;gap:8px;flex-wrap:wrap}
 aside{position:fixed;z-index:7;right:14px;top:66px;width:min(430px,calc(100vw - 28px));max-height:calc(100% - 78px - var(--fuss,200px));overflow:auto;padding:16px}
 aside h2{margin:0 36px 6px 0;font-size:21px;line-height:1.25}#zu{position:absolute;right:8px;top:8px;background:none;border:0;font-size:24px}
@@ -50,7 +51,7 @@ footer{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-
 @media(min-width:701px) and (max-height:620px){#liste{top:150px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:1000px){header{grid-template-columns:1fr auto}#suche{grid-column:1/3;grid-row:2;justify-self:stretch;width:auto}#marke{grid-row:1}nav{grid-row:1;grid-column:2}#liste{top:210px}}
-@media(max-width:700px){#listeAuf{display:inline-block}#liste{display:none;left:8px;right:8px;width:auto;top:146px;z-index:7}body.mitListe #liste{display:block}
+@media(max-width:700px){#listeAuf{display:inline-block}#liste{display:none;left:8px;right:8px;width:auto;top:146px;z-index:7}body.mitListe #liste{display:block}body.mitListe #legende{display:none}
 header{left:10px;right:10px;gap:6px}#jahr{font-size:32px}h1{font-size:11px}.breit{display:none}#klima{display:none}#legende{position:absolute;top:148px;left:0;padding:6px 8px;background:var(--glas);border-radius:8px}.offen #suche,.offen #legende,.offen #gruss{display:none}
 aside{top:auto;bottom:calc(var(--fuss,200px) + 4px);right:8px;width:calc(100vw - 16px);max-height:56dvh;padding:12px 14px}
 footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wrap:wrap;justify-content:space-between}#leiste{order:-1;flex:0 0 100%;padding:0}#zurueck,#vor{display:none}#dichte{height:22px}#fenster{flex:1;min-width:0}}
@@ -69,7 +70,7 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 <p data-t="quellen"></p>
 <p><a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (<a href="grenzen/LICENSE">GPL-3.0</a>)</p>
 </div>
-<div id="liste" class="glas"><div id="listeKopf"><span id="anzahl" role="status"></span><button id="gebiet" hidden></button></div><div id="inhalt"></div></div>
+<div id="liste" class="glas"><div id="listeKopf"><span id="anzahl" role="status"></span><button id="gebiet" hidden></button><div id="verlauf" hidden></div></div><div id="inhalt"></div></div>
 <div id="gruss" class="glas" role="dialog" aria-labelledby="grussTitel" hidden><h2 id="grussTitel" data-t="gruss"></h2><ul><li data-t="tipp1"></li><li data-t="tipp2"></li><li data-t="tipp3"></li></ul><div><button id="los" data-t="los"></button><button id="losZufall">🎲 <span data-t="zufall"></span></button></div></div>
 <aside class="glas" hidden><button id="zu">×</button><div class="kopf"><button id="davor">‹</button><button id="danach">›</button><button id="teilenEreignis" data-t="teilen"></button></div><h2 id="titel"></h2><div id="info"></div><p id="text"></p><div id="video"></div><small id="quelle"></small><div id="fakten"></div><img id="bild" alt="" hidden><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
 <div id="hinweis" role="status"></div>
@@ -80,7 +81,7 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 <label><input type="checkbox" id="reiche" checked> <span data-t="reiche"></span></label>
 <label><input type="checkbox" id="wege" checked> <span data-t="wege"></span></label>
 <label><input type="checkbox" id="nacht"> <span data-t="nacht"></span></label>
-<select id="ebene"><option value=""></option><option value="bevoelkerung"></option><option value="wirtschaft"></option><option value="co2"></option><option value="strom"></option><option value="kriegstote"></option></select>
+<select id="ebene"><option value=""></option><option value="bevoelkerung"></option><option value="wirtschaft"></option><option value="co2"></option><option value="strom"></option><option value="lebenserwartung"></option><option value="kindersterblichkeit"></option><option value="alphabetisierung"></option><option value="verstaedterung"></option><option value="kalorien"></option><option value="kriegstote"></option></select>
 </div>
 <div id="kats" role="group"></div>
 <div class="z"><button id="zurueck">‹</button><button id="play"></button><button id="vor">›</button>
@@ -102,15 +103,15 @@ const fmt=j=>j<0?`${-j} ${L=='de'?'v. Chr.':'BC'}`:`${j}`;
 const reich=n=>L=='de'?REICHE_DE[n]||n:n;
 const TEXTE={
 de:{appKurz:'App & Teilen',installieren:'Als App installieren',datei:'Als Datei herunterladen',appTeilen:'ChronoGlobe teilen',offline:'Die installierte App öffnet auch ohne Internet. Videos und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
-quellen:'Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
-zufall:'Überrasch mich',gruss:'Willkommen bei ChronoGlobe',tipp1:'Zieh den Regler unten, um durch 5000 Jahre zu reisen.',tipp2:'Tippe auf einen Punkt für Video und Geschichte.',tipp3:'Tippe auf ein Land, um nur dessen Einträge zu sehen.',los:'Los geht’s',laedt:'Daten werden geladen …',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',liste:'Liste',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'▶ Zeitreise',pause:'❚❚ Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'alle Daten',nurVideo:'nur mit Video',reiche:'Historische Reiche',wege:'Feldzüge',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
+quellen:'Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra). Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
+zufall:'Überrasch mich',gruss:'Willkommen bei ChronoGlobe',tipp1:'Zieh den Regler unten, um durch 5000 Jahre zu reisen.',tipp2:'Tippe auf einen Punkt für Video und Geschichte.',tipp3:'Tippe auf ein Land, um nur dessen Einträge zu sehen.',los:'Los geht’s',laedt:'Daten werden geladen …',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',liste:'Liste',verlaufTipp:'Tippe auf ein Land für den Verlauf.',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'▶ Zeitreise',pause:'❚❚ Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'alle Daten',nurVideo:'nur mit Video',reiche:'Historische Reiche',wege:'Feldzüge',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
 ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',ytSuchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',zu:'Schließen',zeitleiste:'Zeitleiste',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
 ohneEbene:'Länderdaten: aus',nacht:'Nachtlichter (heute, NASA)',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 ios:'Auf dem iPhone: unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.',browser:'Im Menü des Browsers „App installieren“ oder „Zum Startbildschirm“ wählen.'},
 en:{appKurz:'App & Share',installieren:'Install as app',datei:'Download as a file',appTeilen:'Share ChronoGlobe',offline:'The installed app also opens without internet. Videos and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
-quellen:'Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
-zufall:'Surprise me',gruss:'Welcome to ChronoGlobe',tipp1:'Drag the slider below to travel through 5000 years.',tipp2:'Tap a dot for its video and story.',tipp3:'Tap a country to see only its entries.',los:'Let’s go',laedt:'Loading data …',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',liste:'List',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'▶ Time travel',pause:'❚❚ Pause',jahre:'years',alleZeiten:'all times',mehr:'all data',nurVideo:'with video only',reiche:'Historical realms',wege:'Campaigns',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
+quellen:'Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, literacy, cities, calories: Our World in Data (incl. Gapminder, UN, Clio Infra). Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
+zufall:'Surprise me',gruss:'Welcome to ChronoGlobe',tipp1:'Drag the slider below to travel through 5000 years.',tipp2:'Tap a dot for its video and story.',tipp3:'Tap a country to see only its entries.',los:'Let’s go',laedt:'Loading data …',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',liste:'List',verlaufTipp:'Tap a country to see its history.',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'▶ Time travel',pause:'❚❚ Pause',jahre:'years',alleZeiten:'all times',mehr:'all data',nurVideo:'with video only',reiche:'Historical realms',wege:'Campaigns',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
 ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',ytSuchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',zu:'Close',zeitleiste:'Timeline',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
 ohneEbene:'Country data: off',nacht:'Night lights (today, NASA)',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
 epochen:['Early civilisations','Antiquity','Middle Ages','Early modern period','Industrial age','20th century','Present day'],
@@ -129,23 +130,31 @@ let jahre, karte=null, laden=0; const cache={};
 const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},65%,55%,${a})`};
 const hole=u=>fetch(u).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
 // Länderwerte: Farbskala logarithmisch und über alle Jahre fest, damit man Veränderungen sieht
-const SKALEN={bevoelkerung:[1e5,1.4e9,''],wirtschaft:[500,80000,' $'],co2:[.05,20,' t'],strom:[50,20000,' kWh'],kriegstote:[10,1e5,'']};
-const zahl=v=>v.toLocaleString(L,{notation:'compact',maximumSignificantDigits:3});
+const SKALEN={bevoelkerung:[1e5,1.4e9,''],wirtschaft:[500,80000,' $'],co2:[.05,20,' t'],strom:[50,20000,' kWh'],kriegstote:[10,1e5,''],lebenserwartung:[25,85,'',1],kindersterblichkeit:[2,500,' ‰'],alphabetisierung:[0,100,' %',1],verstaedterung:[0,100,' %',1],kalorien:[1800,3800,' kcal',1]};
+const zahl=v=>v.toLocaleString(L,{notation:v<1e4?'standard':'compact',maximumSignificantDigits:3});
 const RAMPE=[[59,42,107],[43,111,158],[47,174,123],[244,224,77]];
-function ton(v,[a,b]){const x=Math.min(1,Math.max(0,Math.log(v/a)/Math.log(b/a)))*3,i=Math.min(2,Math.floor(x));return `rgba(${RAMPE[i].map((c,k)=>Math.round(c+(RAMPE[i+1][k]-c)*(x-i)))},.82)`}
+function ton(v,[a,b,,linear]){const x=Math.min(1,Math.max(0,linear?(v-a)/(b-a):Math.log(v/a)/Math.log(b/a)))*3,i=Math.min(2,Math.floor(x));return `rgba(${RAMPE[i].map((c,k)=>Math.round(c+(RAMPE[i+1][k]-c)*(x-i)))},.82)`}
 let temperatur;
 async function klima(j){
  try{temperatur=temperatur||await hole('ebenen/temperatur.json')}catch{return}
- const v=temperatur[j];$('klima').textContent=v===undefined?'':`${t('klima')} ${v>0?'+':''}${v.toLocaleString(L,{maximumFractionDigits:1})} °C ${t('klimaBasis')}`;
+ const v=temperatur[j];$('klima').textContent=v===undefined?'':`${t('klima')} ${v>0?'+':''}${(Math.round(v*10)/10+0).toLocaleString(L,{maximumFractionDigits:1})} °C ${t('klimaBasis')}`;
 }
 let feld_alt;
 function wege(j){
  const w=$('wege').checked?FELDZUEGE.filter(f=>j>=f.von-15&&j<=f.bis+15):[], k=w.map(f=>f.de).join()+L;
  if(k!==feld_alt){feld_alt=k;globe.pathsData(w)}
 }
+// Kurve der gewählten Länderdaten für das angeklickte Land
+function verlauf(j){
+ const e=$('ebene').value, w=e&&cache[e], v=$('verlauf'); let l=land&&land.iso&&w&&w[land.iso];
+ v.hidden=!l||l.length<2;if(v.hidden)return;
+ if(e=='kriegstote'){const m=new Map(l);l=Array.from({length:l[l.length-1][0]-1988},(_,i)=>[1989+i,m.get(1989+i)||0])}
+ const s=SKALEN[e], a=l[0][0], b=l[l.length-1][0], max=Math.max(...l.map(x=>x[1]))||1, x=y=>(y-a)/(b-a||1)*260, y=z=>54-z/max*50, jetzt=l.filter(z=>z[0]<=j).pop();
+ v.innerHTML=`<b>${t(e)}</b><br>${jetzt?`${zahl(jetzt[1])}${s[2]} (${jetzt[0]})`:t('keineDaten')}<svg viewBox="0 0 260 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 54H260" stroke="#ffffff30" vector-effect="non-scaling-stroke"/>${jetzt?`<path d="M${x(jetzt[0])} 0V54" stroke="#ffb547" vector-effect="non-scaling-stroke"/>`:''}<polyline points="${l.map(z=>x(z[0]).toFixed(1)+','+y(z[1]).toFixed(1)).join(' ')}" fill="none" stroke="#7fa2ee" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div><span>${a}</span><span>max. ${zahl(max)}${s[2]}</span><span>${b}</span></div>`;
+}
 async function grenzen(j){
  const nr=++laden, e=$('ebene').value;
- wege(j);klima(j);
+ wege(j);klima(j);verlauf(j);
  $('legende').hidden=true;
  try{
   if(e){
@@ -156,7 +165,7 @@ async function grenzen(j){
    globe.polygonCapColor(p=>{const r=wert(p);return r&&r[1]>0?ton(r[1],s):'rgba(90,90,100,.35)'}).polygonStrokeColor(()=>'rgba(255,255,255,.35)')
     .polygonLabel(p=>{const r=wert(p);return `<b>${p.properties[L]}</b><br>${r?`${zahl(r[1])}${s[2]} (${r[0]})`:t('keineDaten')}`});
    const [titel,,unten,oben]=$('legende').children;
-   $('legende').hidden=false;titel.textContent=t(e);unten.textContent=zahl(s[0])+s[2];oben.textContent=zahl(s[1])+s[2];$('stand').textContent=LAENDER.some(p=>wert(p))?'':t('keineDaten');
+   $('legende').hidden=false;titel.textContent=t(e);unten.textContent=zahl(s[0])+s[2];oben.textContent=zahl(s[1])+s[2];$('stand').textContent=LAENDER.some(p=>wert(p))?(land?'':t('verlaufTipp')):t('keineDaten');verlauf(j);
    return;
   }
   if(!$('reiche').checked)throw 0;
@@ -228,8 +237,8 @@ function flaeche(g){
 }
 function waehle(p){
  const gleich=!p||land&&land.geo===p.geometry, e=p&&p.properties;
- land=gleich?null:{geo:p.geometry,name:()=>e.n?reich(e.n):e[L],drin:flaeche(p.geometry)};
- stopp();schliessen();neu();if(land&&innerWidth<=700){document.body.classList.add('mitListe');$('listeAuf').setAttribute('aria-expanded',true)}
+ land=gleich?null:{geo:p.geometry,iso:e.iso,name:()=>e.n?reich(e.n):e[L],drin:flaeche(p.geometry)};
+ stopp();schliessen();neu();verlauf(jahrVon(+$('zeit').value));if(land&&innerWidth<=700){document.body.classList.add('mitListe');$('listeAuf').setAttribute('aria-expanded',true)}
 }
 globe.onPolygonClick(waehle);$('gebiet').onclick=()=>waehle(null);
 // Den Globus in die freie Fläche rücken
