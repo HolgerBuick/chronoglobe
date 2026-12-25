@@ -6,7 +6,7 @@ jahr;name;lat;lon;kategorie;thema;text;video
 -508;Demokratie in Athen;37.98;23.73;freiheit;Antike;Die Reformen des Kleisthenes geben den Bürgern Athens die Entscheidung.;GJ6a8dBWed4
 -490;Schlacht bei Marathon;38.15;23.97;macht;Perserkriege;Athen besiegt das persische Landungsheer.;CvI3pFUjmUc
 -480;Seeschlacht von Salamis;37.95;23.56;macht;Perserkriege;Die griechische Flotte schlägt die Perser in der Meerenge.;UL7s7lAz-zA
--447;Parthenon in Athen;37.97;23.73;kunst;Antikes Griechenland;Auf der Akropolis entsteht der Tempel der Athene.;axF3TI2yD10
+-447;Parthenon in Athen;37.97;23.73;kunst;Antikes Griechenland;Auf der Akropolis entsteht der Tempel der Athene.;8ZDnv110iWo
 -399;Prozess gegen Sokrates;37.97;23.72;glaube;Philosophie;Athen verurteilt den Fragensteller zum Tod.;R1Q2cMylRCM
 -333;Schlacht bei Issos;36.84;36.17;macht;Alexanderzug;Alexander der Große besiegt Dareios III.;ouh7Lm9WsSE
 -331;Schlacht von Gaugamela;36.56;43.44;macht;Alexanderzug;Entscheidender Sieg Alexanders über das Perserreich.;KqSjCgHG4lI
@@ -16,7 +16,7 @@ jahr;name;lat;lon;kategorie;thema;text;video
 -52;Belagerung von Alesia;47.54;4.50;macht;Gallischer Krieg;Caesar zwingt Vercingetorix zur Kapitulation.;r397VqvElVI
 -31;Schlacht bei Actium;38.95;20.75;macht;Römische Bürgerkriege;Octavian besiegt Antonius und Kleopatra.;t7Y-1qMKY_0
 9;Varusschlacht;52.41;8.13;macht;Römisch-germanische Kriege;Arminius vernichtet drei römische Legionen.;VsxXJdCqSCU
-30;Kreuzigung Jesu;31.78;35.23;glaube;Christentum;Der Tod Jesu in Jerusalem steht am Anfang des Christentums.;TFOdPv9FAlc
+30;Kreuzigung Jesu;31.78;35.23;glaube;Christentum;Der Tod Jesu in Jerusalem steht am Anfang des Christentums.;jyrQcF7mw4k
 79;Vesuv verschüttet Pompeji;40.75;14.49;natur;Vulkanausbruch;Asche begräbt die Stadt und bewahrt ihren Alltag.;g3_IYh3ztzQ
 80;Kolosseum in Rom;41.89;12.49;kunst;Römisches Reich;Das größte Amphitheater der Antike wird eröffnet.;BoMTYc-J5GQ
 208;Schlacht von Chibi;29.87;113.62;macht;Zeit der Drei Reiche;Die Flotte Cao Caos geht in Flammen auf.;a1n0yNDODJI
@@ -40,18 +40,18 @@ jahr;name;lat;lon;kategorie;thema;text;video
 1405;Zheng Hes Schatzflotte;32.06;118.80;entdecken;Ming-China;Riesige chinesische Flotten fahren bis nach Arabien und Ostafrika.;vc4jKWGUFi4
 1410;Schlacht bei Tannenberg (Grunwald);53.48;20.12;macht;Krieg gegen den Deutschen Orden;Polen-Litauen besiegt den Deutschen Orden.;Hgl77ZdyxvE
 1415;Schlacht von Azincourt;50.46;2.14;macht;Hundertjähriger Krieg;Heinrich V. siegt gegen große Übermacht.;rG39o340FEE
-1450;Gutenbergs Buchdruck;50.00;8.27;wissen;Erfindung;Bewegliche Lettern machen Bücher schnell und bezahlbar.;_x-7IOSNt44
+1450;Gutenbergs Buchdruck;50.00;8.27;wissen;Erfindung;Bewegliche Lettern machen Bücher schnell und bezahlbar.;v04-wcKE3Pk
 1453;Eroberung Konstantinopels;41.01;28.98;macht;Osmanische Expansion;Ende des Byzantinischen Reiches.;RFvQ8VxRVB4
 1492;Kolumbus erreicht Amerika;24.05;-74.50;entdecken;Atlantik;Für Europa beginnt der Kontakt mit Amerika, für dessen Völker eine Katastrophe.;v6M9LJNrGB0
 1503;Leonardos Mona Lisa;43.77;11.26;kunst;Renaissance;In Florenz beginnt Leonardo das berühmteste Porträt der Welt.;3JcHtdmP9Eg
-1517;Luthers 95 Thesen;51.87;12.65;glaube;Reformation;Der Streit um den Ablass wird zur Reformation.;5EYuhEH0aAc
+1517;Luthers 95 Thesen;51.87;12.65;glaube;Reformation;Der Streit um den Ablass wird zur Reformation.;At3W6lniGNE
 1519;Erste Weltumsegelung;36.78;-6.35;entdecken;Magellan und Elcano;Magellan bricht auf; nur ein Schiff kehrt nach drei Jahren zurück.;UcgljCIVWqA
 1521;Fall von Tenochtitlan;19.43;-99.13;macht;Eroberung Mexikos;Cortés und indigene Verbündete erobern die Aztekenhauptstadt.;P0o2g4qujlA
 1525;Schlacht bei Pavia;45.19;9.16;macht;Italienische Kriege;Franz I. gerät in Gefangenschaft.;j2_wjszOEyE
 1526;Erste Schlacht von Panipat;29.39;76.97;macht;Mogulreich;Babur begründet die Mogulherrschaft.;vax4rWB1M1M
 1571;Seeschlacht von Lepanto;38.20;21.30;macht;Osmanenkriege;Die Heilige Liga schlägt die osmanische Flotte.;_kl-rFXswJs
 1588;Niederlage der Armada;50.95;1.60;macht;Englisch-Spanischer Krieg;Spaniens Invasionsflotte scheitert.;-WPZFJKMLVk
-1599;Shakespeares Globe Theatre;51.51;-0.10;klang;Theater;In London öffnet das Theater, für das Shakespeare schrieb.;b9uDK3xsLYk
+1599;Shakespeares Globe Theatre;51.51;-0.10;klang;Theater;In London öffnet das Theater, für das Shakespeare schrieb.;f-IE__oYDvg
 1600;Schlacht von Sekigahara;35.37;136.47;macht;Japanische Reichseinigung;Tokugawa Ieyasu sichert die Macht.;oYqhvMwpjv4
 1609;Galileis Fernrohr;45.41;11.88;wissen;Astronomie;Galilei sieht die Monde des Jupiter und rüttelt am alten Weltbild.;hiIgg1ILeBg
 1632;Schlacht bei Lützen;51.26;12.14;macht;Dreißigjähriger Krieg;Gustav II. Adolf fällt.;fuvd7BJbtVE
@@ -59,11 +59,11 @@ jahr;name;lat;lon;kategorie;thema;text;video
 1683;Schlacht am Kahlenberg;48.28;16.33;macht;Große Türkenkriege;Die Belagerung Wiens wird beendet.;MIJMZ2EIE0w
 1687;Newtons Gesetze der Schwerkraft;52.20;0.12;wissen;Physik;Dieselben Gesetze gelten für fallende Äpfel und für Planeten.;7MELEbYHBG4
 1709;Schlacht bei Poltawa;49.59;34.55;macht;Großer Nordischer Krieg;Peter der Große schlägt Karl XII.;OEGpdQSi-DA
-1755;Erdbeben von Lissabon;38.72;-9.14;natur;Erdbeben;Beben, Flutwelle und Feuer zerstören die Stadt.;Ql8kvZmYF7s
+1755;Erdbeben von Lissabon;38.72;-9.14;natur;Erdbeben;Beben, Flutwelle und Feuer zerstören die Stadt.;nglkbzjmSA0
 1757;Schlacht bei Leuthen;51.14;16.75;macht;Siebenjähriger Krieg;Friedrich II. besiegt die Österreicher.;OACIPXRXaDY
 1777;Schlacht von Saratoga;43.00;-73.64;macht;Amerikanischer Unabhängigkeitskrieg;Wendepunkt für die Kolonien.;z9d8Auj5-Fo
 1784;Kant: Was ist Aufklärung?;54.71;20.51;glaube;Philosophie;Habe Mut, dich deines eigenen Verstandes zu bedienen.;amkc38Qeu1c
-1789;Sturm auf die Bastille;48.85;2.37;freiheit;Französische Revolution;Das Volk von Paris stürmt das Staatsgefängnis; die Revolution beginnt.;jd8G9csmxdY
+1789;Sturm auf die Bastille;48.85;2.37;freiheit;Französische Revolution;Das Volk von Paris stürmt das Staatsgefängnis; die Revolution beginnt.;IAV7Jj-AZ7g
 1791;Mozarts Zauberflöte;48.19;16.36;klang;Musik;In Wien wird die Oper kurz vor Mozarts Tod uraufgeführt.;9_8mHJeRrug
 1796;Erste Pockenimpfung;51.69;-2.46;wissen;Medizin;Edward Jenner impft mit Kuhpocken; die Pocken sind heute ausgerottet.;RhXg-YzAwb8
 1805;Seeschlacht von Trafalgar;36.29;-6.26;macht;Koalitionskriege;Nelson siegt und fällt.;Hn65vpYr-YY
@@ -97,7 +97,7 @@ jahr;name;lat;lon;kategorie;thema;text;video
 1943;Schlacht bei Kursk;51.73;36.19;macht;Zweiter Weltkrieg;Große Panzerschlacht an der Ostfront.;4HOcCfNnRVg
 1944;Landung in der Normandie;49.34;-0.60;macht;Zweiter Weltkrieg;D-Day am 6. Juni 1944.;DQtpWcWc21A
 1950;Landung bei Incheon;37.47;126.62;macht;Koreakrieg;UN-Truppen wenden das Kriegsgeschehen.;Hh3G_HXnIWA
-1954;Schlacht um Dien Bien Phu;21.39;103.02;macht;Indochinakrieg;Ende der französischen Herrschaft in Indochina.;55duMFwcOu0
+1954;Schlacht um Dien Bien Phu;21.39;103.02;macht;Indochinakrieg;Ende der französischen Herrschaft in Indochina.;XKj6F52Xdnw
 1968;Tet-Offensive;10.78;106.70;macht;Vietnamkrieg;Großangriff auf Städte in Südvietnam.;sIPgoYneewo
 1969;Erste Mondlandung;28.61;-80.60;entdecken;Raumfahrt;Von Florida aus startet Apollo 11; Menschen betreten den Mond.;rk40j5wYrJY
 1969;Woodstock;41.70;-74.88;klang;Popmusik;Hunderttausende feiern drei Tage Musik auf einer Wiese.;llChW1KVSK4
