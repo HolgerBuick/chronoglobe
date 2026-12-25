@@ -1,0 +1,10 @@
+{
+  "name": "chronoglobe",
+  "private": true,
+  "dependencies": {
+    "globe.gl": "^2.46.2",
+    "three-globe": "^2.45.7",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
