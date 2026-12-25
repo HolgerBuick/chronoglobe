@@ -20,6 +20,13 @@ for d in daten:
     e = wd.get(ids.get(d["name"]))
     if e:
         d.update({k: e[k] for k in ("q", "b", "t", "wde", "wen") if k in e})
+# Englische Videos: von Hand gewählt, sonst der Treffer zum Wikidata-Eintrag
+hand = json.loads((root/"src/videos_en.json").read_text(encoding="utf-8"))
+auto = json.loads((root/"punkte/videos.json").read_text(encoding="utf-8"))
+for d in daten:
+    v = hand.get(d["name"]) or auto.get(d.get("q"), {}).get("en")
+    if v:
+        d["en"].update(zip(("video", "titel", "kanal"), v))
 daten.sort(key=lambda d: d["jahr"])
 js = "const t=require(process.argv[1]+'/topojson-client');const w=require(process.argv[1]+'/world-atlas/countries-110m.json');const c=require(process.argv[1]+'/i18n-iso-countries');c.registerLocale(require(process.argv[1]+'/i18n-iso-countries/langs/de.json'));console.log(JSON.stringify(t.feature(w,w.objects.countries).features.map(f=>{const i=c.numericToAlpha3(f.id);f.properties={en:f.properties.name,de:(i&&c.getName(i,'de'))||f.properties.name,iso:i||null};return f})))"
 laender = subprocess.check_output(["node", "-e", js, str(nm)], text=True).strip()
@@ -29,4 +36,4 @@ html = (root/"src/app.html").read_text(encoding="utf-8")
 for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", (root/"src/reiche_de.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*BILD*/", bild), ("/*LIB*/", lib)):
     html = html.replace(k, v, 1)
 (root/"index.html").write_text(html, encoding="utf-8")
-print(len(daten), "Ereignisse,", sum(bool(d["video"]) for d in daten), "mit Video")
+print(len(daten), "Ereignisse,", sum(bool(d["video"]) for d in daten), "mit Video,", sum(bool(d["en"].get("video")) for d in daten), "mit englischem Video")

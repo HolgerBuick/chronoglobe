@@ -89,14 +89,14 @@ const reich=n=>L=='de'?REICHE_DE[n]||n:n;
 const TEXTE={
 de:{appKurz:'App & Teilen',installieren:'Als App installieren',datei:'Als Datei herunterladen',appTeilen:'ChronoGlobe teilen',offline:'Die installierte App öffnet auch ohne Internet. Videos und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
 quellen:'Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
-teilen:'Diesen Eintrag teilen',play:'▶ Zeitreise',pause:'❚❚ Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'alle Daten (Wikidata)',nurVideo:'nur mit Video',reiche:'Historische Reiche',wege:'Feldzüge',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',
+teilen:'Diesen Eintrag teilen',play:'▶ Zeitreise',pause:'❚❚ Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'alle Daten (Wikidata)',nurVideo:'nur mit Video',reiche:'Historische Reiche',wege:'Feldzüge',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
 ereignisse:'Einträge',von:'von',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',ytSuchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',zu:'Schließen',zeitleiste:'Zeitleiste',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
 ohneEbene:'Länderdaten: aus',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 ios:'Auf dem iPhone: unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.',browser:'Im Menü des Browsers „App installieren“ oder „Zum Startbildschirm“ wählen.'},
 en:{appKurz:'App & Share',installieren:'Install as app',datei:'Download as a file',appTeilen:'Share ChronoGlobe',offline:'The installed app also opens without internet. Videos and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
 quellen:'Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
-teilen:'Share this entry',play:'▶ Time travel',pause:'❚❚ Pause',jahre:'years',alleZeiten:'all times',mehr:'all data (Wikidata)',nurVideo:'with video only',reiche:'Historical realms',wege:'Campaigns',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',
+teilen:'Share this entry',play:'▶ Time travel',pause:'❚❚ Pause',jahre:'years',alleZeiten:'all times',mehr:'all data (Wikidata)',nurVideo:'with video only',reiche:'Historical realms',wege:'Campaigns',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
 ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',ytSuchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',zu:'Close',zeitleiste:'Timeline',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
 ohneEbene:'Country data: off',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
 epochen:['Early civilisations','Antiquity','Middle Ages','Early modern period','Industrial age','20th century','Present day'],
@@ -163,9 +163,17 @@ async function grenzen(j){
 // Daten von Wikidata, je Kategorie eine Datei (bekannteste zuerst)
 let daten=[], fakten=null;
 const eigene=new Set(DATEN.flatMap(d=>[d.q,d.name]));
-const laedt=Promise.all(Object.keys(KATS).map(k=>hole(`punkte/${k}.json`).then(a=>{
+// Videos zu Wikidata-Einträgen (videos.py): {q: {de:[id,titel,kanal], en:[…]}}
+const videos=hole('punkte/videos.json').catch(()=>({}));
+// Video in der gewählten Sprache, sonst in der anderen
+function video(d){
+ const de=d.kurz?d.vid&&d.vid.de:d.video&&[d.video,d.titel,d.kanal], en=d.kurz?d.vid&&d.vid.en:d.en.video&&[d.en.video,d.en.titel,d.en.kanal];
+ const v=L=='de'?de||en:en||de;
+ return v?{id:v[0],titel:v[1],kanal:v[2],sprache:v===de?'de':'en'}:null;
+}
+const laedt=Promise.all(Object.keys(KATS).map(k=>Promise.all([hole(`punkte/${k}.json`),videos]).then(([a,vids])=>{
  for(const [q,jahr,lat,lon,n,de,en,wde,wen,xde,xen,ade,aen,person] of a){if(eigene.has(q)||eigene.has(de))continue;
-  daten.push({kurz:true,q,kat:k,jahr,lat,lon,n,de,en:en||de,wde:wde===1?de:wde||'',wen:wen===1?en||de:wen||'',xde,xen,art:[ade,aen],person,
+  daten.push({kurz:true,q,vid:vids[q],kat:k,jahr,lat,lon,n,de,en:en||de,wde:wde===1?de:wde||'',wen:wen===1?en||de:wen||'',xde,xen,art:[ade,aen],person,
    bau:!person&&['staedte','kunst','glaube','wissen','klang'].includes(k)})}
  neu()},()=>{})));
 const imFenster=(d,j,f)=>f==9999||Math.abs(d.jahr-j)<=f;
@@ -173,7 +181,7 @@ const imFenster=(d,j,f)=>f==9999||Math.abs(d.jahr-j)<=f;
 function auswahl(liste,max){
  if(liste.length<=max)return liste;
  const nach={};for(const d of liste)(nach[d.kat]||(nach[d.kat]=[])).push(d);
- const g=Object.values(nach).map(a=>a.sort((x,y)=>y.n-x.n)).sort((a,b)=>a.length-b.length), aus=[];
+ const g=Object.values(nach).map(a=>a.sort((x,y)=>!!video(y)-!!video(x)||y.n-x.n)).sort((a,b)=>a.length-b.length), aus=[];
  g.forEach((a,i)=>aus.push(...a.slice(0,Math.ceil((max-aus.length)/(g.length-i)))));
  return aus;
 }
@@ -192,7 +200,7 @@ addEventListener('resize',()=>{globe.width(innerWidth).height(innerHeight);masse
 const masse=()=>document.documentElement.style.setProperty('--fuss',document.querySelector('footer').offsetHeight+16+'px');
 function eintrag(d,klick){
  const b=document.createElement('button');b.className='eintrag';b.style.setProperty('--f',KATS[d.kat][1]);
- b.innerHTML=`<i></i><b>${fmt(d.jahr)}</b><span>${sicher(feld(d,'name'))}${d.kurz?'':' <em>★</em>'}</span>`;b.onclick=klick;return b;
+ b.innerHTML=`<i></i><b>${fmt(d.jahr)}</b><span>${sicher(feld(d,'name'))}${d.kurz?'':' <em>★</em>'}${video(d)?' <em>▶</em>':''}</span>`;b.onclick=klick;return b;
 }
 function fuelleFakten(d){
  const e=fakten&&d.q&&fakten.get(d.q), b=(e&&e.b||d.b||[]).map(p=>p[L=='de'?0:1]), tote=e&&e.t||d.t;
@@ -218,11 +226,12 @@ function zeige(d){
  if(d.kat=='macht'&&!fakten)hole('schlachten/alle.json').then(a=>{fakten=new Map(a.map(e=>[e.q,e]));if(offen===d)fuelleFakten(d)},()=>{});
  const suche='https://www.youtube.com/results?search_query='+encodeURIComponent(feld(d,'name')+(L=='de'?' Doku':' documentary'));
  // Aus einer lokalen Datei verweigert YouTube das Einbetten
- const v=$('video'); $('quelle').textContent=d.titel?d.titel+(d.kanal?` (${t('kanal')}: ${d.kanal})`:''):'';
- if(!d.video) v.innerHTML=`${d.kurz?'':`<p>${t('keinVideo')}</p>`}<p><a href="${suche}" target="_blank" rel="noopener">${t('ytSuchen')}</a></p>`;
- else{const link=`<a href="https://www.youtube.com/watch?v=${d.video}" target="_blank" rel="noopener">${t('oeffnen')}</a>`;
-  v.innerHTML=location.protocol=='file:'?`<a href="https://www.youtube.com/watch?v=${d.video}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${d.video}/hqdefault.jpg" alt="${t('ansehen')}" style="width:100%;border-radius:10px"></a><p>${link}</p>`
-  :`<iframe src="https://www.youtube-nocookie.com/embed/${d.video}" title="${sicher(feld(d,'name'))}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
+ const v=$('video'), f=video(d);
+ $('quelle').textContent=f&&f.titel?f.titel+(f.kanal?` (${t('kanal')}: ${f.kanal})`:'')+(f.sprache!=L?` · ${t('andereSprache')}`:''):'';
+ if(!f) v.innerHTML=`${d.kurz?'':`<p>${t('keinVideo')}</p>`}<p><a href="${suche}" target="_blank" rel="noopener">${t('ytSuchen')}</a></p>`;
+ else{const url=`https://www.youtube.com/watch?v=${f.id}`, link=`<a href="${url}" target="_blank" rel="noopener">${t('oeffnen')}</a>`;
+  v.innerHTML=location.protocol=='file:'?`<a href="${url}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${f.id}/hqdefault.jpg" alt="${t('ansehen')}" style="width:100%;border-radius:10px"></a><p>${link}</p>`
+  :`<iframe src="https://www.youtube-nocookie.com/embed/${f.id}" title="${sicher(feld(d,'name'))}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
  const a=document.querySelector('aside');a.hidden=false;a.scrollTop=0;
 }
 function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;$('video').innerHTML='';offen=null;history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
@@ -230,7 +239,7 @@ $('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){s
 const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 function neu(){
  const j=jahrVon(+$('zeit').value)||1, f=+$('fenster').value;
- const quelle=$('mehr').checked&&!$('nurVideo').checked?DATEN.concat(daten):DATEN.filter(d=>!$('nurVideo').checked||d.video);
+ const quelle=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>!$('nurVideo').checked||video(d));
  const zeit=quelle.filter(d=>imFenster(d,j,f)), zahl={alle:zeit.length};
  for(const d of zeit)zahl[d.kat]=(zahl[d.kat]||0)+1;
  for(const b of $('kats').children)b.lastChild.textContent=(zahl[b.dataset.kat]||0).toLocaleString(L);
