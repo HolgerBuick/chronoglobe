@@ -74,3 +74,10 @@ Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die Ap
 ## Ausgang der Schlachten
 
 `python3 dbpedia.py` liest die Infoboxen der englischen Wikipedia über [DBpedia](https://www.dbpedia.org) (CC BY-SA), langsam und in Etappen; ein neuer Aufruf macht weiter. `python3 ausgang.py` schreibt daraus `schlachten/ausgang.json` (ebenfalls CC BY-SA). Was sich nicht sicher übersetzen lässt, bleibt englisch und ist so gekennzeichnet.
+
+## Lernpakete
+
+`lernen/*.txt` ist die Quelle der verbundenen Ereignisse (Jahr, Ort, Thema, Text, Ursachen und Folgen, deutsch und englisch).
+`lernen/bauen.py` (läuft in `build.py` mit) macht daraus zweierlei: Einträge auf dem Globus und die Dateien `lernen/*.json`
+für die [Lern-App](https://github.com/HolgerBuick/colab-knowledge-graph), die `lernen/index.json` als Katalog liest.
+Die `id` eines Ereignisses nie ändern: Links und Lernstand hängen daran.

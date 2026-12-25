@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "name": "ChronoGlobe",
+ "datasets": [
+  {
+   "title": "World History 1347–1789",
+   "file": "weltgeschichte-1347-1789.json",
+   "language": "English",
+   "description": "From the Black Death to the French Revolution: 69 events with place, year, causes and consequences.",
+   "bytes": 47682,
+   "sha1": "1f455cd379fd",
+   "structures": 76,
+   "connections": 77,
+   "de": {
+    "file": "de/weltgeschichte-1347-1789.json",
+    "language": "Deutsch",
+    "description": "Von der Pest bis zur Französischen Revolution: 69 Ereignisse mit Ort, Jahr, Ursachen und Folgen.",
+    "bytes": 55109,
+    "sha1": "49f56a927230",
+    "label": "Weltgeschichte 1347–1789"
+   }
+  }
+ ]
+}

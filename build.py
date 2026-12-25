@@ -1,6 +1,6 @@
 """Baut index.html. Aufruf: npm ci && python3 build.py"""
 import base64, json, pathlib, subprocess, sys
-root = pathlib.Path(__file__).parent; nm = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else root/"node_modules").resolve()
+root = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(root/"lernen")); import bauen; nm = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else root/"node_modules").resolve()
 daten = []
 lines = (root/"src/ereignisse.csv").read_text(encoding="utf-8").strip().split("\n")[1:]
 for l in lines:
@@ -20,11 +20,14 @@ for d in daten:
     e = wd.get(ids.get(d["name"]))
     if e:
         d.update({k: e[k] for k in ("q", "b", "t", "wde", "wen") if k in e})
+# Ereignisse der Lernpakete (lernen/*.txt); die Dateien für die Lern-App entstehen gleich mit
+bauen.main(); bauen.fuer_globus(daten)
 # Englische Videos: von Hand gewählt, sonst der Treffer zum Wikidata-Eintrag
 hand = json.loads((root/"src/videos_en.json").read_text(encoding="utf-8"))
 auto = json.loads((root/"punkte/videos.json").read_text(encoding="utf-8"))
 for d in daten:
     v = hand.get(d["name"]) or auto.get(d.get("q"), {}).get("en")
+    if not d["video"] and "de" in auto.get(d.get("q"), {}): d.update(zip(("video", "titel", "kanal"), auto[d["q"]]["de"]))
     if v:
         d["en"].update(zip(("video", "titel", "kanal"), v))
 daten.sort(key=lambda d: d["jahr"])
