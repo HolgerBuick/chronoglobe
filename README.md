@@ -49,3 +49,8 @@ Deutsch und Englisch, umschaltbar in der App oder per `?lang=en`. Englische Text
 ([Our World in Data](https://github.com/owid/co2-data), [energy-data](https://github.com/owid/energy-data), CC BY 4.0; BIP aus dem Maddison-Projekt)
 und die Welttemperatur ([NASA GISTEMP](https://github.com/datasets/global-temp)).
 Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
+
+## Schlachten
+
+`python3 schlachten.py` holt Schlachten und Belagerungen mit Ort und Jahr von Wikidata (CC0) nach `schlachten/alle.json`.
+Die Zuordnung zu den eigenen Ereignissen steht in `src/schlacht_ids.json`.

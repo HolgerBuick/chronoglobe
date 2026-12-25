@@ -14,6 +14,12 @@ for d in daten:
 en = {p[0]: p[1:] for p in (l.split(";", 3) for l in (root/"src/ereignisse_en.csv").read_text(encoding="utf-8").strip().split("\n")[1:])}
 for d in daten:
     d["en"] = dict(zip(("name", "thema", "text"), en[d["name"]]))
+ids = json.loads((root/"src/schlacht_ids.json").read_text(encoding="utf-8"))
+wd = {e["q"]: e for e in json.loads((root/"schlachten/alle.json").read_text(encoding="utf-8"))}
+for d in daten:
+    e = wd.get(ids.get(d["name"]))
+    if e:
+        d.update({k: e[k] for k in ("q", "b", "t", "wde", "wen") if k in e})
 daten.sort(key=lambda d: d["jahr"])
 js = "const t=require(process.argv[1]+'/topojson-client');const w=require(process.argv[1]+'/world-atlas/countries-110m.json');const c=require(process.argv[1]+'/i18n-iso-countries');c.registerLocale(require(process.argv[1]+'/i18n-iso-countries/langs/de.json'));console.log(JSON.stringify(t.feature(w,w.objects.countries).features.map(f=>{const i=c.numericToAlpha3(f.id);f.properties={en:f.properties.name,de:(i&&c.getName(i,'de'))||f.properties.name,iso:i||null};return f})))"
 laender = subprocess.check_output(["node", "-e", js, str(nm)], text=True).strip()
