@@ -2,12 +2,12 @@
 import base64, json, pathlib, subprocess, sys
 root = pathlib.Path(__file__).parent; nm = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else root/"node_modules").resolve()
 daten = []
-lines = (root/"src/schlachten.csv").read_text(encoding="utf-8").strip().split("\n")[1:]
+lines = (root/"src/ereignisse.csv").read_text(encoding="utf-8").strip().split("\n")[1:]
 for l in lines:
     p = l.split(";")
     # Der Text darf selbst Semikolons enthalten
-    j, name, lat, lon, krieg, text, video = p[:5] + [";".join(p[5:-1]), p[-1]]
-    daten.append(dict(jahr=int(j), name=name, lat=float(lat), lon=float(lon), krieg=krieg, text=text, video=video))
+    j, name, lat, lon, kat, thema, text, video = p[:6] + [";".join(p[6:-1]), p[-1]]
+    daten.append(dict(jahr=int(j), name=name, lat=float(lat), lon=float(lon), kat=kat, thema=thema, text=text, video=video))
 info = json.loads((root/"src/videos.json").read_text(encoding="utf-8"))
 for d in daten:
     d.update(info.get(d["video"], {}))
@@ -20,4 +20,4 @@ html = (root/"src/app.html").read_text(encoding="utf-8")
 for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*LAENDER*/", laender), ("/*BILD*/", bild), ("/*LIB*/", lib)):
     html = html.replace(k, v, 1)
 (root/"index.html").write_text(html, encoding="utf-8")
-print(len(daten), "Schlachten,", sum(bool(d["video"]) for d in daten), "mit Video")
+print(len(daten), "Ereignisse,", sum(bool(d["video"]) for d in daten), "mit Video")

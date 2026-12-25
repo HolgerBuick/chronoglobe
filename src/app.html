@@ -1,68 +1,115 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>ChronoGlobe</title>
+<meta name="description" content="Reise durch die Zeit auf dem Globus: Ereignisse der Weltgeschichte mit Video.">
+<meta name="theme-color" content="#070b14">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="ChronoGlobe"><meta property="og:description" content="Weltgeschichte auf dem Globus, mit Videos."><meta property="og:image" content="https://holgerbuick.github.io/chronoglobe/icon-512.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070b14;color:#e8ecf4;font:15px/1.4 system-ui,sans-serif;overflow:hidden}
 #globe{position:fixed;inset:0}
-header{position:fixed;top:14px;left:18px;pointer-events:none}h1{margin:0;font-size:20px}#jahr{font-size:38px;font-weight:700;color:#ffb347}
-#liste{position:fixed;left:18px;top:105px;bottom:130px;width:250px;overflow:auto}
-#liste button{display:block;width:100%;text-align:left;background:#111a2ccc;color:inherit;border:1px solid #26344f;border-radius:6px;padding:6px 9px;margin-bottom:5px;cursor:pointer}
-#liste button:hover{border-color:#ffb347}
-aside{position:fixed;right:14px;top:14px;width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 140px);overflow:auto;background:#111a2cf2;border:1px solid #26344f;border-radius:10px;padding:14px;display:none;z-index:5}
-aside h2{margin:0 30px 4px 0;font-size:18px}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}a{color:#ffb347}
-#zu{position:absolute;right:10px;top:8px;background:none;border:0;color:inherit;font-size:22px;cursor:pointer}
-footer{position:fixed;left:0;right:0;bottom:0;padding:10px 18px 12px;background:#0b1120f0;border-top:1px solid #26344f}
-.z{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#zeit{width:100%;accent-color:#ffb347;margin:0}
-footer button,select{background:#1a2540;color:inherit;border:1px solid #33456a;border-radius:6px;padding:5px 12px;cursor:pointer}
+header{position:fixed;top:calc(12px + env(safe-area-inset-top));left:18px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}h1{margin:0;font-size:20px}#jahr{font-size:38px;font-weight:700;color:#ffb347;line-height:1.15}
+nav{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+button,select,.knopf{font:inherit;background:#1a2540;color:inherit;border:1px solid #33456a;border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;min-height:38px}
+#liste{position:fixed;left:18px;top:112px;bottom:178px;width:260px;overflow:auto;z-index:4}
+#liste button{display:block;width:100%;text-align:left;background:#111a2ce6;border-color:#26344f;border-left:5px solid var(--f);margin-bottom:5px}
+#liste button:hover{border-color:#ffb347;border-left-color:var(--f)}
+aside{position:fixed;right:14px;top:66px;width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 250px);overflow:auto;background:#111a2cf7;border:1px solid #26344f;border-radius:12px;padding:14px;display:none;z-index:5}
+aside h2{margin:0 40px 4px 0;font-size:18px}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}a{color:#ffb347}
+#zu{position:absolute;right:8px;top:8px;background:none;border:0;font-size:22px}
+#menue{position:fixed;right:14px;top:62px;z-index:7;background:#111a2cf7;border:1px solid #33456a;border-radius:12px;padding:12px;display:grid;gap:8px;width:min(300px,calc(100vw - 28px))}
+#menue[hidden]{display:none}#menue .knopf{text-align:center}#menue p{margin:0;font-size:13px;color:#aab6d0}
+footer{position:fixed;left:0;right:0;bottom:0;padding:8px 14px calc(12px + env(safe-area-inset-bottom));background:#0b1120f2;border-top:1px solid #26344f;z-index:6}
+.z{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}#zeit{width:100%;accent-color:#ffb347;margin:4px 0 0;height:26px}
+#kats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+#kats button{flex:none;border-radius:99px;font-size:14px;display:flex;align-items:center;gap:6px}#kats i{width:10px;height:10px;border-radius:50%;background:var(--f)}
+#kats button[aria-pressed=true]{background:#e8ecf4;color:#0b1120;border-color:#e8ecf4}
 .skala{position:relative;height:16px;font-size:11px;color:#8896b3}.skala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-@media(max-width:700px){#liste{display:none}aside{top:auto;bottom:110px;max-height:60vh}}
+#hinweis{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);background:#e8ecf4;color:#0b1120;border-radius:8px;padding:8px 14px;z-index:9;max-width:90vw}#hinweis:empty{display:none}
+#listeAuf{display:none}@media(max-width:360px){.breit{display:none}}@media(min-width:1000px){#kats{flex-wrap:wrap}}
+@media(max-width:700px){#listeAuf{display:inline-block}#liste{display:none;left:10px;right:10px;width:auto}body.mitListe #liste{display:block}
+aside{top:auto;bottom:178px;right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 260px)}.z{gap:8px;font-size:13px}.z label span{display:none}}
 </style></head><body>
 <div id="globe"></div>
-<header><h1>ChronoGlobe</h1><div id="jahr"></div></header>
+<header><div><h1>ChronoGlobe</h1><div id="jahr"></div></div><nav><button id="listeAuf" aria-expanded="false">☰ Liste</button><button id="appAuf" aria-expanded="false">⤓ App<span class="breit"> &amp; Teilen</span></button></nav></header>
+<div id="menue" hidden>
+<button id="installieren">Als App installieren</button>
+<a class="knopf" href="index.html" download="ChronoGlobe.html">Als Datei herunterladen</a>
+<button id="teilen">ChronoGlobe teilen</button>
+<p>Die installierte App öffnet auch ohne Internet. Videos brauchen immer eine Verbindung.</p>
+</div>
 <div id="liste"></div>
-<aside><button id="zu" aria-label="Schließen">×</button><h2 id="titel"></h2><div id="info"></div><p id="text"></p><div id="video"></div><small id="quelle"></small></aside>
+<aside><button id="zu" aria-label="Schließen">×</button><h2 id="titel"></h2><div id="info"></div><p id="text"></p><div id="video"></div><p><button id="teilenEreignis">Dieses Ereignis teilen</button></p><small id="quelle"></small></aside>
+<div id="hinweis" role="status"></div>
 <footer>
-<div class="z"><button id="play">▶ Zeitreise</button><label>Zeitfenster <select id="fenster"><option value="10">± 10 Jahre</option><option value="50" selected>± 50 Jahre</option><option value="250">± 250 Jahre</option><option value="9999">alle</option></select></label><label><input type="checkbox" id="nurVideo"> nur mit Video</label><span id="anzahl"></span></div>
+<div id="kats" role="group" aria-label="Kategorien"></div>
+<div class="z"><button id="play">▶ Zeitreise</button><label><span>Zeitfenster </span><select id="fenster"><option value="50">± 50 Jahre</option><option value="250" selected>± 250 Jahre</option><option value="1000">± 1000 Jahre</option><option value="9999">alle Zeiten</option></select></label><label><input type="checkbox" id="nurVideo"> mit Video</label><span id="anzahl"></span></div>
 <input type="range" id="zeit" min="0" max="1000" aria-label="Zeitleiste"><div class="skala" id="skala"></div>
 </footer>
 <script>/*LIB*/</script>
 <script>
 const DATEN=/*DATEN*/, LAENDER=/*LAENDER*/, BILD="/*BILD*/";
 // Zeitleiste nicht linear: [Reglerposition, Jahr]
-const STUETZ=[[0,-1300],[130,-500],[260,1],[380,1000],[500,1500],[680,1800],[820,1900],[1000,2000]];
+const STUETZ=[[0,-3000],[130,-500],[260,1],[380,1000],[500,1500],[680,1800],[820,1900],[1000,2000]];
 const interp=(v,a,b)=>{for(let i=1;i<STUETZ.length;i++){const p=STUETZ[i-1],q=STUETZ[i];if(v<=q[a]||i==STUETZ.length-1)return p[b]+(v-p[a])/(q[a]-p[a])*(q[b]-p[b])}};
 const jahrVon=r=>Math.round(interp(r,0,1)), reglerVon=j=>interp(j,1,0);
 const fmt=j=>j<0?`${-j} v. Chr.`:`${j}`;
 const $=id=>document.getElementById(id);
+const KATS={macht:['Macht & Krieg','#ff5a36'],freiheit:['Freiheit & Rechte','#ffb347'],entdecken:['Entdecken','#4fd1ff'],wissen:['Erfinden & Erkennen','#7cf29a'],kunst:['Bauen & Gestalten','#f48fd8'],klang:['Wort & Klang','#c29bff'],glaube:['Glauben & Denken','#fff07a'],natur:['Naturgewalten','#d9a066']};
+const slug=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let kat='alle', offen=null;
 const globe=new Globe($('globe')).globeImageUrl(BILD).backgroundColor('#070b14')
  .polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonAltitude(.003)
- .pointLat('lat').pointLng('lon').pointColor(d=>d.video?'#ff5a36':'#ffd27a').pointAltitude(.012).pointRadius(.55)
+ .pointLat('lat').pointLng('lon').pointColor(d=>KATS[d.kat][1]).pointAltitude(.012).pointRadius(.55)
  .pointLabel(d=>`<b>${d.name}</b><br>${fmt(d.jahr)}`).onPointClick(zeige);
 globe.pointOfView({lat:40,lng:20,altitude:2});
 addEventListener('resize',()=>globe.width(innerWidth).height(innerHeight));
 function zeige(d){
- stopp(); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:1.4},900);
- $('titel').textContent=d.name; $('info').textContent=`${fmt(d.jahr)} · ${d.krieg}`; $('text').textContent=d.text;
+ stopp(); offen=d; history.replaceState(null,'','#'+slug(d.name)); $('menue').hidden=true; document.body.classList.remove('mitListe'); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:1.4},900);
+ $('titel').textContent=d.name; $('info').textContent=`${fmt(d.jahr)} · ${KATS[d.kat][0]} · ${d.thema}`; $('text').textContent=d.text;
  const suche='https://www.youtube.com/results?search_query='+encodeURIComponent(d.name+' Doku');
  // Aus einer lokalen Datei verweigert YouTube das Einbetten
- const v=$('video'); $('quelle').textContent=d.titel?`${d.titel} (Kanal: ${d.kanal})`:'';
+ const v=$('video'); $('quelle').textContent=d.titel?d.titel+(d.kanal?` (Kanal: ${d.kanal})`:''):'';
  if(!d.video) v.innerHTML=`<p>Noch kein Video hinterlegt.</p><a href="${suche}" target="_blank" rel="noopener">Auf YouTube suchen</a>`;
  else{const link=`<a href="https://www.youtube.com/watch?v=${d.video}" target="_blank" rel="noopener">Video auf YouTube öffnen</a>`;
   v.innerHTML=location.protocol=='file:'?`<a href="https://www.youtube.com/watch?v=${d.video}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${d.video}/hqdefault.jpg" alt="Video ansehen" style="width:100%;border-radius:6px"></a><p>${link}</p>`
   :`<iframe src="https://www.youtube-nocookie.com/embed/${d.video}" title="${d.name}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
  document.querySelector('aside').style.display='block';
 }
-$('zu').onclick=()=>{document.querySelector('aside').style.display='none';$('video').innerHTML=''};
+function schliessen(){document.querySelector('aside').style.display='none';$('video').innerHTML='';offen=null;history.replaceState(null,'',location.pathname+location.search)}
+$('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){schliessen();$('menue').hidden=true}});
 function neu(){
  const j=jahrVon(+$('zeit').value), f=+$('fenster').value;
- const s=DATEN.filter(d=>(f==9999||Math.abs(d.jahr-j)<=f)&&(!$('nurVideo').checked||d.video));
- $('jahr').textContent=fmt(j||1); $('anzahl').textContent=`${s.length} Schlachten sichtbar`;
+ const s=DATEN.filter(d=>(f==9999||Math.abs(d.jahr-j)<=f)&&(kat=='alle'||d.kat==kat)&&(!$('nurVideo').checked||d.video));
+ $('jahr').textContent=fmt(j||1); $('anzahl').textContent=`${s.length} ${s.length==1?'Ereignis':'Ereignisse'}`;
  globe.pointsData(s);
- $('liste').replaceChildren(...s.map(d=>{const b=document.createElement('button');b.textContent=`${d.video?'▶ ':''}${fmt(d.jahr)} · ${d.name}`;b.onclick=()=>zeige(d);return b}));
+ $('liste').replaceChildren(...s.map(d=>{const b=document.createElement('button');b.textContent=`${fmt(d.jahr)} · ${d.name}`;b.style.setProperty('--f',KATS[d.kat][1]);b.onclick=()=>zeige(d);return b}));
 }
 let lauf;
 function stopp(){clearInterval(lauf);lauf=null;$('play').textContent='▶ Zeitreise'}
 $('play').onclick=()=>{if(lauf)return stopp();if(+$('zeit').value>=1000)$('zeit').value=0;$('play').textContent='❚❚ Pause';
  lauf=setInterval(()=>{$('zeit').value=+$('zeit').value+3;neu();const s=globe.pointsData();if(s.length){const d=s[s.length-1];globe.pointOfView({lat:d.lat,lng:d.lon},600)}if(+$('zeit').value>=1000)stopp()},220)};
 $('zeit').oninput=()=>{stopp();neu()};$('fenster').onchange=$('nurVideo').onchange=neu;
-for(const j of [-500,1,1000,1500,1800,1900,2000]){const s=document.createElement('span');s.textContent=fmt(j);s.style.left=reglerVon(j)/10+'%';if(j==2000)s.style.transform='translateX(-100%)';$('skala').append(s)}
-$('zeit').value=Math.round(reglerVon(1800));neu();
+for(const j of [-3000,1,1000,1500,1800,1900,2000]){const s=document.createElement('span');s.textContent=fmt(j);s.style.left=reglerVon(j)/10+'%';if(j==2000)s.style.transform='translateX(-100%)';if(j==-3000)s.style.transform='none';$('skala').append(s)}
+for(const [k,[name,farbe]] of [['alle',['Alles','#e8ecf4']],...Object.entries(KATS)]){
+ const b=document.createElement('button'),i=document.createElement('i');b.style.setProperty('--f',farbe);b.setAttribute('aria-pressed',k=='alle');b.append(i,name);
+ b.onclick=()=>{kat=k;stopp();[...$('kats').children].forEach(c=>c.setAttribute('aria-pressed',c===b));
+  // Ist im Zeitfenster nichts aus der Kategorie, alle Zeiten zeigen
+  neu();if(!globe.pointsData().length){$('fenster').value='9999';neu()}};
+ $('kats').append(b);
+}
+$('zeit').value=Math.round(reglerVon(1700));neu();
+// Teilen und Installieren
+let tipp;const sage=t=>{$('hinweis').textContent=t;clearTimeout(tipp);tipp=setTimeout(()=>$('hinweis').textContent='',6000)};
+const BASIS=location.protocol=='file:'?'https://holgerbuick.github.io/chronoglobe/':location.origin+location.pathname.replace(/index\.html$/,'');
+async function teile(title,url){try{if(navigator.share)await navigator.share({title,url});else{await navigator.clipboard.writeText(url);sage('Link kopiert')}}catch(e){if(e.name!=='AbortError')sage(url)}}
+$('teilen').onclick=()=>teile('ChronoGlobe',BASIS);
+$('teilenEreignis').onclick=()=>offen&&teile(`${offen.name} (${fmt(offen.jahr)})`,BASIS+'#'+slug(offen.name));
+const menue=()=>{$('menue').hidden=!$('menue').hidden;$('appAuf').setAttribute('aria-expanded',!$('menue').hidden);if(!$('menue').hidden)schliessen()};
+$('appAuf').onclick=menue;
+$('listeAuf').onclick=()=>{const a=document.body.classList.toggle('mitListe');$('listeAuf').setAttribute('aria-expanded',a);$('menue').hidden=true;if(a)schliessen()};
+let angebot;addEventListener('beforeinstallprompt',e=>{e.preventDefault();angebot=e});
+$('installieren').onclick=async()=>{if(angebot){angebot.prompt();await angebot.userChoice;angebot=null}else sage(/iphone|ipad/i.test(navigator.userAgent)?'Auf dem iPhone: unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.':'Im Menü des Browsers „App installieren“ oder „Zum Startbildschirm“ wählen.')};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+// Direktlinks wie …/#fall-der-berliner-mauer
+function ausLink(){const d=DATEN.find(d=>slug(d.name)===location.hash.slice(1));if(!d)return;$('zeit').value=Math.round(reglerVon(d.jahr));kat='alle';neu();zeige(d)}
+addEventListener('hashchange',ausLink);ausLink();
 </script></body></html>

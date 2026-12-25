@@ -1,13 +1,17 @@
 # ChronoGlobe
 
-Globus mit Zeitleiste: Schlachten der Weltgeschichte mit passendem YouTube-Video.
+Globus mit Zeitleiste: Ereignisse der Weltgeschichte in acht Kategorien, mit passendem YouTube-Video.
+Installierbar als App, als Datei herunterladbar, jedes Ereignis hat einen eigenen Link.
+
+Live: https://holgerbuick.github.io/chronoglobe/
 
 ## Aufbau
 
 - `index.html` – die fertige Seite (wird erzeugt, nicht von Hand ändern)
-- `src/schlachten.csv` – Jahr, Name, Koordinaten, Krieg, Text, Video-ID
-- `src/videos.json` – Titel und Kanal je Video
+- `src/ereignisse.csv` – Jahr, Name, Koordinaten, Kategorie, Thema, Text, Video-ID
+- `src/videos.json` – Titel (und Kanal, falls bekannt) je Video
 - `src/app.html` – Oberfläche
+- `manifest.webmanifest`, `sw.js`, `icon*` – für die Installation
 
 ## Bauen
 
@@ -21,7 +25,7 @@ für die YouTube Data API v3 in der Umgebungsvariable `YT_KEY`. Schlüssel nie e
 
 ## Hinweise
 
-Die Videos sind nach Titel und Kanal ausgewählt und nicht inhaltlich geprüft.
+Die Videos sind nach Titel und Kanal bzw. Suchtreffer ausgewählt und nicht inhaltlich geprüft.
 Sie gehören ihren jeweiligen Urhebern.
 
 Verwendet: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), Erdtextur aus

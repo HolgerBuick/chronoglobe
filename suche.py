@@ -6,7 +6,7 @@ def api(pfad, **p):
     if os.environ.get("YT_KEY"): req.add_header("X-Goog-Api-Key", os.environ["YT_KEY"])
     return json.load(urllib.request.urlopen(req, timeout=30))
 alle = json.loads(cache.read_text()) if cache.exists() else {}
-for l in (root/"src/schlachten.csv").read_text(encoding="utf-8").strip().split("\n")[1:]:
+for l in (root/"src/ereignisse.csv").read_text(encoding="utf-8").strip().split("\n")[1:]:
     jahr, name = l.split(";")[:2]
     if name in alle: continue
     zusatz = f" {abs(int(jahr))}" + (" v. Chr." if int(jahr) < 0 else "")
@@ -19,4 +19,4 @@ for l in (root/"src/schlachten.csv").read_text(encoding="utf-8").strip().split("
         sprache=v["snippet"].get("defaultAudioLanguage", ""), embed=v["status"]["embeddable"],
         gesperrt=v["contentDetails"].get("regionRestriction", {})) for v in d]
     cache.write_text(json.dumps(alle, ensure_ascii=False, indent=1))
-print(len(alle), "Schlachten durchsucht")
+print(len(alle), "Ereignisse durchsucht")
