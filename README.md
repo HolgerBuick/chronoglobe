@@ -80,4 +80,5 @@ Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die Ap
 `lernen/*.txt` ist die Quelle der verbundenen Ereignisse (Jahr, Ort, Thema, Text, Ursachen und Folgen, deutsch und englisch).
 `lernen/bauen.py` (läuft in `build.py` mit) macht daraus zweierlei: Einträge auf dem Globus und die Dateien `lernen/*.json`
 für die [Lern-App](https://github.com/HolgerBuick/colab-knowledge-graph), die `lernen/index.json` als Katalog liest.
-Die `id` eines Ereignisses nie ändern: Links und Lernstand hängen daran.
+Die `id` eines Ereignisses nie ändern: Links und Lernstand hängen daran. Sie ist über alle Pakete hinweg einmalig.
+Ereignisse ab 1900 tragen ein Feld `radio` (Jahr oder Moment der [Radio-Zeitmaschine](https://github.com/HolgerBuick/radiotimemachine)), damit der Baukasten das passende Radio dazu öffnen kann.

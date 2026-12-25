@@ -1,0 +1,1529 @@
+{
+ "meta": {
+  "title": "World History 1900–1991",
+  "language": "English",
+  "description": "From the last tsar to the end of the Soviet Union: 65 events with place, year, causes and consequences.",
+  "words": {
+   "top": "Main topic",
+   "about": "What happened",
+   "how": "How it came about",
+   "consists": "Contains",
+   "links": "Causes & consequences",
+   "out": "Led to",
+   "in": "Caused by",
+   "link": "Cause and consequence",
+   "qlinkcard": "What caused what here, and how?",
+   "which": "Which event is this?",
+   "qpic": "Which event is shown in this image?",
+   "qname": "Which event is described here?",
+   "qpart": "Which topic does {a} belong to?",
+   "qlink": "How did {a} contribute to {b}?",
+   "qto": "{a} → {c}: what did this contribute to?",
+   "qfrom": "{c}: which event contributed to {a} in this way?"
+  },
+  "open": {
+   "name": "Show on the globe",
+   "url": "https://holgerbuick.github.io/chronoglobe/?lang=en#{id}"
+  }
+ },
+ "nodes": [
+  {
+   "id": "thema-weltkriege",
+   "name": "Age of the World Wars",
+   "parent": null,
+   "etymology": "",
+   "function": "Two wars that reach almost the whole world, and what happened between them."
+  },
+  {
+   "id": "thema-kalter-krieg",
+   "name": "Cold War",
+   "parent": null,
+   "etymology": "",
+   "function": "Two power blocs threaten each other with nuclear weapons and fight one another in other countries."
+  },
+  {
+   "id": "thema-rechte",
+   "name": "Freedom & Rights",
+   "parent": null,
+   "etymology": "",
+   "function": "People fight for independence, a voice and equal rights."
+  },
+  {
+   "id": "thema-raumfahrt",
+   "name": "Exploration & Spaceflight",
+   "parent": null,
+   "etymology": "",
+   "function": "The last blank spots on Earth and the first steps into space."
+  },
+  {
+   "id": "thema-technik",
+   "name": "Research, Technology & Disasters",
+   "parent": null,
+   "etymology": "",
+   "function": "What new technology makes possible, and what happens when it fails."
+  },
+  {
+   "id": "thema-kultur",
+   "name": "Music & Sport",
+   "parent": null,
+   "etymology": "",
+   "function": "Festivals and games that millions remember."
+  },
+  {
+   "id": "tsushima",
+   "name": "Battle of Tsushima",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "The Russian fleet sails halfway around the world and is almost completely destroyed by Japan. For the first time in a long while a country in Asia defeats a European great power.",
+   "year": 1905,
+   "place": "Korea Strait",
+   "geo": [
+    34.5,
+    129.8
+   ],
+   "radio": "1905"
+  },
+  {
+   "id": "suedpol",
+   "name": "Amundsen at the South Pole",
+   "parent": "thema-raumfahrt",
+   "etymology": "",
+   "function": "With four companions and sled dogs the Norwegian Roald Amundsen is the first to reach the South Pole. Robert Scott arrives five weeks later and dies on the way back.",
+   "year": 1911,
+   "place": "Antarctica",
+   "geo": [
+    -89.5,
+    0.0
+   ],
+   "radio": "1911"
+  },
+  {
+   "id": "titanic",
+   "name": "Sinking of the Titanic",
+   "parent": "thema-technik",
+   "etymology": "",
+   "function": "The largest ship in the world hits an iceberg on its first voyage. About 1,500 people die, partly because there are too few lifeboats.",
+   "year": 1912,
+   "place": "North Atlantic",
+   "geo": [
+    41.73,
+    -49.95
+   ],
+   "radio": "1912"
+  },
+  {
+   "id": "sarajevo",
+   "name": "Assassination in Sarajevo",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "A young Bosnian Serb shoots Franz Ferdinand, the heir to the Austrian throne, and his wife. Five weeks later the great powers of Europe are at war.",
+   "year": 1914,
+   "place": "Sarajevo, Bosnia and Herzegovina",
+   "geo": [
+    43.86,
+    18.43
+   ],
+   "radio": "1914"
+  },
+  {
+   "id": "marne",
+   "name": "Battle of the Marne",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "French and British troops stop the German advance just before Paris. The quick victory Germany had counted on does not come.",
+   "year": 1914,
+   "place": "East of Paris, France",
+   "geo": [
+    49.0,
+    3.4
+   ],
+   "radio": "1914"
+  },
+  {
+   "id": "gallipoli",
+   "name": "Battle of Gallipoli",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "British, French, Australian and New Zealand troops land at the Dardanelles. The Ottomans hold out, and after months the attackers withdraw.",
+   "year": 1915,
+   "place": "Gallipoli, Turkey",
+   "geo": [
+    40.24,
+    26.28
+   ],
+   "radio": "1915"
+  },
+  {
+   "id": "verdun",
+   "name": "Battle of Verdun",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "For ten months Germans and French fight over a few kilometres. Hundreds of thousands are killed or wounded, and the front hardly moves.",
+   "year": 1916,
+   "place": "Verdun, France",
+   "geo": [
+    49.16,
+    5.39
+   ],
+   "radio": "1916"
+  },
+  {
+   "id": "somme",
+   "name": "Battle of the Somme",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "British and French troops attack the German trenches. Almost 20,000 British soldiers die on the first day; the first tanks in history change little.",
+   "year": 1916,
+   "place": "Somme, France",
+   "geo": [
+    50.02,
+    2.7
+   ],
+   "radio": "1916"
+  },
+  {
+   "id": "oktoberrevolution",
+   "name": "October Revolution",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "Lenin's Bolsheviks overthrow the government that took power after the fall of the tsar. They promise peace, land and bread; civil war and dictatorship follow.",
+   "year": 1917,
+   "place": "Saint Petersburg, Russia",
+   "geo": [
+    59.94,
+    30.31
+   ],
+   "radio": "1917"
+  },
+  {
+   "id": "spanische-grippe",
+   "name": "Spanish Flu",
+   "parent": "thema-technik",
+   "etymology": "",
+   "function": "One of the first known outbreaks hits an army camp in Kansas. In three waves tens of millions of people die around the world, many of them young adults.",
+   "year": 1918,
+   "place": "Kansas, USA",
+   "geo": [
+    39.06,
+    -96.78
+   ],
+   "radio": "1918"
+  },
+  {
+   "id": "republik",
+   "name": "Proclamation of the Republic in Berlin",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "Sailors and workers rise up and the emperor goes. On 9 November Philipp Scheidemann proclaims the republic from the Reichstag; soon women may vote too.",
+   "year": 1918,
+   "place": "Berlin, Germany",
+   "geo": [
+    52.52,
+    13.38
+   ],
+   "radio": "1918"
+  },
+  {
+   "id": "friedensvertrag",
+   "name": "Treaty of Versailles",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "Germany loses territory and its colonies, has to disarm and pay for damage. The treaty holds it and its allies responsible for the war.",
+   "year": 1919,
+   "place": "Versailles, France",
+   "geo": [
+    48.8,
+    2.12
+   ],
+   "radio": "1919"
+  },
+  {
+   "id": "rundfunk",
+   "name": "Radio Broadcasting Begins",
+   "parent": "thema-technik",
+   "etymology": "",
+   "function": "On election night the station KDKA reports who will be president of the USA. Wireless for a few turns into radio for everyone, and soon stations broadcast in many countries.",
+   "year": 1920,
+   "place": "Pittsburgh, USA",
+   "geo": [
+    40.44,
+    -79.99
+   ],
+   "radio": "1920"
+  },
+  {
+   "id": "penicillin",
+   "name": "Discovery of Penicillin",
+   "parent": "thema-technik",
+   "etymology": "",
+   "function": "Alexander Fleming notices that a mould in a dish kills bacteria. More than ten years later other researchers turn it into a medicine.",
+   "year": 1928,
+   "place": "London, England",
+   "geo": [
+    51.52,
+    -0.17
+   ],
+   "radio": "1928"
+  },
+  {
+   "id": "boersenkrach",
+   "name": "Wall Street Crash",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "In October share prices on Wall Street collapse. Banks and companies fail and millions lose their jobs; the crisis reaches the whole world.",
+   "year": 1929,
+   "place": "New York, USA",
+   "geo": [
+    40.71,
+    -74.01
+   ],
+   "radio": "1929"
+  },
+  {
+   "id": "salzmarsch",
+   "name": "Gandhi's Salt March",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "Gandhi walks to the sea for 24 days and picks up salt there, although only the British government may do so. Tens of thousands follow his example and go to prison.",
+   "year": 1930,
+   "place": "Dandi, India",
+   "geo": [
+    20.89,
+    72.8
+   ],
+   "radio": "1930"
+  },
+  {
+   "id": "machtergreifung",
+   "name": "Hitler Becomes Chancellor",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "On 30 January Adolf Hitler becomes chancellor. Within a few months he abolishes democracy, bans other parties and has opponents locked up.",
+   "year": 1933,
+   "place": "Berlin, Germany",
+   "geo": [
+    52.51,
+    13.38
+   ],
+   "radio": "machtergreifung"
+  },
+  {
+   "id": "olympia-berlin",
+   "name": "Olympic Games in Berlin",
+   "parent": "thema-kultur",
+   "etymology": "",
+   "function": "The dictatorship presents itself to the world as a peaceful host. The star of the games is the Black American Jesse Owens with four gold medals.",
+   "year": 1936,
+   "place": "Berlin, Germany",
+   "geo": [
+    52.51,
+    13.24
+   ],
+   "radio": "olympia36"
+  },
+  {
+   "id": "hindenburg",
+   "name": "Hindenburg Disaster",
+   "parent": "thema-technik",
+   "etymology": "",
+   "function": "The airship catches fire while landing and burns in about half a minute. 36 people die, and the age of the great airships is over.",
+   "year": 1937,
+   "place": "Lakehurst, USA",
+   "geo": [
+    40.03,
+    -74.33
+   ],
+   "radio": "hindenburg"
+  },
+  {
+   "id": "kriegsbeginn",
+   "name": "Invasion of Poland",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "On 1 September Germany attacks Poland. Britain and France declare war, and soon afterwards the Soviet Union also marches into Poland.",
+   "year": 1939,
+   "place": "Gdańsk, Poland",
+   "geo": [
+    54.41,
+    18.67
+   ],
+   "radio": "weltkrieg2-beginn"
+  },
+  {
+   "id": "duenkirchen",
+   "name": "Rescue from Dunkirk",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "British and French soldiers are trapped on the beach. Warships and many small private boats carry more than 330,000 of them to England.",
+   "year": 1940,
+   "place": "Dunkirk, France",
+   "geo": [
+    51.04,
+    2.38
+   ],
+   "radio": "dunkirk"
+  },
+  {
+   "id": "luftschlacht",
+   "name": "Battle of Britain",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "The German air force bombs airfields and cities to prepare a landing. The British pilots hold out, and the landing is called off.",
+   "year": 1940,
+   "place": "Southern England",
+   "geo": [
+    51.2,
+    0.5
+   ],
+   "radio": "1940"
+  },
+  {
+   "id": "pearl-harbor",
+   "name": "Attack on Pearl Harbor",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "On 7 December Japanese planes make a surprise attack on the US fleet. About 2,400 Americans die; the next day the USA is at war.",
+   "year": 1941,
+   "place": "Hawaii, USA",
+   "geo": [
+    21.36,
+    -157.95
+   ],
+   "radio": "pearl-harbor"
+  },
+  {
+   "id": "midway",
+   "name": "Battle of Midway",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "The USA know Japan's plan because they have read its secret code. Japan loses four aircraft carriers and with them its superiority in the Pacific.",
+   "year": 1942,
+   "place": "Midway Atoll, Pacific",
+   "geo": [
+    28.21,
+    -177.38
+   ],
+   "radio": "1942"
+  },
+  {
+   "id": "alamein",
+   "name": "Battle of El Alamein",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "British troops under General Montgomery defeat Rommel's German and Italian forces. The way to the Suez Canal stays blocked.",
+   "year": 1942,
+   "place": "El Alamein, Egypt",
+   "geo": [
+    30.83,
+    28.95
+   ],
+   "radio": "1942"
+  },
+  {
+   "id": "stalingrad",
+   "name": "Battle of Stalingrad",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "In November the Red Army encircles the German 6th Army in the city. Hunger, cold and fighting kill hundreds of thousands; in February the last Germans surrender.",
+   "year": 1942,
+   "place": "Volgograd, Russia",
+   "geo": [
+    48.71,
+    44.51
+   ],
+   "radio": "1942"
+  },
+  {
+   "id": "kursk",
+   "name": "Battle of Kursk",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "In one of the largest tank battles in history the last major German attack in the east fails. From now on it is mostly the Red Army that attacks.",
+   "year": 1943,
+   "place": "Kursk, Russia",
+   "geo": [
+    51.73,
+    36.19
+   ],
+   "radio": "1943"
+  },
+  {
+   "id": "normandie",
+   "name": "Normandy Landings",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "On 6 June, D-Day, more than 150,000 Allied soldiers land in France. Less than three months later Paris is free.",
+   "year": 1944,
+   "place": "Normandy, France",
+   "geo": [
+    49.34,
+    -0.6
+   ],
+   "radio": "dday"
+  },
+  {
+   "id": "auschwitz",
+   "name": "Liberation of Auschwitz",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "On 27 January Soviet soldiers reach the camp where the Nazis murdered more than one million people, most of them Jews.",
+   "year": 1945,
+   "place": "Oświęcim, Poland",
+   "geo": [
+    50.03,
+    19.18
+   ],
+   "radio": "1945"
+  },
+  {
+   "id": "kriegsende",
+   "name": "End of the War in Europe",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "Berlin has been taken and Hitler has killed himself. On 8 May the German armed forces surrender; the victors divide the country into four zones.",
+   "year": 1945,
+   "place": "Berlin, Germany",
+   "geo": [
+    52.49,
+    13.54
+   ],
+   "radio": "kriegsende45"
+  },
+  {
+   "id": "hiroshima",
+   "name": "Atomic Bomb on Hiroshima",
+   "parent": "thema-weltkriege",
+   "etymology": "",
+   "function": "On 6 August the USA drop a single bomb and destroy the city; tens of thousands die at once. After a second bomb on Nagasaki Japan surrenders.",
+   "year": 1945,
+   "place": "Hiroshima, Japan",
+   "geo": [
+    34.39,
+    132.45
+   ],
+   "radio": "hiroshima"
+  },
+  {
+   "id": "vereinte-nationen",
+   "name": "Founding of the United Nations",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "In June 50 countries agree on a charter: disputes are to be settled peacefully. Five victorious powers get the right to block decisions.",
+   "year": 1945,
+   "place": "San Francisco, USA",
+   "geo": [
+    37.78,
+    -122.42
+   ],
+   "radio": "1945"
+  },
+  {
+   "id": "indien",
+   "name": "India Becomes Independent",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "At midnight on 15 August British rule ends. The country is divided into India and Pakistan; millions flee and hundreds of thousands die.",
+   "year": 1947,
+   "place": "New Delhi, India",
+   "geo": [
+    28.61,
+    77.21
+   ],
+   "radio": "1947"
+  },
+  {
+   "id": "israel",
+   "name": "Founding of the State of Israel",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "On 14 May David Ben-Gurion proclaims the State of Israel. Arab neighbours attack; during the war about 700,000 Palestinians lose their homes.",
+   "year": 1948,
+   "place": "Tel Aviv, Israel",
+   "geo": [
+    32.06,
+    34.77
+   ],
+   "radio": "1948"
+  },
+  {
+   "id": "luftbruecke",
+   "name": "Berlin Airlift",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "The Soviet Union blocks all roads to West Berlin. For almost a year planes of the Western powers bring coal and food into the city.",
+   "year": 1948,
+   "place": "Berlin, Germany",
+   "geo": [
+    52.48,
+    13.4
+   ],
+   "radio": "luftbruecke"
+  },
+  {
+   "id": "erklaerung-menschenrechte",
+   "name": "Universal Declaration of Human Rights",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "On 10 December the United Nations adopt 30 articles that are meant for every human being. Eleanor Roosevelt leads the work on them.",
+   "year": 1948,
+   "place": "Paris, France",
+   "geo": [
+    48.86,
+    2.29
+   ],
+   "radio": "1948"
+  },
+  {
+   "id": "zwei-staaten",
+   "name": "Two German States",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "In May the Federal Republic with its Basic Law is founded in the west, in October the GDR led by the SED in the east.",
+   "year": 1949,
+   "place": "Bonn, Germany",
+   "geo": [
+    50.72,
+    7.12
+   ],
+   "radio": "zweistaaten"
+  },
+  {
+   "id": "volksrepublik",
+   "name": "Founding of the People's Republic of China",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "After a long civil war the Communists win. On 1 October Mao Zedong proclaims the new state, and his opponents withdraw to Taiwan.",
+   "year": 1949,
+   "place": "Beijing, China",
+   "geo": [
+    39.91,
+    116.39
+   ],
+   "radio": "1949"
+  },
+  {
+   "id": "incheon",
+   "name": "Landing at Incheon",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "North Korea has taken almost all of the South. United Nations troops land behind the front and turn the Korean War around; later China steps in.",
+   "year": 1950,
+   "place": "Incheon, South Korea",
+   "geo": [
+    37.47,
+    126.62
+   ],
+   "radio": "1950"
+  },
+  {
+   "id": "everest",
+   "name": "First Ascent of Mount Everest",
+   "parent": "thema-raumfahrt",
+   "etymology": "",
+   "function": "On 29 May the New Zealander Edmund Hillary and the Sherpa Tenzing Norgay are the first people known to stand on the highest mountain on Earth.",
+   "year": 1953,
+   "place": "Himalayas, Nepal",
+   "geo": [
+    27.99,
+    86.93
+   ],
+   "radio": "1953"
+  },
+  {
+   "id": "siebzehnter-juni",
+   "name": "Uprising in East Germany",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "Construction workers go on strike against higher work quotas. On 17 June about a million people demand free elections; Soviet tanks crush the uprising.",
+   "year": 1953,
+   "place": "East Berlin, Germany",
+   "geo": [
+    52.51,
+    13.39
+   ],
+   "radio": "juni53"
+  },
+  {
+   "id": "dien-bien-phu",
+   "name": "Battle of Dien Bien Phu",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "Vietnamese fighters drag guns over the mountains and besiege the French fortress. After eight weeks France gives up and leaves Indochina.",
+   "year": 1954,
+   "place": "Điện Biên Phủ, Vietnam",
+   "geo": [
+    21.39,
+    103.02
+   ],
+   "radio": "1954"
+  },
+  {
+   "id": "wunder-von-bern",
+   "name": "The Miracle of Bern",
+   "parent": "thema-kultur",
+   "etymology": "",
+   "function": "In the World Cup final West Germany beats the great favourites Hungary 3–2. Millions listen to Herbert Zimmermann's commentary on the radio.",
+   "year": 1954,
+   "place": "Bern, Switzerland",
+   "geo": [
+    46.96,
+    7.46
+   ],
+   "radio": "bern"
+  },
+  {
+   "id": "busboykott",
+   "name": "Montgomery Bus Boycott",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "Rosa Parks refuses to give up her bus seat for a white man and is arrested. For over a year Black people do not ride the buses, until segregation there is banned.",
+   "year": 1955,
+   "place": "Montgomery, USA",
+   "geo": [
+    32.38,
+    -86.31
+   ],
+   "radio": "1955"
+  },
+  {
+   "id": "ungarn-aufstand",
+   "name": "Hungarian Uprising",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "Students and workers demand free elections and the withdrawal of Soviet troops. Moscow sends tanks, thousands die and about 200,000 people flee.",
+   "year": 1956,
+   "place": "Budapest, Hungary",
+   "geo": [
+    47.5,
+    19.04
+   ],
+   "radio": "ungarn"
+  },
+  {
+   "id": "sputnik",
+   "name": "Sputnik Orbits the Earth",
+   "parent": "thema-raumfahrt",
+   "etymology": "",
+   "function": "The Soviet Union puts the first satellite into space. Its beeping can be heard everywhere with simple radio sets and alarms the West.",
+   "year": 1957,
+   "place": "Baikonur, Kazakhstan",
+   "geo": [
+    45.92,
+    63.34
+   ],
+   "radio": "1957"
+  },
+  {
+   "id": "gagarin",
+   "name": "Gagarin Flies into Space",
+   "parent": "thema-raumfahrt",
+   "etymology": "",
+   "function": "On 12 April Yuri Gagarin is the first human to circle the Earth in space. The flight takes 108 minutes.",
+   "year": 1961,
+   "place": "Baikonur, Kazakhstan",
+   "geo": [
+    45.92,
+    63.34
+   ],
+   "radio": "1961"
+  },
+  {
+   "id": "mauerbau",
+   "name": "Building of the Berlin Wall",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "In the night to 13 August the GDR closes the border to West Berlin with barbed wire, then with concrete. Families and friends are separated.",
+   "year": 1961,
+   "place": "Berlin, Germany",
+   "geo": [
+    52.53,
+    13.39
+   ],
+   "radio": "mauerbau"
+  },
+  {
+   "id": "kubakrise",
+   "name": "Cuban Missile Crisis",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "The Soviet Union puts nuclear missiles on Cuba. For thirteen days the world is on the brink of nuclear war, then both sides withdraw missiles.",
+   "year": 1962,
+   "place": "San Cristóbal, Cuba",
+   "geo": [
+    22.72,
+    -83.05
+   ],
+   "radio": "kuba"
+  },
+  {
+   "id": "marsch-washington",
+   "name": "March on Washington",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "About 250,000 people demand equal rights for Black Americans. Martin Luther King gives his famous speech \"I Have a Dream\".",
+   "year": 1963,
+   "place": "Washington, USA",
+   "geo": [
+    38.89,
+    -77.05
+   ],
+   "radio": "mlk"
+  },
+  {
+   "id": "kennedy",
+   "name": "Assassination of John F. Kennedy",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "The president of the USA is shot dead in an open car on 22 November. The suspect, Lee Harvey Oswald, is himself killed two days later.",
+   "year": 1963,
+   "place": "Dallas, USA",
+   "geo": [
+    32.78,
+    -96.81
+   ],
+   "radio": "kennedy"
+  },
+  {
+   "id": "sechstagekrieg",
+   "name": "Six-Day War",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "Israel defeats Egypt, Jordan and Syria. Among other areas it occupies the West Bank, the Gaza Strip, Sinai and the Golan Heights.",
+   "year": 1967,
+   "place": "Jerusalem",
+   "geo": [
+    31.78,
+    35.23
+   ],
+   "radio": "sechstage"
+  },
+  {
+   "id": "tet",
+   "name": "Tet Offensive",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "At the Vietnamese new year festival North Vietnam and the Viet Cong attack more than a hundred towns. They are beaten back, but in the USA hardly anyone still believes in victory.",
+   "year": 1968,
+   "place": "Ho Chi Minh City, Vietnam",
+   "geo": [
+    10.78,
+    106.7
+   ],
+   "radio": "1968"
+  },
+  {
+   "id": "prag",
+   "name": "End of the Prague Spring",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "Czechoslovakia tries out \"socialism with a human face\". On 21 August Warsaw Pact tanks roll in and end the reforms.",
+   "year": 1968,
+   "place": "Prague, Czechia",
+   "geo": [
+    50.08,
+    14.43
+   ],
+   "radio": "prag"
+  },
+  {
+   "id": "mondlandung",
+   "name": "First Moon Landing",
+   "parent": "thema-raumfahrt",
+   "etymology": "",
+   "function": "Apollo 11 lifts off from Florida. On 20 July Neil Armstrong and Buzz Aldrin land on the Moon; hundreds of millions watch and listen.",
+   "year": 1969,
+   "place": "Cape Canaveral, USA",
+   "geo": [
+    28.61,
+    -80.6
+   ],
+   "radio": "mond"
+  },
+  {
+   "id": "woodstock",
+   "name": "Woodstock",
+   "parent": "thema-kultur",
+   "etymology": "",
+   "function": "More than 400,000 young people listen to three days of music in a field, in rain and mud. The festival becomes a symbol of the hippie era.",
+   "year": 1969,
+   "place": "Bethel, USA",
+   "geo": [
+    41.7,
+    -74.88
+   ],
+   "radio": "1969"
+  },
+  {
+   "id": "olympia-muenchen",
+   "name": "Munich Olympics Attack",
+   "parent": "thema-kultur",
+   "etymology": "",
+   "function": "Palestinian terrorists take Israeli athletes hostage. Eleven Israelis and a policeman die, and the rescue attempt fails.",
+   "year": 1972,
+   "place": "Munich, Germany",
+   "geo": [
+    48.18,
+    11.55
+   ],
+   "radio": "muenchen72"
+  },
+  {
+   "id": "nixon",
+   "name": "Resignation of Richard Nixon",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "People working for the president broke into his opponents' offices, and Nixon covered it up. When tapes prove it, he becomes the first US president to resign.",
+   "year": 1974,
+   "place": "Washington, USA",
+   "geo": [
+    38.9,
+    -77.04
+   ],
+   "radio": "nixon"
+  },
+  {
+   "id": "challenger",
+   "name": "Challenger Disaster",
+   "parent": "thema-raumfahrt",
+   "etymology": "",
+   "function": "73 seconds after launch the space shuttle breaks apart because a sealing ring fails in the cold. All seven people on board die, among them a teacher.",
+   "year": 1986,
+   "place": "Cape Canaveral, USA",
+   "geo": [
+    28.61,
+    -80.6
+   ],
+   "radio": "challenger"
+  },
+  {
+   "id": "tschernobyl",
+   "name": "Chernobyl Disaster",
+   "parent": "thema-technik",
+   "etymology": "",
+   "function": "During a test on 26 April a reactor explodes. A radioactive cloud drifts across Europe; at first the government says nothing.",
+   "year": 1986,
+   "place": "Pripyat, Ukraine",
+   "geo": [
+    51.39,
+    30.1
+   ],
+   "radio": "1986"
+  },
+  {
+   "id": "tiananmen",
+   "name": "Crackdown on the Protests in Beijing",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "For weeks students on Tiananmen Square call for more freedom. On 4 June the army clears it by force; hundreds, perhaps thousands, die.",
+   "year": 1989,
+   "place": "Beijing, China",
+   "geo": [
+    39.9,
+    116.4
+   ],
+   "radio": "tiananmen"
+  },
+  {
+   "id": "mauerfall",
+   "name": "Fall of the Berlin Wall",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "After weeks of peaceful protest the GDR announces new travel rules on 9 November, effective \"immediately\". Thousands crowd to the border until the gates open.",
+   "year": 1989,
+   "place": "Berlin, Germany",
+   "geo": [
+    52.52,
+    13.38
+   ],
+   "radio": "mauerfall"
+  },
+  {
+   "id": "mandela",
+   "name": "Nelson Mandela Is Released",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "After 27 years in prison Mandela walks free on 11 February. He negotiates the end of racial segregation and becomes president four years later.",
+   "year": 1990,
+   "place": "Paarl, South Africa",
+   "geo": [
+    -33.84,
+    19.06
+   ],
+   "radio": "1990"
+  },
+  {
+   "id": "einheit",
+   "name": "German Reunification",
+   "parent": "thema-rechte",
+   "etymology": "",
+   "function": "On 3 October the GDR joins the Federal Republic. Before that the four victorious powers agreed that Germany would again be fully in charge of its own affairs.",
+   "year": 1990,
+   "place": "Berlin, Germany",
+   "geo": [
+    52.52,
+    13.37
+   ],
+   "radio": "einheit"
+  },
+  {
+   "id": "sowjetunion",
+   "name": "End of the Soviet Union",
+   "parent": "thema-kalter-krieg",
+   "etymology": "",
+   "function": "One republic after another declares independence. On 25 December Mikhail Gorbachev resigns, and the red flag over the Kremlin is lowered.",
+   "year": 1991,
+   "place": "Moscow, Russia",
+   "geo": [
+    55.75,
+    37.62
+   ],
+   "radio": "sowjetunion"
+  }
+ ],
+ "edges": [
+  {
+   "id": "tsushima--oktoberrevolution",
+   "from": "tsushima",
+   "to": "oktoberrevolution",
+   "name": "Weakened tsarist empire",
+   "etymology": "",
+   "function": "The defeat by Japan sets off uprisings even then. Trust in the tsar never fully returns."
+  },
+  {
+   "id": "suedpol--everest",
+   "from": "suedpol",
+   "to": "everest",
+   "name": "The last great goal",
+   "etymology": "",
+   "function": "Once both poles have been reached, the highest mountain is seen as the \"third pole\". From now on expeditions try to climb it."
+  },
+  {
+   "id": "titanic--rundfunk",
+   "from": "titanic",
+   "to": "rundfunk",
+   "name": "Rules for wireless",
+   "etymology": "",
+   "function": "After the disaster a law in the USA requires licences for wireless stations. With such a licence the first big radio station later goes on air."
+  },
+  {
+   "id": "rundfunk--olympia-berlin",
+   "from": "rundfunk",
+   "to": "olympia-berlin",
+   "name": "Games for the radio",
+   "etymology": "",
+   "function": "More than 2,000 broadcasts go out to many countries. This is how the regime's show reaches millions."
+  },
+  {
+   "id": "rundfunk--hindenburg",
+   "from": "rundfunk",
+   "to": "hindenburg",
+   "name": "Reporting from the scene",
+   "etymology": "",
+   "function": "Reporter Herbert Morrison is recording the landing when the fire breaks out. His voice makes the disaster known around the world."
+  },
+  {
+   "id": "rundfunk--wunder-von-bern",
+   "from": "rundfunk",
+   "to": "wunder-von-bern",
+   "name": "Football on the radio",
+   "etymology": "",
+   "function": "Few people own a television. Almost the whole country sits together in front of the radio and cheers."
+  },
+  {
+   "id": "sarajevo--marne",
+   "from": "sarajevo",
+   "to": "marne",
+   "name": "Alliances pull Europe into war",
+   "etymology": "",
+   "function": "Austria attacks Serbia, Russia helps Serbia, Germany helps Austria and marches through Belgium into France."
+  },
+  {
+   "id": "sarajevo--oktoberrevolution",
+   "from": "sarajevo",
+   "to": "oktoberrevolution",
+   "name": "War-weary Russia",
+   "etymology": "",
+   "function": "Millions of dead and hunger bring down first the tsar and then the government that wants to go on fighting."
+  },
+  {
+   "id": "marne--gallipoli",
+   "from": "marne",
+   "to": "gallipoli",
+   "name": "Looking for another way",
+   "etymology": "",
+   "function": "Because nothing moves in the west any more, the Allies want to defeat the Ottoman Empire and reach Russia."
+  },
+  {
+   "id": "marne--verdun",
+   "from": "marne",
+   "to": "verdun",
+   "name": "Trench warfare",
+   "etymology": "",
+   "function": "Both sides dig in. Now the enemy is to be worn down by endless attacks."
+  },
+  {
+   "id": "marne--spanische-grippe",
+   "from": "marne",
+   "to": "spanische-grippe",
+   "name": "Soldiers spread the virus",
+   "etymology": "",
+   "function": "The war brings millions of soldiers into crowded camps and onto ships. This spreads the disease quickly across the continents."
+  },
+  {
+   "id": "verdun--somme",
+   "from": "verdun",
+   "to": "somme",
+   "name": "Relief for France",
+   "etymology": "",
+   "function": "The attack is meant to draw German troops away from the fortress under pressure."
+  },
+  {
+   "id": "somme--republik",
+   "from": "somme",
+   "to": "republik",
+   "name": "Exhausted empire",
+   "etymology": "",
+   "function": "The great battles cost strength that Germany cannot replace. In the end soldiers and workers have had enough."
+  },
+  {
+   "id": "oktoberrevolution--republik",
+   "from": "oktoberrevolution",
+   "to": "republik",
+   "name": "The example of the councils",
+   "etymology": "",
+   "function": "In German cities, too, workers and soldiers form councils as in Russia. The majority, however, chooses an elected parliament."
+  },
+  {
+   "id": "republik--friedensvertrag",
+   "from": "republik",
+   "to": "friedensvertrag",
+   "name": "Armistice",
+   "etymology": "",
+   "function": "Two days after the fall of the emperor the guns fall silent. The young republic has to sign the peace."
+  },
+  {
+   "id": "friedensvertrag--machtergreifung",
+   "from": "friedensvertrag",
+   "to": "machtergreifung",
+   "name": "Anger about the peace treaty",
+   "etymology": "",
+   "function": "Many Germans see the treaty as a humiliation. Hitler promises to tear it up and wins followers with that."
+  },
+  {
+   "id": "boersenkrach--machtergreifung",
+   "from": "boersenkrach",
+   "to": "machtergreifung",
+   "name": "Mass unemployment",
+   "etymology": "",
+   "function": "The crisis hits Germany hard, and six million are out of work. Radical parties win more and more votes."
+  },
+  {
+   "id": "salzmarsch--indien",
+   "from": "salzmarsch",
+   "to": "indien",
+   "name": "Non-violent resistance",
+   "etymology": "",
+   "function": "The march shows the world that many Indians are against the colonial power. After the world war it can no longer hold the country."
+  },
+  {
+   "id": "salzmarsch--busboykott",
+   "from": "salzmarsch",
+   "to": "busboykott",
+   "name": "Gandhi's example",
+   "etymology": "",
+   "function": "Martin Luther King learns from Gandhi that people can resist without violence."
+  },
+  {
+   "id": "machtergreifung--olympia-berlin",
+   "from": "machtergreifung",
+   "to": "olympia-berlin",
+   "name": "Advertising the regime",
+   "etymology": "",
+   "function": "During the games many anti-Jewish signs disappear. The guests are meant to see a friendly country."
+  },
+  {
+   "id": "machtergreifung--kriegsbeginn",
+   "from": "machtergreifung",
+   "to": "kriegsbeginn",
+   "name": "Rearmament",
+   "etymology": "",
+   "function": "Hitler rearms and takes first Austria, then Czechoslovakia. His goal is \"living space\" in the east."
+  },
+  {
+   "id": "machtergreifung--auschwitz",
+   "from": "machtergreifung",
+   "to": "auschwitz",
+   "name": "Persecution of the Jews",
+   "etymology": "",
+   "function": "Step by step Jewish people lose their jobs, property and rights. In the end six million are murdered."
+  },
+  {
+   "id": "kriegsbeginn--auschwitz",
+   "from": "kriegsbeginn",
+   "to": "auschwitz",
+   "name": "Genocide in occupied Poland",
+   "etymology": "",
+   "function": "In the conquered areas the Germans build extermination camps and bring people there from all over Europe."
+  },
+  {
+   "id": "kriegsbeginn--duenkirchen",
+   "from": "kriegsbeginn",
+   "to": "duenkirchen",
+   "name": "Advance to the west",
+   "etymology": "",
+   "function": "After Poland Germany attacks Belgium, the Netherlands and France and pushes the Allies to the sea."
+  },
+  {
+   "id": "kriegsbeginn--vereinte-nationen",
+   "from": "kriegsbeginn",
+   "to": "vereinte-nationen",
+   "name": "No more world wars",
+   "etymology": "",
+   "function": "The old League of Nations could not prevent the war. A stronger community of states is meant to do better."
+  },
+  {
+   "id": "kriegsbeginn--alamein",
+   "from": "kriegsbeginn",
+   "to": "alamein",
+   "name": "War in North Africa",
+   "etymology": "",
+   "function": "Italy joins Germany's side and attacks Egypt. Rommel comes to help and advances almost to Alexandria."
+  },
+  {
+   "id": "duenkirchen--luftschlacht",
+   "from": "duenkirchen",
+   "to": "luftschlacht",
+   "name": "Britain fights on",
+   "etymology": "",
+   "function": "With the rescued soldiers Churchill does not give up. Hitler wants to break the resistance from the air."
+  },
+  {
+   "id": "luftschlacht--normandie",
+   "from": "luftschlacht",
+   "to": "normandie",
+   "name": "England as a starting point",
+   "etymology": "",
+   "function": "Because the island stays free, the troops for the return to France can gather there."
+  },
+  {
+   "id": "pearl-harbor--midway",
+   "from": "pearl-harbor",
+   "to": "midway",
+   "name": "War in the Pacific",
+   "etymology": "",
+   "function": "Japan now also wants to destroy the aircraft carriers that were not in port during the first attack."
+  },
+  {
+   "id": "pearl-harbor--normandie",
+   "from": "pearl-harbor",
+   "to": "normandie",
+   "name": "The USA enters the war",
+   "etymology": "",
+   "function": "Germany declares war on the USA too. American soldiers and factories make the landing possible in the first place."
+  },
+  {
+   "id": "penicillin--normandie",
+   "from": "penicillin",
+   "to": "normandie",
+   "name": "Medicine for the wounded",
+   "etymology": "",
+   "function": "By the time of the landing factories in the USA make enough penicillin for the Allied troops. Many survive their wounds because of it."
+  },
+  {
+   "id": "alamein--normandie",
+   "from": "alamein",
+   "to": "normandie",
+   "name": "A proven commander",
+   "etymology": "",
+   "function": "The victory makes General Montgomery famous. In the landing he commands the ground troops."
+  },
+  {
+   "id": "stalingrad--kursk",
+   "from": "stalingrad",
+   "to": "kursk",
+   "name": "Retreat of the Wehrmacht",
+   "etymology": "",
+   "function": "After losing an army Hitler wants to attack once more in summer to win back the upper hand."
+  },
+  {
+   "id": "kursk--kriegsende",
+   "from": "kursk",
+   "to": "kriegsende",
+   "name": "Advance of the Red Army",
+   "etymology": "",
+   "function": "Step by step the Soviet Union pushes the Germans back to Berlin."
+  },
+  {
+   "id": "normandie--kriegsende",
+   "from": "normandie",
+   "to": "kriegsende",
+   "name": "Second front in the west",
+   "etymology": "",
+   "function": "Germany now has to fight on two sides and is squeezed from east and west."
+  },
+  {
+   "id": "midway--hiroshima",
+   "from": "midway",
+   "to": "hiroshima",
+   "name": "Closing in on Japan",
+   "etymology": "",
+   "function": "Island by island the USA come closer until their bombers can reach the Japanese cities."
+  },
+  {
+   "id": "hiroshima--kubakrise",
+   "from": "hiroshima",
+   "to": "kubakrise",
+   "name": "Nuclear arms race",
+   "etymology": "",
+   "function": "Soon the Soviet Union has the bomb too. Both sides build more and more powerful weapons."
+  },
+  {
+   "id": "auschwitz--erklaerung-menschenrechte",
+   "from": "auschwitz",
+   "to": "erklaerung-menschenrechte",
+   "name": "Answer to the crimes",
+   "etymology": "",
+   "function": "The world has seen where it leads when a state takes away people's rights."
+  },
+  {
+   "id": "auschwitz--israel",
+   "from": "auschwitz",
+   "to": "israel",
+   "name": "Search for a safe home",
+   "etymology": "",
+   "function": "Many survivors do not want to go back to Europe. The United Nations propose dividing Palestine."
+  },
+  {
+   "id": "vereinte-nationen--erklaerung-menschenrechte",
+   "from": "vereinte-nationen",
+   "to": "erklaerung-menschenrechte",
+   "name": "Task of the community of states",
+   "etymology": "",
+   "function": "In the charter the states promise to respect human rights. Now they write down which ones these are."
+  },
+  {
+   "id": "vereinte-nationen--incheon",
+   "from": "vereinte-nationen",
+   "to": "incheon",
+   "name": "Troops under the blue flag",
+   "etymology": "",
+   "function": "For the first time the Security Council decides to help a country under attack with soldiers."
+  },
+  {
+   "id": "kriegsende--luftbruecke",
+   "from": "kriegsende",
+   "to": "luftbruecke",
+   "name": "Quarrel among the victors",
+   "etymology": "",
+   "function": "The four victorious powers divide Berlin too. Soon East and West argue about money and influence."
+  },
+  {
+   "id": "luftbruecke--zwei-staaten",
+   "from": "luftbruecke",
+   "to": "zwei-staaten",
+   "name": "Two separate paths",
+   "etymology": "",
+   "function": "After the blockade there is no common path left. Separate states are founded in West and East."
+  },
+  {
+   "id": "zwei-staaten--siebzehnter-juni",
+   "from": "zwei-staaten",
+   "to": "siebzehnter-juni",
+   "name": "Discontent with the SED",
+   "etymology": "",
+   "function": "The GDR leadership demands more work for the same pay and promises socialism. Many have had enough."
+  },
+  {
+   "id": "zwei-staaten--wunder-von-bern",
+   "from": "zwei-staaten",
+   "to": "wunder-von-bern",
+   "name": "Back on the pitch",
+   "etymology": "",
+   "function": "Germany was not allowed to play in the previous tournament. The victory gives the young Federal Republic new confidence."
+  },
+  {
+   "id": "zwei-staaten--einheit",
+   "from": "zwei-staaten",
+   "to": "einheit",
+   "name": "Mandate of the Basic Law",
+   "etymology": "",
+   "function": "The Basic Law sets out the goal of uniting Germany in freedom."
+  },
+  {
+   "id": "volksrepublik--dien-bien-phu",
+   "from": "volksrepublik",
+   "to": "dien-bien-phu",
+   "name": "Weapons from China",
+   "etymology": "",
+   "function": "The new China helps the Vietnamese Communists with guns, advisers and food."
+  },
+  {
+   "id": "siebzehnter-juni--mauerbau",
+   "from": "siebzehnter-juni",
+   "to": "mauerbau",
+   "name": "Escape to the West",
+   "etymology": "",
+   "function": "After the uprising more and more people leave. The GDR closes the border to stop this."
+  },
+  {
+   "id": "ungarn-aufstand--prag",
+   "from": "ungarn-aufstand",
+   "to": "prag",
+   "name": "Moscow allows no way out",
+   "etymology": "",
+   "function": "The Soviet Union has already ended an independent path with tanks once. Twelve years later it does so again."
+  },
+  {
+   "id": "dien-bien-phu--tet",
+   "from": "dien-bien-phu",
+   "to": "tet",
+   "name": "Divided Vietnam",
+   "etymology": "",
+   "function": "After the French withdraw, the country is divided. The USA back the South and are drawn deeper and deeper into the war."
+  },
+  {
+   "id": "busboykott--marsch-washington",
+   "from": "busboykott",
+   "to": "marsch-washington",
+   "name": "Martin Luther King becomes known",
+   "etymology": "",
+   "function": "The young pastor leads the boycott and becomes the most important voice of the civil rights movement."
+  },
+  {
+   "id": "sputnik--gagarin",
+   "from": "sputnik",
+   "to": "gagarin",
+   "name": "Race into space",
+   "etymology": "",
+   "function": "After the first satellite both great powers want to be the first to send up a human."
+  },
+  {
+   "id": "gagarin--mondlandung",
+   "from": "gagarin",
+   "to": "mondlandung",
+   "name": "Kennedy's promise",
+   "etymology": "",
+   "function": "Six weeks after Gagarin's flight President Kennedy announces that people will be taken to the Moon before the decade is out."
+  },
+  {
+   "id": "mondlandung--challenger",
+   "from": "mondlandung",
+   "to": "challenger",
+   "name": "From the Moon to the shuttle",
+   "etymology": "",
+   "function": "After the Moon NASA wants to fly often and more cheaply. For this it builds the shuttles, which can be launched several times."
+  },
+  {
+   "id": "mauerbau--mauerfall",
+   "from": "mauerbau",
+   "to": "mauerfall",
+   "name": "Wish for freedom to travel",
+   "etymology": "",
+   "function": "For 28 years most GDR citizens may not go to the West. In the end this demand is at the centre."
+  },
+  {
+   "id": "kennedy--tet",
+   "from": "kennedy",
+   "to": "tet",
+   "name": "Johnson takes over",
+   "etymology": "",
+   "function": "Kennedy's successor Johnson sends hundreds of thousands of soldiers to Vietnam."
+  },
+  {
+   "id": "tet--woodstock",
+   "from": "tet",
+   "to": "woodstock",
+   "name": "Protest against the war",
+   "etymology": "",
+   "function": "Many young Americans reject the war. For them music and peace signs belong together."
+  },
+  {
+   "id": "tet--nixon",
+   "from": "tet",
+   "to": "nixon",
+   "name": "Change in the White House",
+   "etymology": "",
+   "function": "President Johnson does not run again. Nixon wins the election by promising to end the war."
+  },
+  {
+   "id": "israel--sechstagekrieg",
+   "from": "israel",
+   "to": "sechstagekrieg",
+   "name": "Conflict over the land",
+   "etymology": "",
+   "function": "The Arab neighbours do not recognise Israel. Almost twenty years later war threatens again, and Israel strikes first."
+  },
+  {
+   "id": "sechstagekrieg--olympia-muenchen",
+   "from": "sechstagekrieg",
+   "to": "olympia-muenchen",
+   "name": "Unsolved conflict",
+   "etymology": "",
+   "function": "Hundreds of thousands of Palestinians flee or now live under occupation. Some groups turn to terror abroad."
+  },
+  {
+   "id": "olympia-berlin--olympia-muenchen",
+   "from": "olympia-berlin",
+   "to": "olympia-muenchen",
+   "name": "The cheerful games",
+   "etymology": "",
+   "function": "Munich wants to show a different Germany from the one of the Nazi games. That is why hardly any armed police are to be seen."
+  },
+  {
+   "id": "prag--mauerfall",
+   "from": "prag",
+   "to": "mauerfall",
+   "name": "No tanks this time",
+   "etymology": "",
+   "function": "Gorbachev gives up the old rule that Moscow intervenes in neighbouring countries. The soldiers stay in their barracks."
+  },
+  {
+   "id": "tiananmen--mauerfall",
+   "from": "tiananmen",
+   "to": "mauerfall",
+   "name": "Fear of a Chinese solution",
+   "etymology": "",
+   "function": "The demonstrators in Leipzig are afraid that they too will be shot at. They call out: \"No violence!\""
+  },
+  {
+   "id": "tschernobyl--sowjetunion",
+   "from": "tschernobyl",
+   "to": "sowjetunion",
+   "name": "Lost trust",
+   "etymology": "",
+   "function": "The way the disaster is handled shows many people that the state lies to them. Gorbachev later saw it as a main reason for the end."
+  },
+  {
+   "id": "mauerfall--einheit",
+   "from": "mauerfall",
+   "to": "einheit",
+   "name": "Road to unity",
+   "etymology": "",
+   "function": "\"We are the people\" becomes \"We are one people\". Eleven months later there is only one German state."
+  },
+  {
+   "id": "mauerfall--mandela",
+   "from": "mauerfall",
+   "to": "mandela",
+   "name": "End of the Cold War",
+   "etymology": "",
+   "function": "The government in South Africa had also justified its harshness with fear of communism. That reason disappears."
+  },
+  {
+   "id": "erklaerung-menschenrechte--mandela",
+   "from": "erklaerung-menschenrechte",
+   "to": "mandela",
+   "name": "Pressure against segregation",
+   "etymology": "",
+   "function": "Many states point to human rights, stop buying from South Africa and demand Mandela's freedom."
+  },
+  {
+   "id": "mauerfall--sowjetunion",
+   "from": "mauerfall",
+   "to": "sowjetunion",
+   "name": "Collapse of the Eastern Bloc",
+   "etymology": "",
+   "function": "As one country after another becomes free, the republics of the Soviet Union also want to go their own way."
+  }
+ ]
+}

@@ -1,0 +1,558 @@
+# Quelle für das Lernpaket. Der Aufbau steht oben in weltgeschichte-1347-1789.txt.
+# Zusätzlich je Ereignis am Ende möglich:  | radio <Moment>   So heißt der Moment in der Radio-Zeitmaschine; ohne Angabe gilt das Jahr.
+
+* weltkriege | macht
+de Zeit der Weltkriege | Zwei Kriege, die fast die ganze Welt erfassen, und was dazwischen geschah.
+en Age of the World Wars | Two wars that reach almost the whole world, and what happened between them.
+
+* kalter-krieg | macht
+de Kalter Krieg | Zwei Machtblöcke bedrohen sich mit Atomwaffen und kämpfen in fremden Ländern gegeneinander.
+en Cold War | Two power blocs threaten each other with nuclear weapons and fight one another in other countries.
+
+* rechte | freiheit
+de Freiheit & Rechte | Menschen kämpfen für Unabhängigkeit, Mitsprache und gleiche Rechte.
+en Freedom & Rights | People fight for independence, a voice and equal rights.
+
+* raumfahrt | entdecken
+de Entdecken & Raumfahrt | Die letzten weißen Flecken der Erde und die ersten Schritte ins All.
+en Exploration & Spaceflight | The last blank spots on Earth and the first steps into space.
+
+* technik | wissen
+de Forschung, Technik & Unglücke | Was neue Technik möglich macht und was geschieht, wenn sie versagt.
+en Research, Technology & Disasters | What new technology makes possible, and what happens when it fails.
+
+* kultur | klang
+de Musik & Sport | Feste und Spiele, an die sich Millionen erinnern.
+en Music & Sport | Festivals and games that millions remember.
+
+1905 tsushima | 34.50 129.80 | weltkriege
+de Seeschlacht bei Tsushima | Koreastraße | Seeschlacht bei Tsushima | Die russische Flotte fährt um die halbe Welt und wird von Japan fast ganz vernichtet. Zum ersten Mal seit langem besiegt ein Land in Asien eine europäische Großmacht.
+en Battle of Tsushima | Korea Strait | Battle of Tsushima | The Russian fleet sails halfway around the world and is almost completely destroyed by Japan. For the first time in a long while a country in Asia defeats a European great power.
+
+1911 suedpol | -89.50 0.00 | raumfahrt
+de Amundsen am Südpol | Antarktis | Roald Amundsen | Der Norweger Roald Amundsen erreicht mit vier Begleitern und Schlittenhunden als Erster den Südpol. Robert Scott kommt fünf Wochen später an und stirbt auf dem Rückweg.
+en Amundsen at the South Pole | Antarctica | Roald Amundsen | With four companions and sled dogs the Norwegian Roald Amundsen is the first to reach the South Pole. Robert Scott arrives five weeks later and dies on the way back.
+
+1912 titanic | 41.73 -49.95 | technik | Q2577588
+de Untergang der Titanic | Nordatlantik | Titanic (Schiff) | Das größte Schiff der Welt rammt auf seiner ersten Fahrt einen Eisberg. Rund 1500 Menschen sterben, auch weil es zu wenige Rettungsboote gibt.
+en Sinking of the Titanic | North Atlantic | Sinking of the Titanic | The largest ship in the world hits an iceberg on its first voyage. About 1,500 people die, partly because there are too few lifeboats.
+
+1914 sarajevo | 43.86 18.43 | weltkriege | Q192050
+de Attentat von Sarajevo | Sarajevo, Bosnien und Herzegowina | Attentat von Sarajevo | Ein junger bosnischer Serbe erschießt den österreichischen Thronfolger Franz Ferdinand und seine Frau. Fünf Wochen später stehen die Großmächte Europas im Krieg.
+en Assassination in Sarajevo | Sarajevo, Bosnia and Herzegovina | Assassination of Archduke Franz Ferdinand | A young Bosnian Serb shoots Franz Ferdinand, the heir to the Austrian throne, and his wife. Five weeks later the great powers of Europe are at war.
+
+1914 marne | 49.00 3.40 | weltkriege
+de Schlacht an der Marne | Östlich von Paris, Frankreich | Schlacht an der Marne (1914) | Franzosen und Briten halten den deutschen Vormarsch kurz vor Paris auf. Der schnelle Sieg, mit dem Deutschland gerechnet hat, bleibt aus.
+en Battle of the Marne | East of Paris, France | First Battle of the Marne | French and British troops stop the German advance just before Paris. The quick victory Germany had counted on does not come.
+
+1915 gallipoli | 40.24 26.28 | weltkriege
+de Schlacht von Gallipoli | Gallipoli, Türkei | Schlacht von Gallipoli | Briten, Franzosen, Australier und Neuseeländer landen an den Dardanellen. Die Osmanen halten stand; nach Monaten ziehen die Angreifer ab.
+en Battle of Gallipoli | Gallipoli, Turkey | Gallipoli campaign | British, French, Australian and New Zealand troops land at the Dardanelles. The Ottomans hold out, and after months the attackers withdraw.
+
+1916 verdun | 49.16 5.39 | weltkriege
+de Schlacht um Verdun | Verdun, Frankreich | Schlacht um Verdun | Zehn Monate lang kämpfen Deutsche und Franzosen um wenige Kilometer. Hunderttausende sterben oder werden verwundet, die Front verschiebt sich kaum.
+en Battle of Verdun | Verdun, France | Battle of Verdun | For ten months Germans and French fight over a few kilometres. Hundreds of thousands are killed or wounded, and the front hardly moves.
+
+1916 somme | 50.02 2.70 | weltkriege
+de Schlacht an der Somme | Somme, Frankreich | Schlacht an der Somme | Briten und Franzosen greifen die deutschen Gräben an. Am ersten Tag sterben fast 20.000 Briten; die ersten Panzer der Geschichte ändern wenig.
+en Battle of the Somme | Somme, France | Battle of the Somme | British and French troops attack the German trenches. Almost 20,000 British soldiers die on the first day; the first tanks in history change little.
+
+1917 oktoberrevolution | 59.94 30.31 | rechte | Q42976
+de Oktoberrevolution | Sankt Petersburg, Russland | Oktoberrevolution | Lenins Bolschewiki stürzen die Regierung, die nach dem Ende des Zaren an der Macht ist. Sie versprechen Frieden, Land und Brot; es folgen Bürgerkrieg und Diktatur.
+en October Revolution | Saint Petersburg, Russia | October Revolution | Lenin's Bolsheviks overthrow the government that took power after the fall of the tsar. They promise peace, land and bread; civil war and dictatorship follow.
+
+1918 spanische-grippe | 39.06 -96.78 | technik
+de Spanische Grippe | Kansas, USA | Spanische Grippe | Einer der ersten bekannten Ausbrüche trifft ein Armeelager in Kansas. In drei Wellen sterben weltweit mehrere zehn Millionen Menschen, oft junge Erwachsene.
+en Spanish Flu | Kansas, USA | Spanish flu | One of the first known outbreaks hits an army camp in Kansas. In three waves tens of millions of people die around the world, many of them young adults.
+
+1918 republik | 52.52 13.38 | rechte
+de Ausrufung der Republik in Berlin | Berlin, Deutschland | Ausrufung der Republik in Deutschland | Matrosen und Arbeiter stehen auf, der Kaiser geht. Am 9. November ruft Philipp Scheidemann vom Reichstag die Republik aus; bald dürfen auch Frauen wählen.
+en Proclamation of the Republic in Berlin | Berlin, Germany | Proclamation of the republic in Germany | Sailors and workers rise up and the emperor goes. On 9 November Philipp Scheidemann proclaims the republic from the Reichstag; soon women may vote too.
+
+1919 friedensvertrag | 48.80 2.12 | weltkriege | Q8736
+de Friedensvertrag von Versailles | Versailles, Frankreich | Friedensvertrag von Versailles | Deutschland verliert Gebiete und seine Kolonien, muss abrüsten und für Schäden zahlen. Der Vertrag gibt ihm und seinen Verbündeten die Verantwortung für den Krieg.
+en Treaty of Versailles | Versailles, France | Treaty of Versailles | Germany loses territory and its colonies, has to disarm and pay for damage. The treaty holds it and its allies responsible for the war.
+
+1920 rundfunk | 40.44 -79.99 | technik
+de Beginn des Rundfunks | Pittsburgh, USA | KDKA (AM) | Der Sender KDKA meldet am Wahlabend, wer Präsident der USA wird. Aus dem Funk für wenige wird das Radio für alle; bald senden Stationen in vielen Ländern.
+en Radio Broadcasting Begins | Pittsburgh, USA | KDKA (AM) | On election night the station KDKA reports who will be president of the USA. Wireless for a few turns into radio for everyone, and soon stations broadcast in many countries.
+
+1928 penicillin | 51.52 -0.17 | technik
+de Entdeckung des Penicillins | London, England | Penicillin | Alexander Fleming bemerkt, dass ein Schimmelpilz in einer Schale Bakterien tötet. Mehr als zehn Jahre später machen andere Forscher daraus ein Medikament.
+en Discovery of Penicillin | London, England | Penicillin | Alexander Fleming notices that a mould in a dish kills bacteria. More than ten years later other researchers turn it into a medicine.
+
+1929 boersenkrach | 40.71 -74.01 | weltkriege
+de Börsenkrach in New York | New York, USA | Schwarzer Donnerstag | Im Oktober stürzen die Aktien an der Wall Street ab. Banken und Firmen gehen pleite, Millionen verlieren ihre Arbeit; die Krise erreicht die ganze Welt.
+en Wall Street Crash | New York, USA | Wall Street crash of 1929 | In October share prices on Wall Street collapse. Banks and companies fail and millions lose their jobs; the crisis reaches the whole world.
+
+1930 salzmarsch | 20.89 72.80 | rechte
+de Gandhis Salzmarsch | Dandi, Indien | Salzmarsch | Gandhi läuft 24 Tage lang zum Meer und hebt dort Salz auf, obwohl das nur die britische Regierung darf. Zehntausende tun es ihm nach und gehen ins Gefängnis.
+en Gandhi's Salt March | Dandi, India | Salt March | Gandhi walks to the sea for 24 days and picks up salt there, although only the British government may do so. Tens of thousands follow his example and go to prison.
+
+1933 machtergreifung | 52.51 13.38 | weltkriege | radio machtergreifung
+de Hitler wird Reichskanzler | Berlin, Deutschland | Machtergreifung | Am 30. Januar wird Adolf Hitler Kanzler. In wenigen Monaten schafft er die Demokratie ab, verbietet andere Parteien und lässt Gegner einsperren.
+en Hitler Becomes Chancellor | Berlin, Germany | Adolf Hitler's rise to power | On 30 January Adolf Hitler becomes chancellor. Within a few months he abolishes democracy, bans other parties and has opponents locked up.
+
+1936 olympia-berlin | 52.51 13.24 | kultur | Q8150 | radio olympia36
+de Olympische Spiele in Berlin | Berlin, Deutschland | Olympische Sommerspiele 1936 | Die Diktatur zeigt sich der Welt als friedlicher Gastgeber. Star der Spiele wird der schwarze Amerikaner Jesse Owens mit vier Goldmedaillen.
+en Olympic Games in Berlin | Berlin, Germany | 1936 Summer Olympics | The dictatorship presents itself to the world as a peaceful host. The star of the games is the Black American Jesse Owens with four gold medals.
+
+1937 hindenburg | 40.03 -74.33 | technik | Q3182723 | radio hindenburg
+de Unglück der Hindenburg | Lakehurst, USA | LZ 129 | Das Luftschiff fängt bei der Landung Feuer und verbrennt in etwa einer halben Minute. 36 Menschen sterben, die Zeit der großen Luftschiffe ist vorbei.
+en Hindenburg Disaster | Lakehurst, USA | Hindenburg disaster | The airship catches fire while landing and burns in about half a minute. 36 people die, and the age of the great airships is over.
+
+1939 kriegsbeginn | 54.41 18.67 | weltkriege | radio weltkrieg2-beginn
+de Überfall auf Polen | Danzig, Polen | Überfall auf Polen | Am 1. September greift Deutschland Polen an. Großbritannien und Frankreich erklären den Krieg, wenig später marschiert auch die Sowjetunion in Polen ein.
+en Invasion of Poland | Gdańsk, Poland | Invasion of Poland | On 1 September Germany attacks Poland. Britain and France declare war, and soon afterwards the Soviet Union also marches into Poland.
+
+1940 duenkirchen | 51.04 2.38 | weltkriege | Q208529 | radio dunkirk
+de Rettung aus Dünkirchen | Dünkirchen, Frankreich | Schlacht von Dünkirchen | Britische und französische Soldaten sind am Strand eingekesselt. Kriegsschiffe und viele kleine private Boote bringen mehr als 330.000 von ihnen nach England.
+en Rescue from Dunkirk | Dunkirk, France | Dunkirk evacuation | British and French soldiers are trapped on the beach. Warships and many small private boats carry more than 330,000 of them to England.
+
+1940 luftschlacht | 51.20 0.50 | weltkriege
+de Luftschlacht um England | Südengland | Luftschlacht um England | Die deutsche Luftwaffe bombardiert Flugplätze und Städte, um eine Landung vorzubereiten. Die britischen Flieger halten stand, die Landung wird abgesagt.
+en Battle of Britain | Southern England | Battle of Britain | The German air force bombs airfields and cities to prepare a landing. The British pilots hold out, and the landing is called off.
+
+1941 pearl-harbor | 21.36 -157.95 | weltkriege | Q52418 | radio pearl-harbor
+de Angriff auf Pearl Harbor | Hawaii, USA | Angriff auf Pearl Harbor | Japanische Flugzeuge überfallen am 7. Dezember die Flotte der USA. Rund 2400 Amerikaner sterben; am nächsten Tag sind die USA im Krieg.
+en Attack on Pearl Harbor | Hawaii, USA | Attack on Pearl Harbor | On 7 December Japanese planes make a surprise attack on the US fleet. About 2,400 Americans die; the next day the USA is at war.
+
+1942 midway | 28.21 -177.38 | weltkriege
+de Schlacht um Midway | Midwayinseln, Pazifik | Schlacht um Midway | Die USA kennen Japans Plan, weil sie den Geheimcode gelesen haben. Japan verliert vier Flugzeugträger und damit die Übermacht im Pazifik.
+en Battle of Midway | Midway Atoll, Pacific | Battle of Midway | The USA know Japan's plan because they have read its secret code. Japan loses four aircraft carriers and with them its superiority in the Pacific.
+
+1942 alamein | 30.83 28.95 | weltkriege
+de Schlacht von El Alamein | El Alamein, Ägypten | Zweite Schlacht von El Alamein | Britische Truppen unter General Montgomery schlagen Rommels deutsche und italienische Verbände. Der Weg zum Suezkanal bleibt versperrt.
+en Battle of El Alamein | El Alamein, Egypt | Second Battle of El Alamein | British troops under General Montgomery defeat Rommel's German and Italian forces. The way to the Suez Canal stays blocked.
+
+1942 stalingrad | 48.71 44.51 | weltkriege
+de Schlacht um Stalingrad | Wolgograd, Russland | Schlacht von Stalingrad | Im November kreist die Rote Armee die deutsche 6. Armee in der Stadt ein. Hunger, Kälte und Kämpfe töten Hunderttausende; im Februar geben die letzten Deutschen auf.
+en Battle of Stalingrad | Volgograd, Russia | Battle of Stalingrad | In November the Red Army encircles the German 6th Army in the city. Hunger, cold and fighting kill hundreds of thousands; in February the last Germans surrender.
+
+1943 kursk | 51.73 36.19 | weltkriege
+de Schlacht bei Kursk | Kursk, Russland | Unternehmen Zitadelle | In einer der größten Panzerschlachten der Geschichte scheitert der letzte große deutsche Angriff im Osten. Von nun an greift vor allem die Rote Armee an.
+en Battle of Kursk | Kursk, Russia | Battle of Kursk | In one of the largest tank battles in history the last major German attack in the east fails. From now on it is mostly the Red Army that attacks.
+
+1944 normandie | 49.34 -0.60 | weltkriege | radio dday
+de Landung in der Normandie | Normandie, Frankreich | Operation Overlord | Am 6. Juni, dem D-Day, landen über 150.000 alliierte Soldaten in Frankreich. Knapp drei Monate später ist Paris befreit.
+en Normandy Landings | Normandy, France | Normandy landings | On 6 June, D-Day, more than 150,000 Allied soldiers land in France. Less than three months later Paris is free.
+
+1945 auschwitz | 50.03 19.18 | weltkriege
+de Befreiung von Auschwitz | Oświęcim, Polen | KZ Auschwitz | Am 27. Januar erreichen sowjetische Soldaten das Lager, in dem die Nationalsozialisten über eine Million Menschen ermordet haben, die meisten von ihnen Juden.
+en Liberation of Auschwitz | Oświęcim, Poland | Auschwitz concentration camp | On 27 January Soviet soldiers reach the camp where the Nazis murdered more than one million people, most of them Jews.
+
+1945 kriegsende | 52.49 13.54 | weltkriege | radio kriegsende45
+de Kriegsende in Europa | Berlin, Deutschland | Bedingungslose Kapitulation der Wehrmacht | Berlin ist erobert, Hitler hat sich umgebracht. Am 8. Mai gibt die deutsche Wehrmacht auf; die Sieger teilen das Land in vier Zonen.
+en End of the War in Europe | Berlin, Germany | Victory in Europe Day | Berlin has been taken and Hitler has killed himself. On 8 May the German armed forces surrender; the victors divide the country into four zones.
+
+1945 hiroshima | 34.39 132.45 | weltkriege | radio hiroshima
+de Atombombe auf Hiroshima | Hiroshima, Japan | Atombombenabwürfe auf Hiroshima und Nagasaki | Am 6. August werfen die USA eine einzige Bombe ab und zerstören die Stadt; Zehntausende sterben sofort. Nach einer zweiten Bombe auf Nagasaki gibt Japan auf.
+en Atomic Bomb on Hiroshima | Hiroshima, Japan | Atomic bombings of Hiroshima and Nagasaki | On 6 August the USA drop a single bomb and destroy the city; tens of thousands die at once. After a second bomb on Nagasaki Japan surrenders.
+
+1945 vereinte-nationen | 37.78 -122.42 | rechte | Q171328
+de Gründung der Vereinten Nationen | San Francisco, USA | Vereinte Nationen | 50 Länder beschließen im Juni eine Charta: Streit soll friedlich gelöst werden. Fünf Siegermächte bekommen das Recht, Beschlüsse zu verhindern.
+en Founding of the United Nations | San Francisco, USA | United Nations | In June 50 countries agree on a charter: disputes are to be settled peacefully. Five victorious powers get the right to block decisions.
+
+1947 indien | 28.61 77.21 | rechte
+de Indien wird unabhängig | Neu-Delhi, Indien | Indische Unabhängigkeitsbewegung | Um Mitternacht zum 15. August endet die britische Herrschaft. Das Land wird in Indien und Pakistan geteilt; Millionen fliehen, Hunderttausende sterben.
+en India Becomes Independent | New Delhi, India | Partition of India | At midnight on 15 August British rule ends. The country is divided into India and Pakistan; millions flee and hundreds of thousands die.
+
+1948 israel | 32.06 34.77 | rechte
+de Gründung des Staates Israel | Tel Aviv, Israel | Israelische Unabhängigkeitserklärung | Am 14. Mai ruft David Ben-Gurion den Staat Israel aus. Arabische Nachbarn greifen an; im Krieg verlieren rund 700.000 Palästinenser ihre Heimat.
+en Founding of the State of Israel | Tel Aviv, Israel | Israeli Declaration of Independence | On 14 May David Ben-Gurion proclaims the State of Israel. Arab neighbours attack; during the war about 700,000 Palestinians lose their homes.
+
+1948 luftbruecke | 52.48 13.40 | kalter-krieg | radio luftbruecke
+de Berliner Luftbrücke | Berlin, Deutschland | Berliner Luftbrücke | Die Sowjetunion sperrt alle Wege nach West-Berlin. Fast ein Jahr lang bringen Flugzeuge der Westmächte Kohle und Lebensmittel in die Stadt.
+en Berlin Airlift | Berlin, Germany | Berlin Blockade | The Soviet Union blocks all roads to West Berlin. For almost a year planes of the Western powers bring coal and food into the city.
+
+1948 erklaerung-menschenrechte | 48.86 2.29 | rechte
+de Allgemeine Erklärung der Menschenrechte | Paris, Frankreich | Allgemeine Erklärung der Menschenrechte | Am 10. Dezember beschließen die Vereinten Nationen 30 Artikel, die für jeden Menschen gelten sollen. Eleanor Roosevelt leitet die Arbeit daran.
+en Universal Declaration of Human Rights | Paris, France | Universal Declaration of Human Rights | On 10 December the United Nations adopt 30 articles that are meant for every human being. Eleanor Roosevelt leads the work on them.
+
+1949 zwei-staaten | 50.72 7.12 | kalter-krieg | radio zweistaaten
+de Zwei deutsche Staaten | Bonn, Deutschland | Deutsche Teilung | Im Mai entsteht im Westen die Bundesrepublik mit dem Grundgesetz, im Oktober im Osten die DDR unter Führung der SED.
+en Two German States | Bonn, Germany | History of Germany (1945–1990) | In May the Federal Republic with its Basic Law is founded in the west, in October the GDR led by the SED in the east.
+
+1949 volksrepublik | 39.91 116.39 | kalter-krieg
+de Gründung der Volksrepublik China | Peking, China | Volksrepublik China | Nach langem Bürgerkrieg siegen die Kommunisten. Mao Zedong ruft am 1. Oktober den neuen Staat aus, seine Gegner ziehen sich nach Taiwan zurück.
+en Founding of the People's Republic of China | Beijing, China | Proclamation of the People's Republic of China | After a long civil war the Communists win. On 1 October Mao Zedong proclaims the new state, and his opponents withdraw to Taiwan.
+
+1950 incheon | 37.47 126.62 | kalter-krieg
+de Landung bei Incheon | Incheon, Südkorea | Landung bei Incheon | Nordkorea hat fast den ganzen Süden erobert. Truppen der Vereinten Nationen landen hinter der Front und drehen den Koreakrieg; später greift China ein.
+en Landing at Incheon | Incheon, South Korea | Battle of Inchon | North Korea has taken almost all of the South. United Nations troops land behind the front and turn the Korean War around; later China steps in.
+
+1953 everest | 27.99 86.93 | raumfahrt
+de Erstbesteigung des Mount Everest | Himalaya, Nepal | Mount Everest | Am 29. Mai stehen der Neuseeländer Edmund Hillary und der Sherpa Tenzing Norgay als Erste nachweislich auf dem höchsten Berg der Erde.
+en First Ascent of Mount Everest | Himalayas, Nepal | 1953 British Mount Everest expedition | On 29 May the New Zealander Edmund Hillary and the Sherpa Tenzing Norgay are the first people known to stand on the highest mountain on Earth.
+
+1953 siebzehnter-juni | 52.51 13.39 | rechte | Q157682 | radio juni53
+de Volksaufstand in der DDR | Ost-Berlin, Deutschland | Aufstand vom 17. Juni 1953 | Bauarbeiter streiken gegen höhere Arbeitsnormen. Am 17. Juni fordern rund eine Million Menschen freie Wahlen; sowjetische Panzer schlagen den Aufstand nieder.
+en Uprising in East Germany | East Berlin, Germany | East German uprising of 1953 | Construction workers go on strike against higher work quotas. On 17 June about a million people demand free elections; Soviet tanks crush the uprising.
+
+1954 dien-bien-phu | 21.39 103.02 | kalter-krieg
+de Schlacht um Dien Bien Phu | Điện Biên Phủ, Vietnam | Schlacht um Điện Biên Phủ | Vietnamesische Kämpfer ziehen Geschütze über die Berge und belagern die französische Festung. Nach acht Wochen gibt Frankreich auf und verlässt Indochina.
+en Battle of Dien Bien Phu | Điện Biên Phủ, Vietnam | Battle of Dien Bien Phu | Vietnamese fighters drag guns over the mountains and besiege the French fortress. After eight weeks France gives up and leaves Indochina.
+
+1954 wunder-von-bern | 46.96 7.46 | kultur | radio bern
+de Das Wunder von Bern | Bern, Schweiz | Wunder von Bern | Die Bundesrepublik schlägt im Finale der Fußball-Weltmeisterschaft den großen Favoriten Ungarn 3:2. Millionen hören die Reportage von Herbert Zimmermann im Radio.
+en The Miracle of Bern | Bern, Switzerland | The Miracle of Bern | In the World Cup final West Germany beats the great favourites Hungary 3–2. Millions listen to Herbert Zimmermann's commentary on the radio.
+
+1955 busboykott | 32.38 -86.31 | rechte
+de Busboykott von Montgomery | Montgomery, USA | Busboykott von Montgomery | Rosa Parks gibt ihren Platz im Bus nicht für einen Weißen frei und wird verhaftet. Über ein Jahr lang fahren Schwarze nicht mit dem Bus, bis die Trennung verboten wird.
+en Montgomery Bus Boycott | Montgomery, USA | Montgomery bus boycott | Rosa Parks refuses to give up her bus seat for a white man and is arrested. For over a year Black people do not ride the buses, until segregation there is banned.
+
+1956 ungarn-aufstand | 47.50 19.04 | rechte | Q164348 | radio ungarn
+de Aufstand in Ungarn | Budapest, Ungarn | Ungarischer Volksaufstand | Studenten und Arbeiter verlangen freie Wahlen und den Abzug der sowjetischen Truppen. Moskau schickt Panzer, Tausende sterben, etwa 200.000 Menschen fliehen.
+en Hungarian Uprising | Budapest, Hungary | Hungarian Revolution of 1956 | Students and workers demand free elections and the withdrawal of Soviet troops. Moscow sends tanks, thousands die and about 200,000 people flee.
+
+1957 sputnik | 45.92 63.34 | raumfahrt | Q80811
+de Sputnik umkreist die Erde | Baikonur, Kasachstan | Sputnik 1 | Die Sowjetunion bringt den ersten Satelliten ins All. Sein Piepsen ist überall mit einfachen Funkgeräten zu hören und erschreckt den Westen.
+en Sputnik Orbits the Earth | Baikonur, Kazakhstan | Sputnik 1 | The Soviet Union puts the first satellite into space. Its beeping can be heard everywhere with simple radio sets and alarms the West.
+
+1961 gagarin | 45.92 63.34 | raumfahrt | Q182524
+de Gagarin fliegt ins All | Baikonur, Kasachstan | Wostok 1 | Am 12. April umrundet Juri Gagarin als erster Mensch die Erde im Weltraum. Der Flug dauert 108 Minuten.
+en Gagarin Flies into Space | Baikonur, Kazakhstan | Vostok 1 | On 12 April Yuri Gagarin is the first human to circle the Earth in space. The flight takes 108 minutes.
+
+1961 mauerbau | 52.53 13.39 | kalter-krieg | radio mauerbau
+de Bau der Berliner Mauer | Berlin, Deutschland | Berliner Mauer | In der Nacht zum 13. August sperrt die DDR die Grenze nach West-Berlin mit Stacheldraht, dann mit Beton. Familien und Freunde werden getrennt.
+en Building of the Berlin Wall | Berlin, Germany | Berlin Wall | In the night to 13 August the GDR closes the border to West Berlin with barbed wire, then with concrete. Families and friends are separated.
+
+1962 kubakrise | 22.72 -83.05 | kalter-krieg | radio kuba
+de Kubakrise | San Cristóbal, Kuba | Kubakrise | Die Sowjetunion stellt auf Kuba Atomraketen auf. Dreizehn Tage lang steht die Welt am Rand eines Atomkriegs, dann ziehen beide Seiten Raketen ab.
+en Cuban Missile Crisis | San Cristóbal, Cuba | Cuban Missile Crisis | The Soviet Union puts nuclear missiles on Cuba. For thirteen days the world is on the brink of nuclear war, then both sides withdraw missiles.
+
+1963 marsch-washington | 38.89 -77.05 | rechte | Q1128871 | radio mlk
+de Marsch auf Washington | Washington, USA | Marsch auf Washington für Arbeit und Freiheit | Rund 250.000 Menschen fordern gleiche Rechte für Schwarze. Martin Luther King hält seine berühmte Rede „I Have a Dream“.
+en March on Washington | Washington, USA | March on Washington for Jobs and Freedom | About 250,000 people demand equal rights for Black Americans. Martin Luther King gives his famous speech "I Have a Dream".
+
+1963 kennedy | 32.78 -96.81 | kalter-krieg | Q193484 | radio kennedy
+de Attentat auf John F. Kennedy | Dallas, USA | Attentat auf John F. Kennedy | Der Präsident der USA wird am 22. November im offenen Wagen erschossen. Der mutmaßliche Täter Lee Harvey Oswald wird zwei Tage später selbst getötet.
+en Assassination of John F. Kennedy | Dallas, USA | Assassination of John F. Kennedy | The president of the USA is shot dead in an open car on 22 November. The suspect, Lee Harvey Oswald, is himself killed two days later.
+
+1967 sechstagekrieg | 31.78 35.23 | kalter-krieg | radio sechstage
+de Sechstagekrieg | Jerusalem | Sechstagekrieg | Israel besiegt Ägypten, Jordanien und Syrien. Es besetzt unter anderem das Westjordanland, den Gazastreifen, den Sinai und die Golanhöhen.
+en Six-Day War | Jerusalem | Six-Day War | Israel defeats Egypt, Jordan and Syria. Among other areas it occupies the West Bank, the Gaza Strip, Sinai and the Golan Heights.
+
+1968 tet | 10.78 106.70 | kalter-krieg
+de Tet-Offensive | Ho-Chi-Minh-Stadt, Vietnam | Tet-Offensive | Am vietnamesischen Neujahrsfest greifen Nordvietnam und der Vietcong über hundert Städte an. Sie werden zurückgeschlagen, doch in den USA glaubt kaum noch jemand an den Sieg.
+en Tet Offensive | Ho Chi Minh City, Vietnam | Tet Offensive | At the Vietnamese new year festival North Vietnam and the Viet Cong attack more than a hundred towns. They are beaten back, but in the USA hardly anyone still believes in victory.
+
+1968 prag | 50.08 14.43 | rechte | radio prag
+de Ende des Prager Frühlings | Prag, Tschechien | Prager Frühling | Die Tschechoslowakei wagt einen „Sozialismus mit menschlichem Gesicht“. Am 21. August rollen Panzer des Warschauer Pakts ein und beenden die Reformen.
+en End of the Prague Spring | Prague, Czechia | Prague Spring | Czechoslovakia tries out "socialism with a human face". On 21 August Warsaw Pact tanks roll in and end the reforms.
+
+1969 mondlandung | 28.61 -80.60 | raumfahrt | Q43653 | radio mond
+de Erste Mondlandung | Cape Canaveral, USA | Apollo 11 | Von Florida aus startet Apollo 11. Am 20. Juli landen Neil Armstrong und Buzz Aldrin auf dem Mond; Hunderte Millionen sehen und hören zu.
+en First Moon Landing | Cape Canaveral, USA | Apollo 11 | Apollo 11 lifts off from Florida. On 20 July Neil Armstrong and Buzz Aldrin land on the Moon; hundreds of millions watch and listen.
+
+1969 woodstock | 41.70 -74.88 | kultur
+de Woodstock | Bethel, USA | Woodstock-Festival | Über 400.000 junge Leute hören auf einer Wiese drei Tage Musik, im Regen und im Schlamm. Das Fest wird zum Sinnbild der Hippie-Zeit.
+en Woodstock | Bethel, USA | Woodstock | More than 400,000 young people listen to three days of music in a field, in rain and mud. The festival becomes a symbol of the hippie era.
+
+1972 olympia-muenchen | 48.18 11.55 | kultur | Q229007 | radio muenchen72
+de Olympia-Attentat in München | München, Deutschland | Münchner Olympia-Attentat | Palästinensische Terroristen nehmen israelische Sportler als Geiseln. Elf Israelis und ein Polizist sterben, die Befreiung misslingt.
+en Munich Olympics Attack | Munich, Germany | Munich massacre | Palestinian terrorists take Israeli athletes hostage. Eleven Israelis and a policeman die, and the rescue attempt fails.
+
+1974 nixon | 38.90 -77.04 | kalter-krieg | radio nixon
+de Rücktritt von Richard Nixon | Washington, USA | Watergate-Affäre | Mitarbeiter des Präsidenten haben beim politischen Gegner eingebrochen, Nixon hat es vertuscht. Als Tonbänder das beweisen, tritt er als erster Präsident der USA zurück.
+en Resignation of Richard Nixon | Washington, USA | Watergate scandal | People working for the president broke into his opponents' offices, and Nixon covered it up. When tapes prove it, he becomes the first US president to resign.
+
+1986 challenger | 28.61 -80.60 | raumfahrt | Q858145 | radio challenger
+de Unglück der Challenger | Cape Canaveral, USA | Challenger-Katastrophe | 73 Sekunden nach dem Start zerbricht die Raumfähre, weil ein Dichtungsring in der Kälte versagt. Alle sieben Menschen an Bord sterben, darunter eine Lehrerin.
+en Challenger Disaster | Cape Canaveral, USA | Space Shuttle Challenger disaster | 73 seconds after launch the space shuttle breaks apart because a sealing ring fails in the cold. All seven people on board die, among them a teacher.
+
+1986 tschernobyl | 51.39 30.10 | technik
+de Reaktorunglück von Tschernobyl | Prypjat, Ukraine | Nuklearkatastrophe von Tschernobyl | Bei einem Versuch am 26. April explodiert ein Reaktor. Eine radioaktive Wolke zieht über Europa; die Regierung schweigt zunächst.
+en Chernobyl Disaster | Pripyat, Ukraine | Chernobyl disaster | During a test on 26 April a reactor explodes. A radioactive cloud drifts across Europe; at first the government says nothing.
+
+1989 tiananmen | 39.90 116.40 | rechte | Q99717 | radio tiananmen
+de Niederschlagung der Proteste in Peking | Peking, China | Tian’anmen-Massaker | Wochenlang fordern Studenten auf dem Platz des Himmlischen Friedens mehr Freiheit. Am 4. Juni räumt die Armee mit Gewalt; Hunderte, vielleicht Tausende sterben.
+en Crackdown on the Protests in Beijing | Beijing, China | 1989 Tiananmen Square protests and massacre | For weeks students on Tiananmen Square call for more freedom. On 4 June the army clears it by force; hundreds, perhaps thousands, die.
+
+1989 mauerfall | 52.52 13.38 | rechte | radio mauerfall
+de Fall der Berliner Mauer | Berlin, Deutschland | Berliner Mauer | Nach Wochen friedlicher Proteste verkündet die DDR am 9. November neue Reiseregeln, „sofort, unverzüglich“. Tausende drängen zur Grenze, bis die Tore aufgehen.
+en Fall of the Berlin Wall | Berlin, Germany | Fall of the Berlin Wall | After weeks of peaceful protest the GDR announces new travel rules on 9 November, effective "immediately". Thousands crowd to the border until the gates open.
+
+1990 mandela | -33.84 19.06 | rechte
+de Nelson Mandela kommt frei | Paarl, Südafrika | Nelson Mandela | Nach 27 Jahren Haft verlässt Mandela am 11. Februar das Gefängnis. Er verhandelt über das Ende der Rassentrennung und wird vier Jahre später Präsident.
+en Nelson Mandela Is Released | Paarl, South Africa | Nelson Mandela | After 27 years in prison Mandela walks free on 11 February. He negotiates the end of racial segregation and becomes president four years later.
+
+1990 einheit | 52.52 13.37 | rechte | radio einheit
+de Deutsche Einheit | Berlin, Deutschland | Deutsche Wiedervereinigung | Am 3. Oktober tritt die DDR der Bundesrepublik bei. Vorher haben die vier Siegermächte zugestimmt, dass Deutschland wieder ganz selbst über sich bestimmt.
+en German Reunification | Berlin, Germany | German reunification | On 3 October the GDR joins the Federal Republic. Before that the four victorious powers agreed that Germany would again be fully in charge of its own affairs.
+
+1991 sowjetunion | 55.75 37.62 | kalter-krieg | radio sowjetunion
+de Ende der Sowjetunion | Moskau, Russland | Zerfall der Sowjetunion | Eine Republik nach der anderen erklärt sich unabhängig. Am 25. Dezember tritt Michail Gorbatschow zurück, über dem Kreml wird die rote Fahne eingeholt.
+en End of the Soviet Union | Moscow, Russia | Dissolution of the Soviet Union | One republic after another declares independence. On 25 December Mikhail Gorbachev resigns, and the red flag over the Kremlin is lowered.
+
+tsushima > oktoberrevolution
+de Geschwächtes Zarenreich | Die Niederlage gegen Japan löst schon damals Aufstände aus. Das Vertrauen in den Zaren kommt nie ganz zurück.
+en Weakened tsarist empire | The defeat by Japan sets off uprisings even then. Trust in the tsar never fully returns.
+
+suedpol > everest
+de Das letzte große Ziel | Als beide Pole erreicht sind, gilt der höchste Berg als „dritter Pol“. Ab jetzt versuchen Expeditionen, ihn zu besteigen.
+en The last great goal | Once both poles have been reached, the highest mountain is seen as the "third pole". From now on expeditions try to climb it.
+
+titanic > rundfunk
+de Regeln für den Funk | Nach dem Unglück verlangt ein Gesetz in den USA Lizenzen für Funkstationen. Mit so einer Lizenz geht später der erste große Radiosender in Betrieb.
+en Rules for wireless | After the disaster a law in the USA requires licences for wireless stations. With such a licence the first big radio station later goes on air.
+
+rundfunk > olympia-berlin
+de Spiele für das Radio | Mehr als 2000 Sendungen gehen in viele Länder. So erreicht die Selbstdarstellung des Regimes Millionen.
+en Games for the radio | More than 2,000 broadcasts go out to many countries. This is how the regime's show reaches millions.
+
+rundfunk > hindenburg
+de Reportage am Unglücksort | Reporter Herbert Morrison nimmt gerade die Landung auf, als das Feuer ausbricht. Seine Stimme macht das Unglück weltbekannt.
+en Reporting from the scene | Reporter Herbert Morrison is recording the landing when the fire breaks out. His voice makes the disaster known around the world.
+
+rundfunk > wunder-von-bern
+de Fußball am Radio | Wenige haben ein Fernsehgerät. Vor dem Radio sitzt fast das ganze Land zusammen und jubelt.
+en Football on the radio | Few people own a television. Almost the whole country sits together in front of the radio and cheers.
+
+sarajevo > marne
+de Bündnisse ziehen Europa in den Krieg | Österreich greift Serbien an, Russland hilft Serbien, Deutschland hilft Österreich und marschiert durch Belgien nach Frankreich.
+en Alliances pull Europe into war | Austria attacks Serbia, Russia helps Serbia, Germany helps Austria and marches through Belgium into France.
+
+sarajevo > oktoberrevolution
+de Kriegsmüdes Russland | Millionen Tote und Hunger bringen erst den Zaren zu Fall und dann die Regierung, die weiterkämpfen will.
+en War-weary Russia | Millions of dead and hunger bring down first the tsar and then the government that wants to go on fighting.
+
+marne > gallipoli
+de Suche nach einem anderen Weg | Weil im Westen nichts mehr vorangeht, wollen die Alliierten das Osmanische Reich besiegen und Russland erreichen.
+en Looking for another way | Because nothing moves in the west any more, the Allies want to defeat the Ottoman Empire and reach Russia.
+
+marne > verdun
+de Stellungskrieg | Beide Seiten graben sich ein. Nun soll der Gegner durch endlose Angriffe zermürbt werden.
+en Trench warfare | Both sides dig in. Now the enemy is to be worn down by endless attacks.
+
+marne > spanische-grippe
+de Soldaten tragen das Virus weiter | Der Krieg bringt Millionen Soldaten in enge Lager und auf Schiffe. So verbreitet sich die Krankheit schnell über die Erdteile.
+en Soldiers spread the virus | The war brings millions of soldiers into crowded camps and onto ships. This spreads the disease quickly across the continents.
+
+verdun > somme
+de Entlastung für Frankreich | Der Angriff soll deutsche Truppen von der bedrängten Festung abziehen.
+en Relief for France | The attack is meant to draw German troops away from the fortress under pressure.
+
+somme > republik
+de Erschöpftes Kaiserreich | Die großen Schlachten kosten Kraft, die Deutschland nicht ersetzen kann. Am Ende wollen Soldaten und Arbeiter nicht mehr.
+en Exhausted empire | The great battles cost strength that Germany cannot replace. In the end soldiers and workers have had enough.
+
+oktoberrevolution > republik
+de Vorbild der Räte | Auch in deutschen Städten bilden Arbeiter und Soldaten Räte wie in Russland. Die Mehrheit entscheidet sich aber für ein gewähltes Parlament.
+en The example of the councils | In German cities, too, workers and soldiers form councils as in Russia. The majority, however, chooses an elected parliament.
+
+republik > friedensvertrag
+de Waffenstillstand | Zwei Tage nach dem Sturz des Kaisers schweigen die Waffen. Die junge Republik muss den Frieden unterschreiben.
+en Armistice | Two days after the fall of the emperor the guns fall silent. The young republic has to sign the peace.
+
+friedensvertrag > machtergreifung
+de Zorn über den Friedensvertrag | Viele Deutsche empfinden den Vertrag als Demütigung. Hitler verspricht, ihn zu zerreißen, und gewinnt damit Anhänger.
+en Anger about the peace treaty | Many Germans see the treaty as a humiliation. Hitler promises to tear it up and wins followers with that.
+
+boersenkrach > machtergreifung
+de Massenarbeitslosigkeit | Die Krise trifft Deutschland hart, sechs Millionen sind ohne Arbeit. Radikale Parteien bekommen immer mehr Stimmen.
+en Mass unemployment | The crisis hits Germany hard, and six million are out of work. Radical parties win more and more votes.
+
+salzmarsch > indien
+de Gewaltloser Widerstand | Der Marsch zeigt der Welt, dass die Kolonialmacht viele Inder gegen sich hat. Nach dem Weltkrieg kann sie das Land nicht mehr halten.
+en Non-violent resistance | The march shows the world that many Indians are against the colonial power. After the world war it can no longer hold the country.
+
+salzmarsch > busboykott
+de Gandhis Vorbild | Martin Luther King lernt von Gandhi, dass man sich ohne Gewalt wehren kann.
+en Gandhi's example | Martin Luther King learns from Gandhi that people can resist without violence.
+
+machtergreifung > olympia-berlin
+de Werbung für das Regime | Für die Zeit der Spiele verschwinden viele judenfeindliche Schilder. Die Gäste sollen ein freundliches Land sehen.
+en Advertising the regime | During the games many anti-Jewish signs disappear. The guests are meant to see a friendly country.
+
+machtergreifung > kriegsbeginn
+de Aufrüstung | Hitler rüstet auf und besetzt erst Österreich, dann die Tschechoslowakei. Sein Ziel ist „Lebensraum“ im Osten.
+en Rearmament | Hitler rearms and takes first Austria, then Czechoslovakia. His goal is "living space" in the east.
+
+machtergreifung > auschwitz
+de Verfolgung der Juden | Jüdische Menschen verlieren Schritt für Schritt Beruf, Besitz und Rechte. Am Ende steht der Mord an sechs Millionen.
+en Persecution of the Jews | Step by step Jewish people lose their jobs, property and rights. In the end six million are murdered.
+
+kriegsbeginn > auschwitz
+de Völkermord im besetzten Polen | In den eroberten Gebieten bauen die Deutschen Vernichtungslager und bringen Menschen aus ganz Europa dorthin.
+en Genocide in occupied Poland | In the conquered areas the Germans build extermination camps and bring people there from all over Europe.
+
+kriegsbeginn > duenkirchen
+de Vormarsch nach Westen | Nach Polen greift Deutschland Belgien, die Niederlande und Frankreich an und drängt die Alliierten ans Meer.
+en Advance to the west | After Poland Germany attacks Belgium, the Netherlands and France and pushes the Allies to the sea.
+
+kriegsbeginn > vereinte-nationen
+de Nie wieder Weltkrieg | Der alte Völkerbund konnte den Krieg nicht verhindern. Eine stärkere Gemeinschaft der Staaten soll es besser machen.
+en No more world wars | The old League of Nations could not prevent the war. A stronger community of states is meant to do better.
+
+kriegsbeginn > alamein
+de Krieg in Nordafrika | Italien tritt an Deutschlands Seite und greift Ägypten an. Rommel kommt zu Hilfe und rückt bis kurz vor Alexandria vor.
+en War in North Africa | Italy joins Germany's side and attacks Egypt. Rommel comes to help and advances almost to Alexandria.
+
+duenkirchen > luftschlacht
+de Großbritannien kämpft weiter | Mit den geretteten Soldaten gibt Churchill nicht auf. Hitler will den Widerstand aus der Luft brechen.
+en Britain fights on | With the rescued soldiers Churchill does not give up. Hitler wants to break the resistance from the air.
+
+luftschlacht > normandie
+de England als Startpunkt | Weil die Insel frei bleibt, können sich dort die Truppen für die Rückkehr nach Frankreich sammeln.
+en England as a starting point | Because the island stays free, the troops for the return to France can gather there.
+
+pearl-harbor > midway
+de Krieg im Pazifik | Japan will nun auch die Flugzeugträger zerstören, die beim ersten Angriff nicht im Hafen lagen.
+en War in the Pacific | Japan now also wants to destroy the aircraft carriers that were not in port during the first attack.
+
+pearl-harbor > normandie
+de Eintritt der USA | Auch Deutschland erklärt den USA den Krieg. Amerikanische Soldaten und Fabriken machen die Landung erst möglich.
+en The USA enters the war | Germany declares war on the USA too. American soldiers and factories make the landing possible in the first place.
+
+penicillin > normandie
+de Medizin für Verwundete | Bis zur Landung stellen Fabriken in den USA genug Penicillin für die alliierten Truppen her. Viele überleben so ihre Wunden.
+en Medicine for the wounded | By the time of the landing factories in the USA make enough penicillin for the Allied troops. Many survive their wounds because of it.
+
+alamein > normandie
+de Ein erprobter Befehlshaber | General Montgomery wird durch den Sieg berühmt. Bei der Landung führt er die Truppen am Boden.
+en A proven commander | The victory makes General Montgomery famous. In the landing he commands the ground troops.
+
+stalingrad > kursk
+de Rückzug der Wehrmacht | Nach der verlorenen Armee will Hitler im Sommer noch einmal angreifen, um die Führung zurückzuholen.
+en Retreat of the Wehrmacht | After losing an army Hitler wants to attack once more in summer to win back the upper hand.
+
+kursk > kriegsende
+de Vormarsch der Roten Armee | Schritt für Schritt drängt die Sowjetunion die Deutschen bis nach Berlin zurück.
+en Advance of the Red Army | Step by step the Soviet Union pushes the Germans back to Berlin.
+
+normandie > kriegsende
+de Zweite Front im Westen | Deutschland muss nun an zwei Seiten kämpfen und wird von Ost und West in die Zange genommen.
+en Second front in the west | Germany now has to fight on two sides and is squeezed from east and west.
+
+midway > hiroshima
+de Vorrücken auf Japan | Insel für Insel kommen die USA näher, bis ihre Bomber die japanischen Städte erreichen.
+en Closing in on Japan | Island by island the USA come closer until their bombers can reach the Japanese cities.
+
+hiroshima > kubakrise
+de Wettrüsten mit Atomwaffen | Bald hat auch die Sowjetunion die Bombe. Beide Seiten bauen immer mehr und immer stärkere Waffen.
+en Nuclear arms race | Soon the Soviet Union has the bomb too. Both sides build more and more powerful weapons.
+
+auschwitz > erklaerung-menschenrechte
+de Antwort auf die Verbrechen | Die Welt hat gesehen, wohin es führt, wenn ein Staat Menschen ihre Rechte nimmt.
+en Answer to the crimes | The world has seen where it leads when a state takes away people's rights.
+
+auschwitz > israel
+de Suche nach einer sicheren Heimat | Viele Überlebende wollen nicht nach Europa zurück. Die Vereinten Nationen schlagen vor, Palästina zu teilen.
+en Search for a safe home | Many survivors do not want to go back to Europe. The United Nations propose dividing Palestine.
+
+vereinte-nationen > erklaerung-menschenrechte
+de Auftrag der Staatengemeinschaft | In der Charta versprechen die Staaten, die Menschenrechte zu achten. Nun schreiben sie auf, welche das sind.
+en Task of the community of states | In the charter the states promise to respect human rights. Now they write down which ones these are.
+
+vereinte-nationen > incheon
+de Truppen unter blauer Flagge | Zum ersten Mal beschließt der Sicherheitsrat, einem angegriffenen Land mit Soldaten zu helfen.
+en Troops under the blue flag | For the first time the Security Council decides to help a country under attack with soldiers.
+
+kriegsende > luftbruecke
+de Streit der Sieger | Die vier Siegermächte teilen auch Berlin. Bald streiten Ost und West über Geld und Einfluss.
+en Quarrel among the victors | The four victorious powers divide Berlin too. Soon East and West argue about money and influence.
+
+luftbruecke > zwei-staaten
+de Zwei getrennte Wege | Nach der Blockade gibt es keinen gemeinsamen Weg mehr. In West und Ost entstehen eigene Staaten.
+en Two separate paths | After the blockade there is no common path left. Separate states are founded in West and East.
+
+zwei-staaten > siebzehnter-juni
+de Unmut über die SED | Die Führung der DDR verlangt mehr Arbeit für gleichen Lohn und verspricht den Sozialismus. Vielen reicht es.
+en Discontent with the SED | The GDR leadership demands more work for the same pay and promises socialism. Many have had enough.
+
+zwei-staaten > wunder-von-bern
+de Zurück auf dem Spielfeld | Beim letzten Turnier durfte Deutschland nicht mitspielen. Der Sieg gibt der jungen Bundesrepublik neues Selbstvertrauen.
+en Back on the pitch | Germany was not allowed to play in the previous tournament. The victory gives the young Federal Republic new confidence.
+
+zwei-staaten > einheit
+de Auftrag des Grundgesetzes | Das Grundgesetz hält das Ziel fest, Deutschland in Freiheit zu vereinen.
+en Mandate of the Basic Law | The Basic Law sets out the goal of uniting Germany in freedom.
+
+volksrepublik > dien-bien-phu
+de Waffen aus China | Das neue China hilft den vietnamesischen Kommunisten mit Geschützen, Beratern und Lebensmitteln.
+en Weapons from China | The new China helps the Vietnamese Communists with guns, advisers and food.
+
+siebzehnter-juni > mauerbau
+de Flucht in den Westen | Nach dem Aufstand gehen immer mehr Menschen fort. Die DDR sperrt die Grenze, um das zu stoppen.
+en Escape to the West | After the uprising more and more people leave. The GDR closes the border to stop this.
+
+ungarn-aufstand > prag
+de Moskau duldet keinen Ausweg | Schon einmal hat die Sowjetunion einen eigenen Weg mit Panzern beendet. Zwölf Jahre später tut sie es wieder.
+en Moscow allows no way out | The Soviet Union has already ended an independent path with tanks once. Twelve years later it does so again.
+
+dien-bien-phu > tet
+de Geteiltes Vietnam | Nach dem Abzug der Franzosen wird das Land geteilt. Die USA stützen den Süden und geraten immer tiefer in den Krieg.
+en Divided Vietnam | After the French withdraw, the country is divided. The USA back the South and are drawn deeper and deeper into the war.
+
+busboykott > marsch-washington
+de Martin Luther King wird bekannt | Der junge Pfarrer leitet den Boykott und wird zur wichtigsten Stimme der Bürgerrechtsbewegung.
+en Martin Luther King becomes known | The young pastor leads the boycott and becomes the most important voice of the civil rights movement.
+
+sputnik > gagarin
+de Wettlauf ins All | Nach dem ersten Satelliten wollen beide Großmächte als Erste einen Menschen hinaufschicken.
+en Race into space | After the first satellite both great powers want to be the first to send up a human.
+
+gagarin > mondlandung
+de Kennedys Versprechen | Sechs Wochen nach Gagarins Flug kündigt Präsident Kennedy an, noch in diesem Jahrzehnt Menschen zum Mond zu bringen.
+en Kennedy's promise | Six weeks after Gagarin's flight President Kennedy announces that people will be taken to the Moon before the decade is out.
+
+mondlandung > challenger
+de Vom Mond zur Raumfähre | Nach dem Mond will die NASA oft und billiger fliegen. Dafür baut sie die Raumfähren, die mehrmals starten können.
+en From the Moon to the shuttle | After the Moon NASA wants to fly often and more cheaply. For this it builds the shuttles, which can be launched several times.
+
+mauerbau > mauerfall
+de Wunsch nach Reisefreiheit | 28 Jahre lang dürfen die meisten DDR-Bürger nicht in den Westen. Diese Forderung steht am Ende im Mittelpunkt.
+en Wish for freedom to travel | For 28 years most GDR citizens may not go to the West. In the end this demand is at the centre.
+
+kennedy > tet
+de Johnson übernimmt | Kennedys Nachfolger Johnson schickt Hunderttausende Soldaten nach Vietnam.
+en Johnson takes over | Kennedy's successor Johnson sends hundreds of thousands of soldiers to Vietnam.
+
+tet > woodstock
+de Protest gegen den Krieg | Viele junge Amerikaner lehnen den Krieg ab. Musik und Friedenszeichen gehören für sie zusammen.
+en Protest against the war | Many young Americans reject the war. For them music and peace signs belong together.
+
+tet > nixon
+de Wechsel im Weißen Haus | Präsident Johnson tritt nicht noch einmal an. Nixon gewinnt die Wahl mit dem Versprechen, den Krieg zu beenden.
+en Change in the White House | President Johnson does not run again. Nixon wins the election by promising to end the war.
+
+israel > sechstagekrieg
+de Streit um das Land | Die arabischen Nachbarn erkennen Israel nicht an. Fast zwanzig Jahre später droht wieder Krieg, Israel schlägt zuerst zu.
+en Conflict over the land | The Arab neighbours do not recognise Israel. Almost twenty years later war threatens again, and Israel strikes first.
+
+sechstagekrieg > olympia-muenchen
+de Ungelöster Konflikt | Hunderttausende Palästinenser fliehen oder leben nun unter Besatzung. Manche Gruppen setzen auf Terror im Ausland.
+en Unsolved conflict | Hundreds of thousands of Palestinians flee or now live under occupation. Some groups turn to terror abroad.
+
+olympia-berlin > olympia-muenchen
+de Die heiteren Spiele | München will ein anderes Deutschland zeigen als die Nazi-Spiele. Deshalb sind kaum Polizisten mit Waffen zu sehen.
+en The cheerful games | Munich wants to show a different Germany from the one of the Nazi games. That is why hardly any armed police are to be seen.
+
+prag > mauerfall
+de Diesmal keine Panzer | Gorbatschow gibt die alte Regel auf, dass Moskau in den Nachbarländern eingreift. Die Soldaten bleiben in den Kasernen.
+en No tanks this time | Gorbachev gives up the old rule that Moscow intervenes in neighbouring countries. The soldiers stay in their barracks.
+
+tiananmen > mauerfall
+de Angst vor der chinesischen Lösung | Die Demonstranten in Leipzig fürchten, dass auch bei ihnen geschossen wird. Sie rufen: „Keine Gewalt!“
+en Fear of a Chinese solution | The demonstrators in Leipzig are afraid that they too will be shot at. They call out: "No violence!"
+
+tschernobyl > sowjetunion
+de Verlorenes Vertrauen | Der Umgang mit dem Unglück zeigt vielen, dass der Staat sie belügt. Gorbatschow sah darin später einen Hauptgrund für das Ende.
+en Lost trust | The way the disaster is handled shows many people that the state lies to them. Gorbachev later saw it as a main reason for the end.
+
+mauerfall > einheit
+de Weg zur Einheit | Aus „Wir sind das Volk“ wird „Wir sind ein Volk“. Elf Monate später gibt es nur noch einen deutschen Staat.
+en Road to unity | "We are the people" becomes "We are one people". Eleven months later there is only one German state.
+
+mauerfall > mandela
+de Ende des Kalten Krieges | Die Regierung in Südafrika hat ihre Härte auch mit der Angst vor dem Kommunismus begründet. Dieser Grund fällt weg.
+en End of the Cold War | The government in South Africa had also justified its harshness with fear of communism. That reason disappears.
+
+erklaerung-menschenrechte > mandela
+de Druck gegen die Rassentrennung | Viele Staaten berufen sich auf die Menschenrechte, kaufen nichts mehr aus Südafrika und fordern Mandelas Freiheit.
+en Pressure against segregation | Many states point to human rights, stop buying from South Africa and demand Mandela's freedom.
+
+mauerfall > sowjetunion
+de Zerfall des Ostblocks | Als ein Land nach dem anderen frei wird, wollen auch die Republiken der Sowjetunion ihren eigenen Weg gehen.
+en Collapse of the Eastern Bloc | As one country after another becomes free, the republics of the Soviet Union also want to go their own way.

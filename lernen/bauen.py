@@ -7,7 +7,12 @@ PAKETE = {"weltgeschichte-1347-1789": {
     "titel": "World History 1347–1789",
     "en": ("World History 1347–1789", "English", "From the Black Death to the French Revolution: {n} events with place, year, causes and consequences."),
     "de": ("Weltgeschichte 1347–1789", "Deutsch", "Von der Pest bis zur Französischen Revolution: {n} Ereignisse mit Ort, Jahr, Ursachen und Folgen."),
+}, "weltgeschichte-1900-1991": {
+    "titel": "World History 1900–1991",
+    "en": ("World History 1900–1991", "English", "From the last tsar to the end of the Soviet Union: {n} events with place, year, causes and consequences."),
+    "de": ("Weltgeschichte 1900–1991", "Deutsch", "Vom letzten Zaren bis zum Ende der Sowjetunion: {n} Ereignisse mit Ort, Jahr, Ursachen und Folgen."),
 }}
+RADIO = range(1900, 1991)  # Jahre, die es in der Radio-Zeitmaschine gibt
 # Wörter, mit denen die Lern-App fragt und beschriftet ({a}, {b} = Einträge, {c} = Verbindung)
 WOERTER = {
     "en": {"top": "Main topic", "about": "What happened", "how": "How it came about", "consists": "Contains", "links": "Causes & consequences", "out": "Led to", "in": "Caused by",
@@ -34,8 +39,8 @@ def lesen(datei):
             jetzt[z[:2]] = dict(zip(felder, s)); continue
         if m := re.fullmatch(r"\* ([\w-]+) \| (\w+)", z):
             jetzt = {"id": m[1], "kat": m[2]}; themen.append(jetzt)
-        elif m := re.fullmatch(r"(-?\d+) ([\w-]+) \| (-?[\d.]+) (-?[\d.]+) \| ([\w-]+)(?: \| (Q\d+))?", z):
-            jetzt = {"id": m[2], "jahr": int(m[1]), "lat": float(m[3]), "lon": float(m[4]), "thema": m[5], "q": m[6]}; ereignisse.append(jetzt)
+        elif m := re.fullmatch(r"(-?\d+) ([\w-]+) \| (-?[\d.]+) (-?[\d.]+) \| ([\w-]+)(?: \| (Q\d+))?(?: \| radio ([\w-]+))?", z):
+            jetzt = {"id": m[2], "jahr": int(m[1]), "lat": float(m[3]), "lon": float(m[4]), "thema": m[5], "q": m[6], "radio": m[7] or (m[1] if int(m[1]) in RADIO else None)}; ereignisse.append(jetzt)
         elif m := re.fullmatch(r"([\w-]+) > ([\w-]+)", z):
             jetzt = {"von": m[1], "nach": m[2]}; folgen.append(jetzt); continue
         else: f("nicht verstanden: " + z[:60]); continue
@@ -71,7 +76,7 @@ def paket(name, l, themen, ereignisse, folgen):
             "open": {"name": "Show on the globe" if l == "en" else "Auf dem Globus zeigen", "url": SEITE + "?lang=" + l + "#{id}"}}
     leer = {"etymology": "", "function": ""}
     nodes = [{"id": "thema-" + t["id"], "name": t[l]["name"], "parent": None, **leer, "function": t[l]["text"], **en(t)} for t in themen]
-    nodes += [{"id": e["id"], "name": e[l]["name"], "parent": "thema-" + e["thema"], **leer, "function": e[l]["text"], "year": e["jahr"], "place": e[l]["ort"], "geo": [e["lat"], e["lon"]], **en(e)}
+    nodes += [{"id": e["id"], "name": e[l]["name"], "parent": "thema-" + e["thema"], **leer, "function": e[l]["text"], "year": e["jahr"], "place": e[l]["ort"], "geo": [e["lat"], e["lon"]], **({"radio": e["radio"]} if e["radio"] else {}), **en(e)}
               for e in sorted(ereignisse, key=lambda e: e["jahr"])]
     edges = [{"id": f"{k['von']}--{k['nach']}", "from": k["von"], "to": k["nach"], "name": k[l]["name"], **leer, "function": k[l]["text"], **en(k)} for k in folgen]
     return {"meta": meta, "nodes": nodes, "edges": edges}
@@ -93,7 +98,7 @@ def fuer_globus(daten):
             for feld, a, b in (("ursachen", "nach", "von"), ("folgen", "von", "nach")):
                 if x := [k[b] for k in folgen if k[a] == e["id"]]: d[feld] = x
     ids = [d["id"] for d in daten if "id" in d]
-    if len(ids) != len(set(ids)): sys.exit("id doppelt über mehrere Lernpakete")
+    if len(ids) != len(set(ids)): sys.exit("id doppelt über mehrere Lernpakete: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1})))
 
 def main():
     liste = []

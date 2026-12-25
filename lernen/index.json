@@ -19,6 +19,24 @@
     "sha1": "49f56a927230",
     "label": "Weltgeschichte 1347–1789"
    }
+  },
+  {
+   "title": "World History 1900–1991",
+   "file": "weltgeschichte-1900-1991.json",
+   "language": "English",
+   "description": "From the last tsar to the end of the Soviet Union: 65 events with place, year, causes and consequences.",
+   "bytes": 45674,
+   "sha1": "ae215c90ca59",
+   "structures": 71,
+   "connections": 68,
+   "de": {
+    "file": "de/weltgeschichte-1900-1991.json",
+    "language": "Deutsch",
+    "description": "Vom letzten Zaren bis zum Ende der Sowjetunion: 65 Ereignisse mit Ort, Jahr, Ursachen und Folgen.",
+    "bytes": 51844,
+    "sha1": "600a66fc4b8a",
+    "label": "Weltgeschichte 1900–1991"
+   }
   }
  ]
 }
