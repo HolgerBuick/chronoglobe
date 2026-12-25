@@ -48,17 +48,19 @@ Deutsch und Englisch, umschaltbar in der App oder per `?lang=en`. Englische Text
 `python3 daten.py` holt Bevölkerung, BIP pro Kopf, CO₂ und Strom pro Kopf nach `ebenen/`
 ([Our World in Data](https://github.com/owid/co2-data), [energy-data](https://github.com/owid/energy-data), CC BY 4.0; BIP aus dem Maddison-Projekt)
 und die Welttemperatur ([NASA GISTEMP](https://github.com/datasets/global-temp)).
-Lebenserwartung, Kindersterblichkeit, Lese- und Schreibfähigkeit, Stadtbevölkerung und Kalorien kommen aus dem Archiv [owid-datasets](https://github.com/owid/owid-datasets) (Gapminder, UN, Clio Infra u. a.).
+Lebenserwartung, Kindersterblichkeit, Lese- und Schreibfähigkeit, Stadtbevölkerung, Kalorien, Kinder pro Frau, Schuljahre und Körpergröße kommen aus dem Archiv [owid-datasets](https://github.com/owid/owid-datasets) (Gapminder, UN, Clio Infra u. a.).
 Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 ## Daten von Wikidata
 
-Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die App rund 55.000 Einträge von [Wikidata](https://www.wikidata.org) (CC0): Schlachten, Revolutionen, Naturkatastrophen, Expeditionen, Bauwerke, Städte, Erfindungsorte wie Universitäten und Sternwarten, Olympische Spiele und die Geburtsorte bekannter Menschen.
+Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die App rund 63.000 Einträge von [Wikidata](https://www.wikidata.org) (CC0): Schlachten, Revolutionen, Naturkatastrophen, Expeditionen, Bauwerke, Städte, Erfindungsorte wie Universitäten und Sternwarten, Kirchen, Gemälde, Skulpturen, Raumflüge, Verträge, Attentate, Nationalparks, Bahnhöfe, Olympische Spiele und die Geburtsorte bekannter Menschen.
 
 - `python3 wikidata.py` holt sie nach `punkte/<kategorie>.json`. Welche Arten geholt werden und wie bekannt ein Eintrag sein muss, steht oben im Skript.
+- `python3 zusatz.py` holt zu den Einträgen Todesjahr und Sterbeort, Nobelpreise, UNESCO-Welterbe und den Namen des Bildes bei Wikimedia Commons nach `punkte/zusatz.json`. Nach jedem Lauf von `wikidata.py` erneut aufrufen; Vorhandenes wird übernommen.
+- `abfrage.py` ist die gemeinsame Abfrage an Wikidata.
 - `python3 schlachten.py` holt Beteiligte und Opferzahlen der Schlachten.
 - Auf dem Globus erscheinen die bekanntesten Einträge des gewählten Zeitraums, gerecht auf die Kategorien verteilt. Die Suche findet alle.
-- Einleitung und Bild kommen beim Anklicken direkt von Wikipedia.
+- Beim Anklicken kommt die Einleitung direkt von Wikipedia und das Bild von Wikimedia Commons (sonst von Wikipedia). Die Bilder haben jeweils eigene Lizenzen; die App verlinkt die Seite mit Urheber und Lizenz.
 - Die Daten sind nicht geprüft: Jahre und Orte können bei Wikidata falsch oder nur ungefähr sein.
 
 ## Videos zu den Wikidata-Einträgen

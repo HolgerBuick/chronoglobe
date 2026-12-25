@@ -1,20 +1,9 @@
 """Holt Punkte mit Ort und Jahr von Wikidata (CC0) nach punkte/<kategorie>.json. Aufruf: python3 wikidata.py
 Zwischenstände liegen in .cache/, ein neuer Lauf setzt dort fort (.cache löschen = alles neu holen)."""
-import json, pathlib, time, urllib.request, urllib.parse, urllib.error
+import json, pathlib, time, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+from abfrage import frage
 root = pathlib.Path(__file__).parent; ziel = root/"punkte"; ziel.mkdir(exist_ok=True); cache = root/".cache"; cache.mkdir(exist_ok=True)
-
-def frage(q):
-    req = urllib.request.Request("https://query.wikidata.org/sparql", data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
-        headers={"User-Agent": "chronoglobe-build/1.0 (https://github.com/HolgerBuick/chronoglobe)"})
-    for versuch in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=75) as r:
-                return [{k: v["value"] for k, v in z.items()} for z in json.load(r)["results"]["bindings"]]
-        except urllib.error.HTTPError as e:
-            print("  neu:", e.code, flush=True); time.sleep(int(e.headers.get("retry-after") or 0) or 15 * (versuch + 1))
-        except Exception as e:
-            print("  neu:", e, flush=True); time.sleep(15 * (versuch + 1))
-    return None
 
 # Art: (Kategorie, Wikidata-Typ, Mindestzahl Wikipedia-Sprachen, deutsch, englisch)
 EREIGNIS = [
@@ -50,6 +39,27 @@ PERSON = [  # Jahr und Ort der Geburt
  ("sport","Q937857",60,"Fußballspieler","Footballer"), ("sport","Q11513337",30,"Leichtathlet","Athlete"), ("sport","Q10833314",40,"Tennisspieler","Tennis player"),
 ]
 
+ORT = "OPTIONAL {?s wdt:P625 ?k1} OPTIONAL {?s wdt:P276/wdt:P625 ?k2} BIND(COALESCE(?k1,?k2) AS ?c)"
+def werk(pfad="wdt:P31/wdt:P279*", zeit="wdt:P571"): return lambda typ, n: f"?s {pfad} wd:{typ}; wikibase:sitelinks ?n; {zeit} ?d. FILTER(?n>={n}) {ORT}"
+wann = werk(zeit="wdt:P585|wdt:P580"); genau = werk("wdt:P31"); offen_ = werk(zeit="wdt:P1619|wdt:P571")
+MEHR = [  # (Kategorie, Typ, Mindestzahl, deutsch, englisch, Abfrage)
+ ("kunst","Q3305213",15,"Gemälde","Painting",None), ("kunst","Q860861",12,"Skulptur","Sculpture",werk()), ("kunst","Q12516",5,"Pyramide","Pyramid",werk()),
+ ("kunst","Q4989906",18,"Denkmal","Monument",werk()), ("kunst","Q57821",12,"Festung","Fortification",genau), ("kunst","Q22698",20,"Park","Park",genau),
+ ("glaube","Q19546",25,"Papst","Pope",lambda typ, n: f"?s wdt:P39 wd:{typ}; wikibase:sitelinks ?n; wdt:P569 ?d; wdt:P19/wdt:P625 ?c. FILTER(?n>={n})"),
+ ("glaube","Q51645",8,"Konzil","Council",wann),
+ ("entdecken","Raumflug",12,"Raumflug","Spaceflight",lambda typ, n: f"?s wdt:P619 ?d; wdt:P1427 ?o; wikibase:sitelinks ?n. FILTER(?n>={n}) OPTIONAL {{?o wdt:P625 ?k1}} OPTIONAL {{?o wdt:P361/wdt:P625 ?k2}} BIND(COALESCE(?k1,?k2) AS ?c)"),
+ ("macht","Q3882219",5,"Attentat","Assassination",wann), ("macht","Q2223653",10,"Terroranschlag","Terrorist attack",wann), ("macht","Q3199915",6,"Massaker","Massacre",wann),
+ ("macht","Q210112",2,"Atomwaffentest","Nuclear test",wann), ("macht","Q45382",8,"Staatsstreich","Coup d'état",wann),
+ ("natur","Q46169",12,"Nationalpark","National park",werk()), ("natur","Q43501",15,"Zoo","Zoo",werk()), ("natur","Q167346",12,"Botanischer Garten","Botanical garden",werk()),
+ ("natur","Q60186",4,"Meteorit","Meteorite",werk(zeit="wdt:P585|wdt:P575")), ("natur","Q168983",5,"Großbrand","Great fire",wann),
+ ("technik","Q55488",15,"Bahnhof","Railway station",werk("wdt:P31","wdt:P1619|wdt:P571")), ("technik","Q5503",15,"U-Bahn","Metro",offen_), ("technik","Q44377",10,"Tunnel","Tunnel",offen_),
+ ("technik","Q172754",4,"Weltausstellung","World's fair",wann), ("technik","Q12518",15,"Turm","Tower",offen_), ("technik","Q44782",15,"Hafen","Port",werk()),
+ ("klang","Q276",15,"Eurovision Song Contest","Eurovision Song Contest",lambda typ, n: f"?s wdt:P179 wd:{typ}; wikibase:sitelinks ?n; wdt:P585|wdt:P580 ?d. FILTER(?n>={n}) ?s wdt:P276/wdt:P131?/wdt:P625 ?c"), ("klang","Q868557",12,"Musikfestival","Music festival",werk(zeit="wdt:P571|wdt:P580")), ("klang","Q220505",10,"Filmfestival","Film festival",werk()),
+ ("klang","Q1060829",10,"Konzerthaus","Concert hall",offen_),
+ ("wissen","Q194195",15,"Freizeitpark","Amusement park",offen_), ("wissen","Q31855",12,"Forschungsinstitut","Research institute",werk()),
+ ("freiheit","Q131569",10,"Vertrag","Treaty",wann), ("freiheit","Q40231",25,"Wahl","Election",wann),
+]
+
 def muster(art, typ, n):
     if typ in ("Q159821", "Q82414", "Q19317"):  # Sportturniere: Austragungsort, sonst Gastgeberland
         return f"?s wdt:P31|wdt:P179|wdt:P3450 wd:{typ}; wikibase:sitelinks ?n. FILTER(?n>={n}) OPTIONAL {{?s wdt:P276/wdt:P625 ?k1}} OPTIONAL {{?s wdt:P17/wdt:P625 ?k2}} BIND(COALESCE(?k1,?k2) AS ?c) OPTIONAL {{?s wdt:P585 ?d1}} OPTIONAL {{?s wdt:P580 ?d2}} BIND(COALESCE(?d1,?d2) AS ?d)"
@@ -66,22 +76,34 @@ def muster(art, typ, n):
 FRUEHESTENS = {"Q483110": 1800, "Q1248784": 1900, "Q134447": 1950, "Q11303": 1880}
 
 alle, fehlt = {}, []
-for art, liste in (("e", EREIGNIS), ("b", BAU), ("p", PERSON)):
-    for kat, typ, n, de, en in liste:
+ABFRAGE = {m[1]: m[5](m[1], m[2]) for m in MEHR if m[5]}
+def hole(typ, art, n):  # mehrere gleichzeitig, danach alles aus dem Zwischenstand
+    datei = cache/f"{typ}.json"
+    if datei.exists(): return
+    if typ == "Q3305213":  # fast eine Million Gemälde: erst die bekannten suchen, dann Ort und Jahr
+        a = frage(f'SELECT ?s WHERE {{ hint:Query hint:optimizer "None". ?s wikibase:sitelinks ?n. hint:Prior hint:rangeSafe true. FILTER(?n>={n} && ?n<400) ?s wdt:P31 wd:{typ} }}')
+        zeilen = a and frage("SELECT DISTINCT ?s ?c ?d ?n WHERE { VALUES ?s {%s} ?s wikibase:sitelinks ?n; wdt:P571 ?d; (wdt:P276|wdt:P195)/wdt:P625 ?c }" % " ".join("wd:" + z["s"].rsplit("/", 1)[1] for z in a))
+    else: zeilen = frage(f"SELECT DISTINCT ?s ?c ?d ?n WHERE {{ {ABFRAGE.get(typ) or muster(art, typ, n)} FILTER(BOUND(?c) && BOUND(?d)) }}")
+    if zeilen is not None: datei.write_text(json.dumps(zeilen)); print("geholt", typ, len(zeilen), flush=True)
+with ThreadPoolExecutor(3) as p:
+    list(p.map(lambda x: hole(*x), [(m[1], "b", m[2]) for m in MEHR]))
+for art, liste in (("e", EREIGNIS), ("b", BAU), ("p", PERSON), ("m", MEHR)):
+    for kat, typ, n, de, en, *_ in liste:
+        person = art == "p" or de == "Papst"
         datei = cache/f"{typ}.json"
         if datei.exists():
             zeilen = json.loads(datei.read_text())
         else:
-            zeilen = frage(f"SELECT ?s ?c ?d ?n WHERE {{ {muster(art, typ, n)} FILTER(BOUND(?c) && BOUND(?d)) }}")
-            if zeilen is None:
+            if art != "m": hole(typ, art, n)
+            if not datei.exists():
                 fehlt.append(en); print("FEHLT", en, flush=True); continue
-            datei.write_text(json.dumps(zeilen)); time.sleep(1)
+            zeilen = json.loads(datei.read_text())
         neu = 0
         for z in zeilen:
             q = z["s"].rsplit("/", 1)[1]
             if not z["c"].startswith("Point("): continue
             if q in alle:
-                if art == "p" and alle[q]["person"]: alle[q]["auch"].append((kat, de, en))  # weiterer Beruf
+                if person and alle[q]["person"]: alle[q]["auch"].append((kat, de, en))  # weiterer Beruf
                 continue
             try:
                 lon, lat = map(float, z["c"][6:-1].split()); d = z["d"]; jahr = int(d[:d.index("-", 1)])
@@ -89,8 +111,22 @@ for art, liste in (("e", EREIGNIS), ("b", BAU), ("p", PERSON)):
                 continue
             jahr -= jahr <= 0  # Wikidata zählt v. Chr. mit Jahr 0
             if not FRUEHESTENS.get(typ, -3500) <= jahr <= 2026: continue
-            alle[q] = dict(q=q, kat=kat, j=jahr, lat=round(lat, 2), lon=round(lon, 2), n=int(z["n"]), art=[de, en], person=art == "p", auch=[]); neu += 1
+            alle[q] = dict(q=q, kat=kat, j=jahr, lat=round(lat, 2), lon=round(lon, 2), n=int(z["n"]), art=[de, en], person=person, auch=[]); neu += 1
         print(en, neu, "gesamt", len(alle), flush=True)
+
+# "Tempel" schließt bei Wikidata Kirchen, Moscheen und Synagogen ein: genauer benennen
+genauer = cache/"tempel.json"
+tempel = [q for q, e in alle.items() if e["art"][0] == "Tempel"]
+if not genauer.exists():
+    g = {}
+    for i in range(0, len(tempel), 300):
+        for z in frage("SELECT DISTINCT ?s ?t WHERE { VALUES ?s {%s} VALUES ?t {wd:Q16970 wd:Q32815 wd:Q34627 wd:Q44613} ?s wdt:P31/wdt:P279* ?t }" % " ".join("wd:" + q for q in tempel[i:i+300])) or []:
+            g.setdefault(z["s"].rsplit("/", 1)[1], []).append(z["t"].rsplit("/", 1)[1])
+    genauer.write_text(json.dumps(g))
+g = json.loads(genauer.read_text())
+for q in tempel:
+    for typ, kat, de, en in (("Q32815","glaube","Moschee","Mosque"), ("Q34627","glaube","Synagoge","Synagogue"), ("Q44613","glaube","Kloster","Monastery"), ("Q16970","kunst","Kirche","Church")):
+        if typ in g.get(q, []): alle[q].update(kat=kat, art=[de, en]); break
 
 # Namen, Kurzbeschreibung und Wikipedia-Artikel
 texte = cache/"texte.json"

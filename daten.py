@@ -40,3 +40,6 @@ archiv("kindersterblichkeit", "Child Mortality Rates (Selected Gapminder, v10) (
 archiv("alphabetisierung", "Cross-country literacy rates - World Bank, CIA World Factbook, and other sources")
 archiv("verstaedterung", "Urbanization in the long run - OWID based on the UN World Urbanization Prospects 2018 and others", bis=2020)
 archiv("kalorien", "Daily supply of calories per person (OWID based on UN FAO & historical sources)")
+archiv("geburten", "Fertility Rate (Selected Gapminder, v12) (2017)", bis=2015)
+archiv("schuljahre", "Years of Schooling - based on Lee-Lee (2016), Barro-Lee (2018); and UNDP (2018)")
+archiv("groesse", "Human Height - University of Tuebingen (2015)")
