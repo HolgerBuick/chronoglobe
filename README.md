@@ -1,6 +1,6 @@
 # ChronoGlobe
 
-Globus mit Zeitleiste: Ereignisse der Weltgeschichte in acht Kategorien, mit passendem YouTube-Video.
+Globus mit Zeitleiste: Ereignisse der Weltgeschichte in elf Kategorien, mit passendem YouTube-Video.
 Installierbar als App, als Datei herunterladbar, jedes Ereignis hat einen eigenen Link.
 
 Live: https://holgerbuick.github.io/chronoglobe/
@@ -62,3 +62,12 @@ Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die Ap
 
 ## Videos zu den Wikidata-Einträgen
 `python3 videos.py` liest die Uploadlisten bekannter Doku-Kanäle über die YouTube Data API (1 Einheit je 50 Videos) und ordnet Titel den Einträgen zu. Ergebnis: `punkte/videos.json`. Die Zuordnung ist automatisch, einzelne Treffer können danebenliegen. Von Hand gewählte englische Videos der ausgewählten Ereignisse stehen in `src/videos_en.json`.
+
+## Naturgewalten und Konflikte
+
+- `python3 noaa.py` holt Erdbeben, Vulkanausbrüche und Tsunamis von [NOAA NCEI](https://www.ngdc.noaa.gov/hazard/) (gemeinfrei).
+- `python3 weitere.py` macht daraus `punkte/noaa.json` und fügt Konflikte seit 1989 hinzu: `punkte/ucdp.json` und `ebenen/kriegstote.json` aus dem [UCDP Georeferenced Event Dataset](https://ucdp.uu.se/downloads/) (CC BY 4.0). Ein Punkt steht für eine Region, ein Jahr und zwei Gegner mit mindestens 100 Toten.
+
+## Ausgang der Schlachten
+
+`python3 dbpedia.py` liest die Infoboxen der englischen Wikipedia über [DBpedia](https://www.dbpedia.org) (CC BY-SA), langsam und in Etappen; ein neuer Aufruf macht weiter. `python3 ausgang.py` schreibt daraus `schlachten/ausgang.json` (ebenfalls CC BY-SA). Was sich nicht sicher übersetzen lässt, bleibt englisch und ist so gekennzeichnet.
