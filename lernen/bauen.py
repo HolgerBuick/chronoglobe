@@ -11,6 +11,10 @@ PAKETE = {"weltgeschichte-1347-1789": {
     "titel": "World History 1900–1991",
     "en": ("World History 1900–1991", "English", "From the last tsar to the end of the Soviet Union: {n} events with place, year, causes and consequences."),
     "de": ("Weltgeschichte 1900–1991", "Deutsch", "Vom letzten Zaren bis zum Ende der Sowjetunion: {n} Ereignisse mit Ort, Jahr, Ursachen und Folgen."),
+}, "feldzuege": {
+    "titel": "Great Campaigns",
+    "en": ("Great Campaigns", "English", "Alexander, Hannibal, the First Crusade and Napoleon in Russia: {n} stops with place, year, causes and consequences."),
+    "de": ("Große Feldzüge", "Deutsch", "Alexander, Hannibal, Erster Kreuzzug und Napoleon in Russland: {n} Stationen mit Ort, Jahr, Ursachen und Folgen."),
 }}
 RADIO = range(1900, 1991)  # Jahre, die es in der Radio-Zeitmaschine gibt
 # Wörter, mit denen die Lern-App fragt und beschriftet ({a}, {b} = Einträge, {c} = Verbindung)

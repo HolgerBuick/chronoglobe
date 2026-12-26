@@ -42,6 +42,24 @@
     "sha1": "7d4bd58db05d",
     "label": "Weltgeschichte 1900–1991"
    }
+  },
+  {
+   "title": "Great Campaigns",
+   "file": "feldzuege.json",
+   "language": "English",
+   "description": "Alexander, Hannibal, the First Crusade and Napoleon in Russia: 29 stops with place, year, causes and consequences.",
+   "bytes": 18197,
+   "sha1": "c29638992c78",
+   "structures": 33,
+   "connections": 25,
+   "de": {
+    "file": "de/feldzuege.json",
+    "language": "Deutsch",
+    "description": "Alexander, Hannibal, Erster Kreuzzug und Napoleon in Russland: 29 Stationen mit Ort, Jahr, Ursachen und Folgen.",
+    "bytes": 20790,
+    "sha1": "0862def4ddef",
+    "label": "Große Feldzüge"
+   }
   }
  ]
 }
