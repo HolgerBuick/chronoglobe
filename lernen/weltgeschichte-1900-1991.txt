@@ -69,11 +69,11 @@ en Spanish Flu | Kansas, USA | Spanish flu | One of the first known outbreaks hi
 de Ausrufung der Republik in Berlin | Berlin, Deutschland | Ausrufung der Republik in Deutschland | Matrosen und Arbeiter stehen auf, der Kaiser geht. Am 9. November ruft Philipp Scheidemann vom Reichstag die Republik aus; bald dürfen auch Frauen wählen.
 en Proclamation of the Republic in Berlin | Berlin, Germany | Proclamation of the republic in Germany | Sailors and workers rise up and the emperor goes. On 9 November Philipp Scheidemann proclaims the republic from the Reichstag; soon women may vote too.
 
-1919 friedensvertrag | 48.80 2.12 | weltkriege | Q8736
+1919 friedensvertrag | 48.80 2.12 | weltkriege | Q8736 | radio voelkerbund
 de Friedensvertrag von Versailles | Versailles, Frankreich | Friedensvertrag von Versailles | Deutschland verliert Gebiete und seine Kolonien, muss abrüsten und für Schäden zahlen. Der Vertrag gibt ihm und seinen Verbündeten die Verantwortung für den Krieg.
 en Treaty of Versailles | Versailles, France | Treaty of Versailles | Germany loses territory and its colonies, has to disarm and pay for damage. The treaty holds it and its allies responsible for the war.
 
-1920 rundfunk | 40.44 -79.99 | technik
+1920 rundfunk | 40.44 -79.99 | technik | radio rundfunk
 de Beginn des Rundfunks | Pittsburgh, USA | KDKA (AM) | Der Sender KDKA meldet am Wahlabend, wer Präsident der USA wird. Aus dem Funk für wenige wird das Radio für alle; bald senden Stationen in vielen Ländern.
 en Radio Broadcasting Begins | Pittsburgh, USA | KDKA (AM) | On election night the station KDKA reports who will be president of the USA. Wireless for a few turns into radio for everyone, and soon stations broadcast in many countries.
 
@@ -85,7 +85,7 @@ en Discovery of Penicillin | London, England | Penicillin | Alexander Fleming no
 de Börsenkrach in New York | New York, USA | Schwarzer Donnerstag | Im Oktober stürzen die Aktien an der Wall Street ab. Banken und Firmen gehen pleite, Millionen verlieren ihre Arbeit; die Krise erreicht die ganze Welt.
 en Wall Street Crash | New York, USA | Wall Street crash of 1929 | In October share prices on Wall Street collapse. Banks and companies fail and millions lose their jobs; the crisis reaches the whole world.
 
-1930 salzmarsch | 20.89 72.80 | rechte
+1930 salzmarsch | 20.89 72.80 | rechte | radio salzmarsch
 de Gandhis Salzmarsch | Dandi, Indien | Salzmarsch | Gandhi läuft 24 Tage lang zum Meer und hebt dort Salz auf, obwohl das nur die britische Regierung darf. Zehntausende tun es ihm nach und gehen ins Gefängnis.
 en Gandhi's Salt March | Dandi, India | Salt March | Gandhi walks to the sea for 24 days and picks up salt there, although only the British government may do so. Tens of thousands follow his example and go to prison.
 
@@ -109,7 +109,7 @@ en Invasion of Poland | Gdańsk, Poland | Invasion of Poland | On 1 September Ge
 de Rettung aus Dünkirchen | Dünkirchen, Frankreich | Schlacht von Dünkirchen | Britische und französische Soldaten sind am Strand eingekesselt. Kriegsschiffe und viele kleine private Boote bringen mehr als 330.000 von ihnen nach England.
 en Rescue from Dunkirk | Dunkirk, France | Dunkirk evacuation | British and French soldiers are trapped on the beach. Warships and many small private boats carry more than 330,000 of them to England.
 
-1940 luftschlacht | 51.20 0.50 | weltkriege
+1940 luftschlacht | 51.20 0.50 | weltkriege | radio luftschlacht
 de Luftschlacht um England | Südengland | Luftschlacht um England | Die deutsche Luftwaffe bombardiert Flugplätze und Städte, um eine Landung vorzubereiten. Die britischen Flieger halten stand, die Landung wird abgesagt.
 en Battle of Britain | Southern England | Battle of Britain | The German air force bombs airfields and cities to prepare a landing. The British pilots hold out, and the landing is called off.
 
@@ -117,7 +117,7 @@ en Battle of Britain | Southern England | Battle of Britain | The German air for
 de Angriff auf Pearl Harbor | Hawaii, USA | Angriff auf Pearl Harbor | Japanische Flugzeuge überfallen am 7. Dezember die Flotte der USA. Rund 2400 Amerikaner sterben; am nächsten Tag sind die USA im Krieg.
 en Attack on Pearl Harbor | Hawaii, USA | Attack on Pearl Harbor | On 7 December Japanese planes make a surprise attack on the US fleet. About 2,400 Americans die; the next day the USA is at war.
 
-1942 midway | 28.21 -177.38 | weltkriege
+1942 midway | 28.21 -177.38 | weltkriege | radio midway
 de Schlacht um Midway | Midwayinseln, Pazifik | Schlacht um Midway | Die USA kennen Japans Plan, weil sie den Geheimcode gelesen haben. Japan verliert vier Flugzeugträger und damit die Übermacht im Pazifik.
 en Battle of Midway | Midway Atoll, Pacific | Battle of Midway | The USA know Japan's plan because they have read its secret code. Japan loses four aircraft carriers and with them its superiority in the Pacific.
 
@@ -125,7 +125,7 @@ en Battle of Midway | Midway Atoll, Pacific | Battle of Midway | The USA know Ja
 de Schlacht von El Alamein | El Alamein, Ägypten | Zweite Schlacht von El Alamein | Britische Truppen unter General Montgomery schlagen Rommels deutsche und italienische Verbände. Der Weg zum Suezkanal bleibt versperrt.
 en Battle of El Alamein | El Alamein, Egypt | Second Battle of El Alamein | British troops under General Montgomery defeat Rommel's German and Italian forces. The way to the Suez Canal stays blocked.
 
-1942 stalingrad | 48.71 44.51 | weltkriege
+1942 stalingrad | 48.71 44.51 | weltkriege | radio stalingrad
 de Schlacht um Stalingrad | Wolgograd, Russland | Schlacht von Stalingrad | Im November kreist die Rote Armee die deutsche 6. Armee in der Stadt ein. Hunger, Kälte und Kämpfe töten Hunderttausende; im Februar geben die letzten Deutschen auf.
 en Battle of Stalingrad | Volgograd, Russia | Battle of Stalingrad | In November the Red Army encircles the German 6th Army in the city. Hunger, cold and fighting kill hundreds of thousands; in February the last Germans surrender.
 
@@ -137,7 +137,7 @@ en Battle of Kursk | Kursk, Russia | Battle of Kursk | In one of the largest tan
 de Landung in der Normandie | Normandie, Frankreich | Operation Overlord | Am 6. Juni, dem D-Day, landen über 150.000 alliierte Soldaten in Frankreich. Knapp drei Monate später ist Paris befreit.
 en Normandy Landings | Normandy, France | Normandy landings | On 6 June, D-Day, more than 150,000 Allied soldiers land in France. Less than three months later Paris is free.
 
-1945 auschwitz | 50.03 19.18 | weltkriege
+1945 auschwitz | 50.03 19.18 | weltkriege | radio befreiung-lager
 de Befreiung von Auschwitz | Oświęcim, Polen | KZ Auschwitz | Am 27. Januar erreichen sowjetische Soldaten das Lager, in dem die Nationalsozialisten über eine Million Menschen ermordet haben, die meisten von ihnen Juden.
 en Liberation of Auschwitz | Oświęcim, Poland | Auschwitz concentration camp | On 27 January Soviet soldiers reach the camp where the Nazis murdered more than one million people, most of them Jews.
 
@@ -149,11 +149,11 @@ en End of the War in Europe | Berlin, Germany | Victory in Europe Day | Berlin h
 de Atombombe auf Hiroshima | Hiroshima, Japan | Atombombenabwürfe auf Hiroshima und Nagasaki | Am 6. August werfen die USA eine einzige Bombe ab und zerstören die Stadt; Zehntausende sterben sofort. Nach einer zweiten Bombe auf Nagasaki gibt Japan auf.
 en Atomic Bomb on Hiroshima | Hiroshima, Japan | Atomic bombings of Hiroshima and Nagasaki | On 6 August the USA drop a single bomb and destroy the city; tens of thousands die at once. After a second bomb on Nagasaki Japan surrenders.
 
-1945 vereinte-nationen | 37.78 -122.42 | rechte | Q171328
+1945 vereinte-nationen | 37.78 -122.42 | rechte | Q171328 | radio vereinte-nationen
 de Gründung der Vereinten Nationen | San Francisco, USA | Vereinte Nationen | 50 Länder beschließen im Juni eine Charta: Streit soll friedlich gelöst werden. Fünf Siegermächte bekommen das Recht, Beschlüsse zu verhindern.
 en Founding of the United Nations | San Francisco, USA | United Nations | In June 50 countries agree on a charter: disputes are to be settled peacefully. Five victorious powers get the right to block decisions.
 
-1947 indien | 28.61 77.21 | rechte
+1947 indien | 28.61 77.21 | rechte | radio indien
 de Indien wird unabhängig | Neu-Delhi, Indien | Indische Unabhängigkeitsbewegung | Um Mitternacht zum 15. August endet die britische Herrschaft. Das Land wird in Indien und Pakistan geteilt; Millionen fliehen, Hunderttausende sterben.
 en India Becomes Independent | New Delhi, India | Partition of India | At midnight on 15 August British rule ends. The country is divided into India and Pakistan; millions flee and hundreds of thousands die.
 
@@ -177,7 +177,7 @@ en Two German States | Bonn, Germany | History of Germany (1945–1990) | In May
 de Gründung der Volksrepublik China | Peking, China | Volksrepublik China | Nach langem Bürgerkrieg siegen die Kommunisten. Mao Zedong ruft am 1. Oktober den neuen Staat aus, seine Gegner ziehen sich nach Taiwan zurück.
 en Founding of the People's Republic of China | Beijing, China | Proclamation of the People's Republic of China | After a long civil war the Communists win. On 1 October Mao Zedong proclaims the new state, and his opponents withdraw to Taiwan.
 
-1950 incheon | 37.47 126.62 | kalter-krieg
+1950 incheon | 37.47 126.62 | kalter-krieg | radio korea
 de Landung bei Incheon | Incheon, Südkorea | Landung bei Incheon | Nordkorea hat fast den ganzen Süden erobert. Truppen der Vereinten Nationen landen hinter der Front und drehen den Koreakrieg; später greift China ein.
 en Landing at Incheon | Incheon, South Korea | Battle of Inchon | North Korea has taken almost all of the South. United Nations troops land behind the front and turn the Korean War around; later China steps in.
 
@@ -205,11 +205,11 @@ en Montgomery Bus Boycott | Montgomery, USA | Montgomery bus boycott | Rosa Park
 de Aufstand in Ungarn | Budapest, Ungarn | Ungarischer Volksaufstand | Studenten und Arbeiter verlangen freie Wahlen und den Abzug der sowjetischen Truppen. Moskau schickt Panzer, Tausende sterben, etwa 200.000 Menschen fliehen.
 en Hungarian Uprising | Budapest, Hungary | Hungarian Revolution of 1956 | Students and workers demand free elections and the withdrawal of Soviet troops. Moscow sends tanks, thousands die and about 200,000 people flee.
 
-1957 sputnik | 45.92 63.34 | raumfahrt | Q80811
+1957 sputnik | 45.92 63.34 | raumfahrt | Q80811 | radio sputnik
 de Sputnik umkreist die Erde | Baikonur, Kasachstan | Sputnik 1 | Die Sowjetunion bringt den ersten Satelliten ins All. Sein Piepsen ist überall mit einfachen Funkgeräten zu hören und erschreckt den Westen.
 en Sputnik Orbits the Earth | Baikonur, Kazakhstan | Sputnik 1 | The Soviet Union puts the first satellite into space. Its beeping can be heard everywhere with simple radio sets and alarms the West.
 
-1961 gagarin | 45.92 63.34 | raumfahrt | Q182524
+1961 gagarin | 45.92 63.34 | raumfahrt | Q182524 | radio gagarin
 de Gagarin fliegt ins All | Baikonur, Kasachstan | Wostok 1 | Am 12. April umrundet Juri Gagarin als erster Mensch die Erde im Weltraum. Der Flug dauert 108 Minuten.
 en Gagarin Flies into Space | Baikonur, Kazakhstan | Vostok 1 | On 12 April Yuri Gagarin is the first human to circle the Earth in space. The flight takes 108 minutes.
 
@@ -233,7 +233,7 @@ en Assassination of John F. Kennedy | Dallas, USA | Assassination of John F. Ken
 de Sechstagekrieg | Jerusalem | Sechstagekrieg | Israel besiegt Ägypten, Jordanien und Syrien. Es besetzt unter anderem das Westjordanland, den Gazastreifen, den Sinai und die Golanhöhen.
 en Six-Day War | Jerusalem | Six-Day War | Israel defeats Egypt, Jordan and Syria. Among other areas it occupies the West Bank, the Gaza Strip, Sinai and the Golan Heights.
 
-1968 tet | 10.78 106.70 | kalter-krieg
+1968 tet | 10.78 106.70 | kalter-krieg | radio vietnam68
 de Tet-Offensive | Ho-Chi-Minh-Stadt, Vietnam | Tet-Offensive | Am vietnamesischen Neujahrsfest greifen Nordvietnam und der Vietcong über hundert Städte an. Sie werden zurückgeschlagen, doch in den USA glaubt kaum noch jemand an den Sieg.
 en Tet Offensive | Ho Chi Minh City, Vietnam | Tet Offensive | At the Vietnamese new year festival North Vietnam and the Viet Cong attack more than a hundred towns. They are beaten back, but in the USA hardly anyone still believes in victory.
 
@@ -261,7 +261,7 @@ en Resignation of Richard Nixon | Washington, USA | Watergate scandal | People w
 de Unglück der Challenger | Cape Canaveral, USA | Challenger-Katastrophe | 73 Sekunden nach dem Start zerbricht die Raumfähre, weil ein Dichtungsring in der Kälte versagt. Alle sieben Menschen an Bord sterben, darunter eine Lehrerin.
 en Challenger Disaster | Cape Canaveral, USA | Space Shuttle Challenger disaster | 73 seconds after launch the space shuttle breaks apart because a sealing ring fails in the cold. All seven people on board die, among them a teacher.
 
-1986 tschernobyl | 51.39 30.10 | technik
+1986 tschernobyl | 51.39 30.10 | technik | radio tschernobyl
 de Reaktorunglück von Tschernobyl | Prypjat, Ukraine | Nuklearkatastrophe von Tschernobyl | Bei einem Versuch am 26. April explodiert ein Reaktor. Eine radioaktive Wolke zieht über Europa; die Regierung schweigt zunächst.
 en Chernobyl Disaster | Pripyat, Ukraine | Chernobyl disaster | During a test on 26 April a reactor explodes. A radioactive cloud drifts across Europe; at first the government says nothing.
 

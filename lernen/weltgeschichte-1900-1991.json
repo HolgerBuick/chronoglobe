@@ -235,7 +235,7 @@
     48.8,
     2.12
    ],
-   "radio": "1919"
+   "radio": "voelkerbund"
   },
   {
    "id": "rundfunk",
@@ -249,7 +249,7 @@
     40.44,
     -79.99
    ],
-   "radio": "1920"
+   "radio": "rundfunk"
   },
   {
    "id": "penicillin",
@@ -291,7 +291,7 @@
     20.89,
     72.8
    ],
-   "radio": "1930"
+   "radio": "salzmarsch"
   },
   {
    "id": "machtergreifung",
@@ -375,7 +375,7 @@
     51.2,
     0.5
    ],
-   "radio": "1940"
+   "radio": "luftschlacht"
   },
   {
    "id": "pearl-harbor",
@@ -403,7 +403,7 @@
     28.21,
     -177.38
    ],
-   "radio": "1942"
+   "radio": "midway"
   },
   {
    "id": "alamein",
@@ -431,7 +431,7 @@
     48.71,
     44.51
    ],
-   "radio": "1942"
+   "radio": "stalingrad"
   },
   {
    "id": "kursk",
@@ -473,7 +473,7 @@
     50.03,
     19.18
    ],
-   "radio": "1945"
+   "radio": "befreiung-lager"
   },
   {
    "id": "kriegsende",
@@ -515,7 +515,7 @@
     37.78,
     -122.42
    ],
-   "radio": "1945"
+   "radio": "vereinte-nationen"
   },
   {
    "id": "indien",
@@ -529,7 +529,7 @@
     28.61,
     77.21
    ],
-   "radio": "1947"
+   "radio": "indien"
   },
   {
    "id": "israel",
@@ -613,7 +613,7 @@
     37.47,
     126.62
    ],
-   "radio": "1950"
+   "radio": "korea"
   },
   {
    "id": "everest",
@@ -711,7 +711,7 @@
     45.92,
     63.34
    ],
-   "radio": "1957"
+   "radio": "sputnik"
   },
   {
    "id": "gagarin",
@@ -725,7 +725,7 @@
     45.92,
     63.34
    ],
-   "radio": "1961"
+   "radio": "gagarin"
   },
   {
    "id": "mauerbau",
@@ -809,7 +809,7 @@
     10.78,
     106.7
    ],
-   "radio": "1968"
+   "radio": "vietnam68"
   },
   {
    "id": "prag",
@@ -907,7 +907,7 @@
     51.39,
     30.1
    ],
-   "radio": "1986"
+   "radio": "tschernobyl"
   },
   {
    "id": "tiananmen",
