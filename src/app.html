@@ -9,11 +9,19 @@
 #globe{position:fixed;inset:0}[hidden]{display:none!important}a{color:var(--akzent)}
 button,select,input[type=search],.knopf{font:inherit;color:inherit;background:#1a2642;border:1px solid var(--rand);border-radius:10px;padding:7px 12px;min-height:38px;text-decoration:none}
 #lernen:not([hidden]),#kasten:not([hidden]){display:flex;align-items:center;justify-content:center;margin:12px 0}button,select,.knopf{cursor:pointer}button:hover,select:hover,.knopf:hover{border-color:var(--akzent)}
+/* Auswahlfelder als echtes Dropdown statt Pop-up des Handys (wo der Browser das nicht kann, bleibt sein eigenes) */
+@supports (appearance:base-select){select,select::picker(select){appearance:base-select}
+select{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+select::picker(select){color:#e8ecf4;background:#101a30;border:1px solid var(--rand);border-radius:12px;padding:6px;margin-block:6px;box-shadow:0 12px 40px #000a;max-height:min(60vh,420px);overflow-y:auto}
+option{min-height:40px;padding:6px 14px 6px 8px;border-radius:8px;white-space:nowrap}option:checked{background:#24345a}option:hover,option:focus-visible{background:#2b3b5e}
+optgroup{color:var(--leise);font-size:12px}optgroup option{color:#e8ecf4;font-size:15px}}
 .glas{background:var(--glas);border:1px solid var(--rand);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 40px #0008}
 header{position:fixed;z-index:8;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:grid;grid-template-columns:300px 1fr auto;gap:12px;align-items:start;pointer-events:none}
 header>*{pointer-events:auto}
 #marke{pointer-events:none;text-shadow:0 1px 8px #000}h1{margin:0;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--leise)}
-#jahr{font-size:44px;font-weight:800;color:var(--akzent);line-height:1.05;font-variant-numeric:tabular-nums}#epoche{font-size:14px;font-weight:600}#klima{font-size:12px;color:var(--leise)}
+#jahr{font-size:44px;font-weight:800;color:var(--akzent);line-height:1.05;font-variant-numeric:tabular-nums}#jahr{display:block;pointer-events:auto;background:none;border:0;padding:0;min-height:0;font-weight:800;color:var(--akzent);text-shadow:inherit}
+#jahrWahl{position:fixed;z-index:12;left:10px;top:calc(62px + env(safe-area-inset-top));display:flex;gap:6px;padding:8px;background:#101a30}#jahrZahl{width:5.5em;font:inherit;font-size:20px;color:inherit;background:#1a2642;border:1px solid var(--rand);border-radius:10px;padding:4px 10px}#vChr[aria-pressed=true]{background:#e8ecf4;color:#0b1120}
+#epoche{font-size:14px;font-weight:600}#klima{font-size:12px;color:var(--leise)}
 #legende{display:grid;grid-template-columns:auto auto;column-gap:8px;width:190px;font-size:11px;margin-top:6px}#legende b{grid-column:1/3;font-size:12px}#legende i{grid-column:1/3;height:8px;border-radius:4px;background:linear-gradient(90deg,#3b2a6b,#2b6f9e,#2fae7b,#f4e04d)}#legende span:last-child{text-align:right}
 #suche{justify-self:center;width:min(440px,100%);position:relative}#frage{width:100%;border-radius:99px;padding:8px 18px;background:var(--glas)}
 #treffer{position:absolute;left:0;right:0;top:44px;max-height:55vh;overflow:auto;padding:6px}
@@ -60,7 +68,8 @@ footer{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-
 @media(max-width:700px){#listeAuf{display:inline-block}#liste{display:none;left:8px;right:8px;width:auto;top:146px;z-index:7}body.mitListe #liste{display:block}body.mitListe #legende{display:none}
 header{left:10px;right:10px;gap:6px}#jahr{font-size:32px}h1{font-size:11px}.breit{display:none}#klima{display:none}#legende{position:absolute;top:148px;left:0;padding:6px 8px;background:var(--glas);border-radius:8px}.offen #suche,.offen #legende,.offen #gruss{display:none}
 aside{top:auto;bottom:calc(var(--fuss,200px) + 4px);right:8px;width:calc(100vw - 16px);max-height:56dvh}#bild{height:200px}.kachel{height:92px}
-footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wrap:wrap;justify-content:space-between}#leiste{order:-1;flex:0 0 100%;padding:0}#zurueck,#vor{display:none}#dichte{height:22px}#fenster{flex:1;min-width:0}}
+footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wrap:wrap;justify-content:space-between}#leiste{order:-1;flex:0 0 100%;padding:0}#zurueck,#vor{min-width:40px;padding:7px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#play,#ebenenAuf{padding-inline:9px}#dichte{height:22px}#fenster{flex:1;min-width:0;padding-inline:8px}}
+@media(max-width:400px){#ebenenAuf span{display:none}#ebenenAuf{min-width:42px}}
 /* In einer anderen Seite: Einrichten, Begrüßung und der Weg zur Lern-App fallen weg; ist wenig Höhe da, bleiben Globus, Zeitleiste und eine Zeile zum Ereignis */
 #mehrInfo,#auszugKurz{display:none}.drin :is(#appAuf,#menue,#gruss,#lernen,#kasten){display:none!important}
 @media(max-height:480px){.drin :is(header>*:not(#marke),#klima,#stand,#legende,#liste,#kats,#arten,#ebenen,#ebenenAuf,#fenster,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
@@ -74,7 +83,7 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 </style></head><body>
 <div id="globe"></div>
 <header>
-<div id="marke"><h1>ChronoGlobe</h1><div id="jahr"></div><div id="epoche"></div><div id="stand"></div><div id="klima"></div><div id="legende" hidden><b></b><i></i><span></span><span></span></div></div>
+<div id="marke"><h1>ChronoGlobe</h1><button id="jahr" aria-haspopup="true" aria-expanded="false"></button><div id="epoche"></div><div id="stand"></div><div id="klima"></div><div id="legende" hidden><b></b><i></i><span></span><span></span></div></div>
 <div id="suche"><input type="search" id="frage" autocomplete="off"><div id="treffer" class="glas" hidden></div></div>
 <nav><button id="zufall">🎲 <span class="breit" data-t="zufall"></span></button><button id="sprache"></button><button id="listeAuf" aria-expanded="false">☰</button><button id="appAuf" aria-expanded="false">⤓ <span class="breit" data-t="appKurz"></span></button></nav>
 </header>
@@ -87,6 +96,7 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 <p><a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (<a href="grenzen/LICENSE">GPL-3.0</a>)</p>
 </div>
 <div id="liste" class="glas"><div id="listeKopf"><span id="anzahl" role="status"></span><button id="gebiet" hidden></button><div id="verlauf" hidden></div></div><div id="inhalt"></div></div>
+<form id="jahrWahl" class="glas" hidden><input id="jahrZahl" type="text" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button" id="vChr" aria-pressed="false"></button><button>OK</button></form>
 <div id="gruss" class="glas" role="dialog" aria-labelledby="grussTitel" hidden><h2 id="grussTitel" data-t="gruss"></h2><ul><li data-t="tipp1"></li><li data-t="tipp2"></li><li data-t="tipp3"></li></ul><div><button id="los" data-t="los"></button><button id="losZufall">🎲 <span data-t="zufall"></span></button></div></div>
 <aside class="glas" hidden><div class="kopf"><button id="davor">‹</button><button id="danach">›</button><button id="teilenEreignis" data-t="teilen"></button><button id="mehrInfo" aria-expanded="false"></button><button id="zu">×</button></div><figure id="buehne"><img id="bild" alt="" hidden><figcaption><div id="info"></div><h2 id="titel"></h2></figcaption></figure><p id="text"></p><div id="video"></div><small id="quelle"></small><a id="lernen" class="knopf" hidden target="_blank" rel="noopener" data-t="lernen"></a><a id="kasten" class="knopf" hidden target="_blank" rel="noopener" data-t="kasten"></a><div id="fakten"></div><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
 <div id="hinweis" role="status"></div>
@@ -101,7 +111,7 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 </div>
 <div id="kats" role="group"></div><div id="arten" role="group" hidden></div>
 <div class="z"><button id="zurueck">‹</button><button id="play"></button><button id="vor">›</button>
-<div id="leiste"><canvas id="dichte"></canvas><input type="range" id="zeit" min="0" max="1000"><div class="skala" id="skala"></div></div>
+<div id="leiste"><canvas id="dichte"></canvas><input type="range" id="zeit" min="0" max="1000" step="any"><div class="skala" id="skala"></div></div>
 <select id="fenster"><option value="10">10</option><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="1000">1000</option><option value="9999"></option></select><button id="ebenenAuf" aria-expanded="false">◧ <span data-t="ebenen"></span></button></div>
 </footer>
 <script>/*LIB*/</script>
@@ -124,14 +134,14 @@ const TEXTE={
 de:{appKurz:'App & Teilen',installieren:'Als App installieren',datei:'Als Datei herunterladen',appTeilen:'ChronoGlobe teilen',offline:'Die installierte App öffnet auch ohne Internet. Videos und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
 quellen:'Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
 zufall:'Überrasch mich',gruss:'Willkommen bei ChronoGlobe',tipp1:'Zieh den Regler unten, um durch 5000 Jahre zu reisen.',tipp2:'Tippe auf einen Punkt für Video und Geschichte.',tipp3:'Tippe auf ein Land, um nur dessen Einträge zu sehen.',los:'Los geht’s',laedt:'Daten werden geladen …',ursachen:'Ursachen',folgen:'Folgen',lernen:'🎓 In der Lern-App üben',kasten:'🧱 Im Baukasten öffnen',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',liste:'Liste',verlaufTipp:'Tippe auf ein Land für den Verlauf.',geburten:'Kinder pro Frau',schuljahre:'Schuljahre (Durchschnitt)',groesse:'Körpergröße (Männer)',gMensch:'Menschen',gGesund:'Gesundheit',gBildung:'Bildung',gWirtschaft:'Wirtschaft & Energie',gKonflikt:'Konflikte',leben:'Lebensdaten',alter:'Alter',jahreAlt:'Jahre',gestorben:'Gestorben in',nobel:'Nobelpreis',welterbe:'Welterbe',erbeSeit:'UNESCO-Welterbe seit',erbe:'UNESCO-Welterbe',ja:'ja',bildVon:'Bild: Wikimedia Commons (Urheber und Lizenz)',alleArten:'Alle Arten',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'▶ Zeitreise',pause:'❚❚ Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'alle Daten',nurVideo:'nur mit Video',reiche:'Historische Reiche',wege:'Feldzüge',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
-ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',ytSuchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',mehrInfo:'Mehr',wenigerInfo:'Weniger',zu:'Schließen',zeitleiste:'Zeitleiste',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
+ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',ytSuchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',mehrInfo:'Mehr',wenigerInfo:'Weniger',zu:'Schließen',zeitleiste:'Zeitleiste',jahrWaehlen:'Jahr eingeben',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
 ohneEbene:'Länderdaten: aus',nacht:'Nachtlichter (heute, NASA)',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 ios:'Auf dem iPhone: unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.',browser:'Im Menü des Browsers „App installieren“ oder „Zum Startbildschirm“ wählen.'},
 en:{appKurz:'App & Share',installieren:'Install as app',datei:'Download as a file',appTeilen:'Share ChronoGlobe',offline:'The installed app also opens without internet. Videos and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
 quellen:'Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
 zufall:'Surprise me',gruss:'Welcome to ChronoGlobe',tipp1:'Drag the slider below to travel through 5000 years.',tipp2:'Tap a dot for its video and story.',tipp3:'Tap a country to see only its entries.',los:'Let’s go',laedt:'Loading data …',ursachen:'Causes',folgen:'Consequences',lernen:'🎓 Practise in the learning app',kasten:'🧱 Open in Baukasten',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',liste:'List',verlaufTipp:'Tap a country to see its history.',geburten:'Children per woman',schuljahre:'Years of schooling (average)',groesse:'Body height (men)',gMensch:'People',gGesund:'Health',gBildung:'Education',gWirtschaft:'Economy & energy',gKonflikt:'Conflicts',leben:'Lifetime',alter:'Age',jahreAlt:'years',gestorben:'Died in',nobel:'Nobel Prize',welterbe:'World Heritage',erbeSeit:'UNESCO World Heritage since',erbe:'UNESCO World Heritage',ja:'yes',bildVon:'Image: Wikimedia Commons (author and licence)',alleArten:'All types',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'▶ Time travel',pause:'❚❚ Pause',jahre:'years',alleZeiten:'all times',mehr:'all data',nurVideo:'with video only',reiche:'Historical realms',wege:'Campaigns',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
-ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',ytSuchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',mehrInfo:'More',wenigerInfo:'Less',zu:'Close',zeitleiste:'Timeline',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
+ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',ytSuchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',mehrInfo:'More',wenigerInfo:'Less',zu:'Close',zeitleiste:'Timeline',jahrWaehlen:'Enter a year',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
 ohneEbene:'Country data: off',nacht:'Night lights (today, NASA)',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
 epochen:['Early civilisations','Antiquity','Middle Ages','Early modern period','Industrial age','20th century','Present day'],
 ios:'On iPhone: tap “Share” at the bottom, then “Add to Home Screen”.',browser:'Choose “Install app” or “Add to Home screen” in your browser menu.'}};
@@ -401,7 +411,17 @@ function dichte(){
 let lauf;
 function stopp(){clearInterval(lauf);lauf=null;$('play').textContent=t('play')}
 function gehe(schritt){$('zeit').value=+$('zeit').value+schritt;if(offen)schliessen();neu()}
-$('zurueck').onclick=()=>{stopp();gehe(-5)};$('vor').onclick=()=>{stopp();gehe(5)};
+function setzeJahr(j,s=1){j=Math.max(-3000,Math.min(2025,j))||(s<0?-1:1);stopp();if(offen)schliessen();$('zeit').value=reglerVon(j);neu();dichte()}
+for(const [id,s] of [['zurueck',-1],['vor',1]]){const b=$(id);let warte;
+ const schritt=(n=1)=>setzeJahr((jahrVon(+$('zeit').value)||1)+s*n,s), ende=()=>clearTimeout(warte);
+ b.onpointerdown=e=>{if(e.button)return;ende();schritt();let z=0;const weiter=()=>{schritt(++z>15?10:1);warte=setTimeout(weiter,140)};warte=setTimeout(weiter,450)};
+ b.onpointerup=b.onpointerleave=b.onpointercancel=ende;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)schritt()};}
+const jahrZu=()=>{$('jahrWahl').hidden=true;$('jahr').setAttribute('aria-expanded',false)};
+$('jahr').onclick=()=>{if(!$('jahrWahl').hidden)return jahrZu();const j=offen?offen.jahr:jahrVon(+$('zeit').value)||1;$('jahrWahl').hidden=false;$('jahr').setAttribute('aria-expanded',true);$('jahrZahl').value=Math.abs(j);$('vChr').setAttribute('aria-pressed',j<0);$('jahrZahl').focus();$('jahrZahl').select()};
+$('vChr').onclick=()=>{$('vChr').setAttribute('aria-pressed',$('vChr').getAttribute('aria-pressed')!='true');$('jahrZahl').focus()};
+$('jahrWahl').onsubmit=e=>{e.preventDefault();const n=parseInt($('jahrZahl').value.replace(/\D/g,''),10);if(n)setzeJahr($('vChr').getAttribute('aria-pressed')=='true'?-n:n);jahrZu();$('jahrZahl').blur()};
+$('jahrWahl').onkeydown=e=>{if(e.key=='Escape'){e.stopPropagation();jahrZu()}};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#jahrWahl,#jahr'))jahrZu()});
 $('play').onclick=()=>{if(lauf)return stopp();if(+$('zeit').value>=1000)$('zeit').value=0;$('play').textContent=t('pause');
  lauf=setInterval(()=>{gehe(3);const d=gezeigt[gezeigt.length-1];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);if(+$('zeit').value>=1000)stopp()},450)};
 $('zeit').oninput=()=>{stopp();if(offen)schliessen();neu()};
@@ -418,7 +438,7 @@ for(const [k,[,farbe]] of [['alle',['','#e8ecf4']],...Object.entries(KATS)]){
  $('kats').append(b);
 }
 // Suche über alles
-function springe(d){if(land&&!land.drin(d))land=null;$('treffer').hidden=true;$('frage').blur();$('zeit').value=Math.round(reglerVon(d.jahr));kat='alle';art='';for(const b of $('kats').children)b.setAttribute('aria-pressed',b.dataset.kat=='alle');neu();dichte();zeige(d)}
+function springe(d){if(land&&!land.drin(d))land=null;$('treffer').hidden=true;$('frage').blur();$('zeit').value=reglerVon(d.jahr);kat='alle';art='';for(const b of $('kats').children)b.setAttribute('aria-pressed',b.dataset.kat=='alle');neu();dichte();zeige(d)}
 $('frage').oninput=()=>{
  const q=slug($('frage').value);$('treffer').hidden=q.length<2;if(q.length<2)return;
  const a=DATEN.concat(daten).filter(d=>slug(feld(d,'name')).includes(q)).sort((x,y)=>(y.n||1000)-(x.n||1000)).slice(0,30);
@@ -428,7 +448,7 @@ $('frage').oninput=()=>{
 function beschrifte(){
  document.documentElement.lang=L; $('sprache').textContent=L=='de'?'EN':'DE'; $('sprache').title=L=='de'?'Switch to English':'Auf Deutsch umschalten';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
- $('zu').setAttribute('aria-label',t('zu')); $('zeit').setAttribute('aria-label',t('zeitleiste')); $('frage').placeholder=t('suchen'); $('play').textContent=t(lauf?'pause':'play');
+ $('zu').setAttribute('aria-label',t('zu')); $('vChr').textContent=L=='de'?'v. Chr.':'BC'; $('jahr').title=$('jahrZahl').ariaLabel=t('jahrWaehlen'); $('zeit').setAttribute('aria-label',t('zeitleiste')); $('frage').placeholder=t('suchen'); $('play').textContent=t(lauf?'pause':'play');
  for(const [k,b] of [['davor','davor'],['danach','danach'],['frueher','zurueck'],['spaeter','vor'],['zufall','zufall'],['liste','listeAuf'],['appKurz','appAuf']]){$(b).title=t(k);$(b).setAttribute('aria-label',t(k))}
  for(const o of $('fenster').options)o.textContent=o.value=='9999'?t('alleZeiten'):`± ${o.value} ${t('jahre')}`;
  for(const o of $('ebene').options)o.textContent=t(o.value||'ohneEbene');for(const g of $('ebene').querySelectorAll('optgroup'))g.label=t(g.dataset.g);
