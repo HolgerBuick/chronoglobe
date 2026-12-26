@@ -103,7 +103,7 @@
     -89.5,
     0.0
    ],
-   "radio": "1911",
+   "radio": "suedpol",
    "en": "Amundsen at the South Pole"
   },
   {
@@ -118,7 +118,7 @@
     41.73,
     -49.95
    ],
-   "radio": "1912",
+   "radio": "titanic",
    "en": "Sinking of the Titanic"
   },
   {
@@ -133,7 +133,7 @@
     43.86,
     18.43
    ],
-   "radio": "1914",
+   "radio": "kriegsausbruch14",
    "en": "Assassination in Sarajevo"
   },
   {
@@ -148,7 +148,7 @@
     49.0,
     3.4
    ],
-   "radio": "1914",
+   "radio": "kriegsausbruch14",
    "en": "Battle of the Marne"
   },
   {
@@ -178,7 +178,7 @@
     49.16,
     5.39
    ],
-   "radio": "1916",
+   "radio": "verdun",
    "en": "Battle of Verdun"
   },
   {
@@ -208,7 +208,7 @@
     59.94,
     30.31
    ],
-   "radio": "1917",
+   "radio": "oktoberrevolution",
    "en": "October Revolution"
   },
   {
@@ -238,7 +238,7 @@
     52.52,
     13.38
    ],
-   "radio": "1918",
+   "radio": "republik18",
    "en": "Proclamation of the Republic in Berlin"
   },
   {
@@ -283,7 +283,7 @@
     51.52,
     -0.17
    ],
-   "radio": "1928",
+   "radio": "penicillin",
    "en": "Discovery of Penicillin"
   },
   {
@@ -298,7 +298,7 @@
     40.71,
     -74.01
    ],
-   "radio": "1929",
+   "radio": "boersenkrach",
    "en": "Wall Street Crash"
   },
   {
@@ -448,7 +448,7 @@
     30.83,
     28.95
    ],
-   "radio": "1942",
+   "radio": "nordafrika42",
    "en": "Battle of El Alamein"
   },
   {
@@ -478,7 +478,7 @@
     51.73,
     36.19
    ],
-   "radio": "1943",
+   "radio": "ostfront43",
    "en": "Battle of Kursk"
   },
   {
@@ -583,7 +583,7 @@
     32.06,
     34.77
    ],
-   "radio": "1948",
+   "radio": "israel",
    "en": "Founding of the State of Israel"
   },
   {
@@ -613,7 +613,7 @@
     48.86,
     2.29
    ],
-   "radio": "1948",
+   "radio": "menschenrechte",
    "en": "Universal Declaration of Human Rights"
   },
   {
@@ -643,7 +643,7 @@
     39.91,
     116.39
    ],
-   "radio": "1949",
+   "radio": "china49",
    "en": "Founding of the People's Republic of China"
   },
   {
@@ -673,7 +673,7 @@
     27.99,
     86.93
    ],
-   "radio": "1953",
+   "radio": "everest",
    "en": "First Ascent of Mount Everest"
   },
   {
@@ -703,7 +703,7 @@
     21.39,
     103.02
    ],
-   "radio": "1954",
+   "radio": "dienbienphu",
    "en": "Battle of Dien Bien Phu"
   },
   {
@@ -733,7 +733,7 @@
     32.38,
     -86.31
    ],
-   "radio": "1955",
+   "radio": "busboykott",
    "en": "Montgomery Bus Boycott"
   },
   {
@@ -913,7 +913,7 @@
     41.7,
     -74.88
    ],
-   "radio": "1969",
+   "radio": "woodstock",
    "en": "Woodstock"
   },
   {
@@ -1018,7 +1018,7 @@
     -33.84,
     19.06
    ],
-   "radio": "1990",
+   "radio": "mandela",
    "en": "Nelson Mandela Is Released"
   },
   {

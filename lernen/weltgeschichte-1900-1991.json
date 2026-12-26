@@ -95,7 +95,7 @@
     -89.5,
     0.0
    ],
-   "radio": "1911"
+   "radio": "suedpol"
   },
   {
    "id": "titanic",
@@ -109,7 +109,7 @@
     41.73,
     -49.95
    ],
-   "radio": "1912"
+   "radio": "titanic"
   },
   {
    "id": "sarajevo",
@@ -123,7 +123,7 @@
     43.86,
     18.43
    ],
-   "radio": "1914"
+   "radio": "kriegsausbruch14"
   },
   {
    "id": "marne",
@@ -137,7 +137,7 @@
     49.0,
     3.4
    ],
-   "radio": "1914"
+   "radio": "kriegsausbruch14"
   },
   {
    "id": "gallipoli",
@@ -165,7 +165,7 @@
     49.16,
     5.39
    ],
-   "radio": "1916"
+   "radio": "verdun"
   },
   {
    "id": "somme",
@@ -193,7 +193,7 @@
     59.94,
     30.31
    ],
-   "radio": "1917"
+   "radio": "oktoberrevolution"
   },
   {
    "id": "spanische-grippe",
@@ -221,7 +221,7 @@
     52.52,
     13.38
    ],
-   "radio": "1918"
+   "radio": "republik18"
   },
   {
    "id": "friedensvertrag",
@@ -263,7 +263,7 @@
     51.52,
     -0.17
    ],
-   "radio": "1928"
+   "radio": "penicillin"
   },
   {
    "id": "boersenkrach",
@@ -277,7 +277,7 @@
     40.71,
     -74.01
    ],
-   "radio": "1929"
+   "radio": "boersenkrach"
   },
   {
    "id": "salzmarsch",
@@ -417,7 +417,7 @@
     30.83,
     28.95
    ],
-   "radio": "1942"
+   "radio": "nordafrika42"
   },
   {
    "id": "stalingrad",
@@ -445,7 +445,7 @@
     51.73,
     36.19
    ],
-   "radio": "1943"
+   "radio": "ostfront43"
   },
   {
    "id": "normandie",
@@ -543,7 +543,7 @@
     32.06,
     34.77
    ],
-   "radio": "1948"
+   "radio": "israel"
   },
   {
    "id": "luftbruecke",
@@ -571,7 +571,7 @@
     48.86,
     2.29
    ],
-   "radio": "1948"
+   "radio": "menschenrechte"
   },
   {
    "id": "zwei-staaten",
@@ -599,7 +599,7 @@
     39.91,
     116.39
    ],
-   "radio": "1949"
+   "radio": "china49"
   },
   {
    "id": "incheon",
@@ -627,7 +627,7 @@
     27.99,
     86.93
    ],
-   "radio": "1953"
+   "radio": "everest"
   },
   {
    "id": "siebzehnter-juni",
@@ -655,7 +655,7 @@
     21.39,
     103.02
    ],
-   "radio": "1954"
+   "radio": "dienbienphu"
   },
   {
    "id": "wunder-von-bern",
@@ -683,7 +683,7 @@
     32.38,
     -86.31
    ],
-   "radio": "1955"
+   "radio": "busboykott"
   },
   {
    "id": "ungarn-aufstand",
@@ -851,7 +851,7 @@
     41.7,
     -74.88
    ],
-   "radio": "1969"
+   "radio": "woodstock"
   },
   {
    "id": "olympia-muenchen",
@@ -949,7 +949,7 @@
     -33.84,
     19.06
    ],
-   "radio": "1990"
+   "radio": "mandela"
   },
   {
    "id": "einheit",

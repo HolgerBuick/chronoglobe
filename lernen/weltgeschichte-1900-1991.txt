@@ -29,19 +29,19 @@ en Music & Sport | Festivals and games that millions remember.
 de Seeschlacht bei Tsushima | Koreastraße | Seeschlacht bei Tsushima | Die russische Flotte fährt um die halbe Welt und wird von Japan fast ganz vernichtet. Zum ersten Mal seit langem besiegt ein Land in Asien eine europäische Großmacht.
 en Battle of Tsushima | Korea Strait | Battle of Tsushima | The Russian fleet sails halfway around the world and is almost completely destroyed by Japan. For the first time in a long while a country in Asia defeats a European great power.
 
-1911 suedpol | -89.50 0.00 | raumfahrt
+1911 suedpol | -89.50 0.00 | raumfahrt | radio suedpol
 de Amundsen am Südpol | Antarktis | Roald Amundsen | Der Norweger Roald Amundsen erreicht mit vier Begleitern und Schlittenhunden als Erster den Südpol. Robert Scott kommt fünf Wochen später an und stirbt auf dem Rückweg.
 en Amundsen at the South Pole | Antarctica | Roald Amundsen | With four companions and sled dogs the Norwegian Roald Amundsen is the first to reach the South Pole. Robert Scott arrives five weeks later and dies on the way back.
 
-1912 titanic | 41.73 -49.95 | technik | Q2577588
+1912 titanic | 41.73 -49.95 | technik | Q2577588 | radio titanic
 de Untergang der Titanic | Nordatlantik | Titanic (Schiff) | Das größte Schiff der Welt rammt auf seiner ersten Fahrt einen Eisberg. Rund 1500 Menschen sterben, auch weil es zu wenige Rettungsboote gibt.
 en Sinking of the Titanic | North Atlantic | Sinking of the Titanic | The largest ship in the world hits an iceberg on its first voyage. About 1,500 people die, partly because there are too few lifeboats.
 
-1914 sarajevo | 43.86 18.43 | weltkriege | Q192050
+1914 sarajevo | 43.86 18.43 | weltkriege | Q192050 | radio kriegsausbruch14
 de Attentat von Sarajevo | Sarajevo, Bosnien und Herzegowina | Attentat von Sarajevo | Ein junger bosnischer Serbe erschießt den österreichischen Thronfolger Franz Ferdinand und seine Frau. Fünf Wochen später stehen die Großmächte Europas im Krieg.
 en Assassination in Sarajevo | Sarajevo, Bosnia and Herzegovina | Assassination of Archduke Franz Ferdinand | A young Bosnian Serb shoots Franz Ferdinand, the heir to the Austrian throne, and his wife. Five weeks later the great powers of Europe are at war.
 
-1914 marne | 49.00 3.40 | weltkriege
+1914 marne | 49.00 3.40 | weltkriege | radio kriegsausbruch14
 de Schlacht an der Marne | Östlich von Paris, Frankreich | Schlacht an der Marne (1914) | Franzosen und Briten halten den deutschen Vormarsch kurz vor Paris auf. Der schnelle Sieg, mit dem Deutschland gerechnet hat, bleibt aus.
 en Battle of the Marne | East of Paris, France | First Battle of the Marne | French and British troops stop the German advance just before Paris. The quick victory Germany had counted on does not come.
 
@@ -49,7 +49,7 @@ en Battle of the Marne | East of Paris, France | First Battle of the Marne | Fre
 de Schlacht von Gallipoli | Gallipoli, Türkei | Schlacht von Gallipoli | Briten, Franzosen, Australier und Neuseeländer landen an den Dardanellen. Die Osmanen halten stand; nach Monaten ziehen die Angreifer ab.
 en Battle of Gallipoli | Gallipoli, Turkey | Gallipoli campaign | British, French, Australian and New Zealand troops land at the Dardanelles. The Ottomans hold out, and after months the attackers withdraw.
 
-1916 verdun | 49.16 5.39 | weltkriege
+1916 verdun | 49.16 5.39 | weltkriege | radio verdun
 de Schlacht um Verdun | Verdun, Frankreich | Schlacht um Verdun | Zehn Monate lang kämpfen Deutsche und Franzosen um wenige Kilometer. Hunderttausende sterben oder werden verwundet, die Front verschiebt sich kaum.
 en Battle of Verdun | Verdun, France | Battle of Verdun | For ten months Germans and French fight over a few kilometres. Hundreds of thousands are killed or wounded, and the front hardly moves.
 
@@ -57,7 +57,7 @@ en Battle of Verdun | Verdun, France | Battle of Verdun | For ten months Germans
 de Schlacht an der Somme | Somme, Frankreich | Schlacht an der Somme | Briten und Franzosen greifen die deutschen Gräben an. Am ersten Tag sterben fast 20.000 Briten; die ersten Panzer der Geschichte ändern wenig.
 en Battle of the Somme | Somme, France | Battle of the Somme | British and French troops attack the German trenches. Almost 20,000 British soldiers die on the first day; the first tanks in history change little.
 
-1917 oktoberrevolution | 59.94 30.31 | rechte | Q42976
+1917 oktoberrevolution | 59.94 30.31 | rechte | Q42976 | radio oktoberrevolution
 de Oktoberrevolution | Sankt Petersburg, Russland | Oktoberrevolution | Lenins Bolschewiki stürzen die Regierung, die nach dem Ende des Zaren an der Macht ist. Sie versprechen Frieden, Land und Brot; es folgen Bürgerkrieg und Diktatur.
 en October Revolution | Saint Petersburg, Russia | October Revolution | Lenin's Bolsheviks overthrow the government that took power after the fall of the tsar. They promise peace, land and bread; civil war and dictatorship follow.
 
@@ -65,7 +65,7 @@ en October Revolution | Saint Petersburg, Russia | October Revolution | Lenin's 
 de Spanische Grippe | Kansas, USA | Spanische Grippe | Einer der ersten bekannten Ausbrüche trifft ein Armeelager in Kansas. In drei Wellen sterben weltweit mehrere zehn Millionen Menschen, oft junge Erwachsene.
 en Spanish Flu | Kansas, USA | Spanish flu | One of the first known outbreaks hits an army camp in Kansas. In three waves tens of millions of people die around the world, many of them young adults.
 
-1918 republik | 52.52 13.38 | rechte
+1918 republik | 52.52 13.38 | rechte | radio republik18
 de Ausrufung der Republik in Berlin | Berlin, Deutschland | Ausrufung der Republik in Deutschland | Matrosen und Arbeiter stehen auf, der Kaiser geht. Am 9. November ruft Philipp Scheidemann vom Reichstag die Republik aus; bald dürfen auch Frauen wählen.
 en Proclamation of the Republic in Berlin | Berlin, Germany | Proclamation of the republic in Germany | Sailors and workers rise up and the emperor goes. On 9 November Philipp Scheidemann proclaims the republic from the Reichstag; soon women may vote too.
 
@@ -77,11 +77,11 @@ en Treaty of Versailles | Versailles, France | Treaty of Versailles | Germany lo
 de Beginn des Rundfunks | Pittsburgh, USA | KDKA (AM) | Der Sender KDKA meldet am Wahlabend, wer Präsident der USA wird. Aus dem Funk für wenige wird das Radio für alle; bald senden Stationen in vielen Ländern.
 en Radio Broadcasting Begins | Pittsburgh, USA | KDKA (AM) | On election night the station KDKA reports who will be president of the USA. Wireless for a few turns into radio for everyone, and soon stations broadcast in many countries.
 
-1928 penicillin | 51.52 -0.17 | technik
+1928 penicillin | 51.52 -0.17 | technik | radio penicillin
 de Entdeckung des Penicillins | London, England | Penicillin | Alexander Fleming bemerkt, dass ein Schimmelpilz in einer Schale Bakterien tötet. Mehr als zehn Jahre später machen andere Forscher daraus ein Medikament.
 en Discovery of Penicillin | London, England | Penicillin | Alexander Fleming notices that a mould in a dish kills bacteria. More than ten years later other researchers turn it into a medicine.
 
-1929 boersenkrach | 40.71 -74.01 | weltkriege
+1929 boersenkrach | 40.71 -74.01 | weltkriege | radio boersenkrach
 de Börsenkrach in New York | New York, USA | Schwarzer Donnerstag | Im Oktober stürzen die Aktien an der Wall Street ab. Banken und Firmen gehen pleite, Millionen verlieren ihre Arbeit; die Krise erreicht die ganze Welt.
 en Wall Street Crash | New York, USA | Wall Street crash of 1929 | In October share prices on Wall Street collapse. Banks and companies fail and millions lose their jobs; the crisis reaches the whole world.
 
@@ -121,7 +121,7 @@ en Attack on Pearl Harbor | Hawaii, USA | Attack on Pearl Harbor | On 7 December
 de Schlacht um Midway | Midwayinseln, Pazifik | Schlacht um Midway | Die USA kennen Japans Plan, weil sie den Geheimcode gelesen haben. Japan verliert vier Flugzeugträger und damit die Übermacht im Pazifik.
 en Battle of Midway | Midway Atoll, Pacific | Battle of Midway | The USA know Japan's plan because they have read its secret code. Japan loses four aircraft carriers and with them its superiority in the Pacific.
 
-1942 alamein | 30.83 28.95 | weltkriege
+1942 alamein | 30.83 28.95 | weltkriege | radio nordafrika42
 de Schlacht von El Alamein | El Alamein, Ägypten | Zweite Schlacht von El Alamein | Britische Truppen unter General Montgomery schlagen Rommels deutsche und italienische Verbände. Der Weg zum Suezkanal bleibt versperrt.
 en Battle of El Alamein | El Alamein, Egypt | Second Battle of El Alamein | British troops under General Montgomery defeat Rommel's German and Italian forces. The way to the Suez Canal stays blocked.
 
@@ -129,7 +129,7 @@ en Battle of El Alamein | El Alamein, Egypt | Second Battle of El Alamein | Brit
 de Schlacht um Stalingrad | Wolgograd, Russland | Schlacht von Stalingrad | Im November kreist die Rote Armee die deutsche 6. Armee in der Stadt ein. Hunger, Kälte und Kämpfe töten Hunderttausende; im Februar geben die letzten Deutschen auf.
 en Battle of Stalingrad | Volgograd, Russia | Battle of Stalingrad | In November the Red Army encircles the German 6th Army in the city. Hunger, cold and fighting kill hundreds of thousands; in February the last Germans surrender.
 
-1943 kursk | 51.73 36.19 | weltkriege
+1943 kursk | 51.73 36.19 | weltkriege | radio ostfront43
 de Schlacht bei Kursk | Kursk, Russland | Unternehmen Zitadelle | In einer der größten Panzerschlachten der Geschichte scheitert der letzte große deutsche Angriff im Osten. Von nun an greift vor allem die Rote Armee an.
 en Battle of Kursk | Kursk, Russia | Battle of Kursk | In one of the largest tank battles in history the last major German attack in the east fails. From now on it is mostly the Red Army that attacks.
 
@@ -157,7 +157,7 @@ en Founding of the United Nations | San Francisco, USA | United Nations | In Jun
 de Indien wird unabhängig | Neu-Delhi, Indien | Indische Unabhängigkeitsbewegung | Um Mitternacht zum 15. August endet die britische Herrschaft. Das Land wird in Indien und Pakistan geteilt; Millionen fliehen, Hunderttausende sterben.
 en India Becomes Independent | New Delhi, India | Partition of India | At midnight on 15 August British rule ends. The country is divided into India and Pakistan; millions flee and hundreds of thousands die.
 
-1948 israel | 32.06 34.77 | rechte
+1948 israel | 32.06 34.77 | rechte | radio israel
 de Gründung des Staates Israel | Tel Aviv, Israel | Israelische Unabhängigkeitserklärung | Am 14. Mai ruft David Ben-Gurion den Staat Israel aus. Arabische Nachbarn greifen an; im Krieg verlieren rund 700.000 Palästinenser ihre Heimat.
 en Founding of the State of Israel | Tel Aviv, Israel | Israeli Declaration of Independence | On 14 May David Ben-Gurion proclaims the State of Israel. Arab neighbours attack; during the war about 700,000 Palestinians lose their homes.
 
@@ -165,7 +165,7 @@ en Founding of the State of Israel | Tel Aviv, Israel | Israeli Declaration of I
 de Berliner Luftbrücke | Berlin, Deutschland | Berliner Luftbrücke | Die Sowjetunion sperrt alle Wege nach West-Berlin. Fast ein Jahr lang bringen Flugzeuge der Westmächte Kohle und Lebensmittel in die Stadt.
 en Berlin Airlift | Berlin, Germany | Berlin Blockade | The Soviet Union blocks all roads to West Berlin. For almost a year planes of the Western powers bring coal and food into the city.
 
-1948 erklaerung-menschenrechte | 48.86 2.29 | rechte
+1948 erklaerung-menschenrechte | 48.86 2.29 | rechte | radio menschenrechte
 de Allgemeine Erklärung der Menschenrechte | Paris, Frankreich | Allgemeine Erklärung der Menschenrechte | Am 10. Dezember beschließen die Vereinten Nationen 30 Artikel, die für jeden Menschen gelten sollen. Eleanor Roosevelt leitet die Arbeit daran.
 en Universal Declaration of Human Rights | Paris, France | Universal Declaration of Human Rights | On 10 December the United Nations adopt 30 articles that are meant for every human being. Eleanor Roosevelt leads the work on them.
 
@@ -173,7 +173,7 @@ en Universal Declaration of Human Rights | Paris, France | Universal Declaration
 de Zwei deutsche Staaten | Bonn, Deutschland | Deutsche Teilung | Im Mai entsteht im Westen die Bundesrepublik mit dem Grundgesetz, im Oktober im Osten die DDR unter Führung der SED.
 en Two German States | Bonn, Germany | History of Germany (1945–1990) | In May the Federal Republic with its Basic Law is founded in the west, in October the GDR led by the SED in the east.
 
-1949 volksrepublik | 39.91 116.39 | kalter-krieg
+1949 volksrepublik | 39.91 116.39 | kalter-krieg | radio china49
 de Gründung der Volksrepublik China | Peking, China | Volksrepublik China | Nach langem Bürgerkrieg siegen die Kommunisten. Mao Zedong ruft am 1. Oktober den neuen Staat aus, seine Gegner ziehen sich nach Taiwan zurück.
 en Founding of the People's Republic of China | Beijing, China | Proclamation of the People's Republic of China | After a long civil war the Communists win. On 1 October Mao Zedong proclaims the new state, and his opponents withdraw to Taiwan.
 
@@ -181,7 +181,7 @@ en Founding of the People's Republic of China | Beijing, China | Proclamation of
 de Landung bei Incheon | Incheon, Südkorea | Landung bei Incheon | Nordkorea hat fast den ganzen Süden erobert. Truppen der Vereinten Nationen landen hinter der Front und drehen den Koreakrieg; später greift China ein.
 en Landing at Incheon | Incheon, South Korea | Battle of Inchon | North Korea has taken almost all of the South. United Nations troops land behind the front and turn the Korean War around; later China steps in.
 
-1953 everest | 27.99 86.93 | raumfahrt
+1953 everest | 27.99 86.93 | raumfahrt | radio everest
 de Erstbesteigung des Mount Everest | Himalaya, Nepal | Mount Everest | Am 29. Mai stehen der Neuseeländer Edmund Hillary und der Sherpa Tenzing Norgay als Erste nachweislich auf dem höchsten Berg der Erde.
 en First Ascent of Mount Everest | Himalayas, Nepal | 1953 British Mount Everest expedition | On 29 May the New Zealander Edmund Hillary and the Sherpa Tenzing Norgay are the first people known to stand on the highest mountain on Earth.
 
@@ -189,7 +189,7 @@ en First Ascent of Mount Everest | Himalayas, Nepal | 1953 British Mount Everest
 de Volksaufstand in der DDR | Ost-Berlin, Deutschland | Aufstand vom 17. Juni 1953 | Bauarbeiter streiken gegen höhere Arbeitsnormen. Am 17. Juni fordern rund eine Million Menschen freie Wahlen; sowjetische Panzer schlagen den Aufstand nieder.
 en Uprising in East Germany | East Berlin, Germany | East German uprising of 1953 | Construction workers go on strike against higher work quotas. On 17 June about a million people demand free elections; Soviet tanks crush the uprising.
 
-1954 dien-bien-phu | 21.39 103.02 | kalter-krieg
+1954 dien-bien-phu | 21.39 103.02 | kalter-krieg | radio dienbienphu
 de Schlacht um Dien Bien Phu | Điện Biên Phủ, Vietnam | Schlacht um Điện Biên Phủ | Vietnamesische Kämpfer ziehen Geschütze über die Berge und belagern die französische Festung. Nach acht Wochen gibt Frankreich auf und verlässt Indochina.
 en Battle of Dien Bien Phu | Điện Biên Phủ, Vietnam | Battle of Dien Bien Phu | Vietnamese fighters drag guns over the mountains and besiege the French fortress. After eight weeks France gives up and leaves Indochina.
 
@@ -197,7 +197,7 @@ en Battle of Dien Bien Phu | Điện Biên Phủ, Vietnam | Battle of Dien Bien 
 de Das Wunder von Bern | Bern, Schweiz | Wunder von Bern | Die Bundesrepublik schlägt im Finale der Fußball-Weltmeisterschaft den großen Favoriten Ungarn 3:2. Millionen hören die Reportage von Herbert Zimmermann im Radio.
 en The Miracle of Bern | Bern, Switzerland | The Miracle of Bern | In the World Cup final West Germany beats the great favourites Hungary 3–2. Millions listen to Herbert Zimmermann's commentary on the radio.
 
-1955 busboykott | 32.38 -86.31 | rechte
+1955 busboykott | 32.38 -86.31 | rechte | radio busboykott
 de Busboykott von Montgomery | Montgomery, USA | Busboykott von Montgomery | Rosa Parks gibt ihren Platz im Bus nicht für einen Weißen frei und wird verhaftet. Über ein Jahr lang fahren Schwarze nicht mit dem Bus, bis die Trennung verboten wird.
 en Montgomery Bus Boycott | Montgomery, USA | Montgomery bus boycott | Rosa Parks refuses to give up her bus seat for a white man and is arrested. For over a year Black people do not ride the buses, until segregation there is banned.
 
@@ -245,7 +245,7 @@ en End of the Prague Spring | Prague, Czechia | Prague Spring | Czechoslovakia t
 de Erste Mondlandung | Cape Canaveral, USA | Apollo 11 | Von Florida aus startet Apollo 11. Am 20. Juli landen Neil Armstrong und Buzz Aldrin auf dem Mond; Hunderte Millionen sehen und hören zu.
 en First Moon Landing | Cape Canaveral, USA | Apollo 11 | Apollo 11 lifts off from Florida. On 20 July Neil Armstrong and Buzz Aldrin land on the Moon; hundreds of millions watch and listen.
 
-1969 woodstock | 41.70 -74.88 | kultur
+1969 woodstock | 41.70 -74.88 | kultur | radio woodstock
 de Woodstock | Bethel, USA | Woodstock-Festival | Über 400.000 junge Leute hören auf einer Wiese drei Tage Musik, im Regen und im Schlamm. Das Fest wird zum Sinnbild der Hippie-Zeit.
 en Woodstock | Bethel, USA | Woodstock | More than 400,000 young people listen to three days of music in a field, in rain and mud. The festival becomes a symbol of the hippie era.
 
@@ -273,7 +273,7 @@ en Crackdown on the Protests in Beijing | Beijing, China | 1989 Tiananmen Square
 de Fall der Berliner Mauer | Berlin, Deutschland | Berliner Mauer | Nach Wochen friedlicher Proteste verkündet die DDR am 9. November neue Reiseregeln, „sofort, unverzüglich“. Tausende drängen zur Grenze, bis die Tore aufgehen.
 en Fall of the Berlin Wall | Berlin, Germany | Fall of the Berlin Wall | After weeks of peaceful protest the GDR announces new travel rules on 9 November, effective "immediately". Thousands crowd to the border until the gates open.
 
-1990 mandela | -33.84 19.06 | rechte
+1990 mandela | -33.84 19.06 | rechte | radio mandela
 de Nelson Mandela kommt frei | Paarl, Südafrika | Nelson Mandela | Nach 27 Jahren Haft verlässt Mandela am 11. Februar das Gefängnis. Er verhandelt über das Ende der Rassentrennung und wird vier Jahre später Präsident.
 en Nelson Mandela Is Released | Paarl, South Africa | Nelson Mandela | After 27 years in prison Mandela walks free on 11 February. He negotiates the end of racial segregation and becomes president four years later.
 
