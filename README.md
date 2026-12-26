@@ -34,10 +34,11 @@ Verwendet: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), Erdtextur a
 
 ## Historische Grenzen
 
-`grenzen/` stammt aus [historical-basemaps](https://github.com/aourednik/historical-basemaps)
-von André Ourednik und Mitwirkenden und steht wie das Original unter GPL-3.0 (`grenzen/LICENSE`).
-Die Daten sind vereinfacht; deutsche Namen stehen in `src/reiche_de.json`.
-Neu erzeugen: `npm ci && python3 grenzen.py`.
+`grenzen/` zeigt für jedes Jahr den Stand am 31. Dezember: bis 1699 aus
+[Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria) (CC BY 4.0), ab 1700 aus
+[OpenHistoricalMap](https://www.openhistoricalmap.org) (CC0), Lücken dort füllt Cliopatria.
+Die Daten sind vereinfacht. Deutsche Namen kommen aus OpenHistoricalMap, Wikidata und `src/reiche_de.json`.
+Neu erzeugen: `npm ci && pip install osmium shapely && python3 grenzen.py`.
 
 ## Sprachen
 

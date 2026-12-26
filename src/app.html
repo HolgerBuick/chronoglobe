@@ -93,7 +93,7 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 <button id="teilen" data-t="appTeilen"></button>
 <p data-t="offline"></p>
 <p data-t="quellen"></p>
-<p><a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (<a href="grenzen/LICENSE">GPL-3.0</a>)</p>
+<p><a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (<a href="grenzen/LICENSE">CC BY 4.0</a>), <a href="https://www.openhistoricalmap.org/copyright" target="_blank" rel="noopener">OpenHistoricalMap</a> (CC0)</p>
 </div>
 <div id="liste" class="glas"><div id="listeKopf"><span id="anzahl" role="status"></span><button id="gebiet" hidden></button><div id="verlauf" hidden></div></div><div id="inhalt"></div></div>
 <form id="jahrWahl" class="glas" hidden><input id="jahrZahl" type="text" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button" id="vChr" aria-pressed="false"></button><button>OK</button></form>
@@ -199,14 +199,18 @@ async function grenzen(j){
    return;
   }
   if(!$('reiche').checked)throw 0;
-  jahre=jahre||await hole('grenzen/jahre.json');
-  const stand=jahre.filter(x=>x<=j).pop()??jahre[0];
-  const f=cache[stand]||(cache[stand]=await hole(`grenzen/${stand}.json`));
+  jahre=jahre||await hole('grenzen/abschnitte.json');
+  const ab=jahre.filter(x=>x<=j).pop()??jahre[0];
+  const alle=cache[ab]||(cache[ab]=await hole(`grenzen/ab${ab}.json`));
   if(nr!==laden)return;
-  $('stand').textContent=`${t('grenzen')}: ${fmt(stand)}`;
+  $('stand').textContent=`${t('grenzen')}: ${fmt(j)}`;
+  const f=alle.filter(p=>p.properties.v<=j&&j<=p.properties.b), stand=`${ab}:${f.map(p=>alle.indexOf(p))}`;
   if(karte===stand)return; karte=stand;
+  // Kleine Gebiete liegen knapp über großen, sonst flimmern Überschneidungen
+  [...f].sort((a,b)=>b.properties.a-a.properties.a).forEach((p,i)=>p.hoehe=.003+i*.000008);
+  const titel=p=>L=='de'&&p.d||reich(p.n);
   globe.polygonsData(f).polygonCapColor(p=>farbe(p.properties.s,.38)).polygonStrokeColor(()=>'rgba(255,255,255,.35)')
-   .polygonLabel(p=>`<b>${reich(p.properties.n)}</b>${p.properties.s!==p.properties.n?`<br>${reich(p.properties.s)}`:''}`);
+   .polygonLabel(p=>`<b>${sicher(titel(p.properties))}</b>${p.properties.s!==p.properties.n?`<br>${sicher(reich(p.properties.s))}`:''}`);
  }catch(e){
   // abgeschaltet, ohne Netz oder als lokale Datei: heutige Grenzen
   if(nr!==laden)return; karte=null; $('stand').textContent=$('reiche').checked?`${t('grenzen')}: ${t('heute')}`:'';
@@ -257,7 +261,7 @@ function auswahl(liste,max){
 let zoom=1;
 const radius=d=>(d.kurz?.14+Math.min(d.n,150)/600:DRIN?.9:.5)*zoom;
 const globe=new Globe($('globe')).globeImageUrl(BILD).backgroundColor('#060a13').atmosphereColor('#6fa8ff').atmosphereAltitude(.18)
- .polygonsTransitionDuration(0).polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonAltitude(.003)
+ .polygonsTransitionDuration(0).polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonAltitude(p=>p.hoehe||.003)
  .pathPoints('weg').pathColor(f=>f.farbe).pathStroke(2).pathPointAlt(.008).pathDashLength(.04).pathDashGap(.015).pathDashAnimateTime(30000).pathTransitionDuration(0)
  .pathLabel(f=>`<b>${f[L]}</b><br>${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`).onPathClick(f=>sage(`${f[L]}, ${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`))
  .pointsTransitionDuration(0).pointResolution(8).pointLat('lat').pointLng('lon').pointColor(d=>KATS[d.kat][1]).pointAltitude(d=>d.kurz?.006:.014).pointRadius(radius)
@@ -486,7 +490,7 @@ for(const r of [$('kats'),$('arten')])r.addEventListener('wheel',e=>{if(!e.delta
 addEventListener('hashchange',ausLink);ausLink();anSeite('bereit');
 // Von einer anderen Seite ohne Ereignis geöffnet: alles für den Betrieb ohne Netz holen und melden, wie viel schon da ist
 if(DRIN&&!location.hash&&'caches' in window)setTimeout(async()=>{try{
- const alle=['./','schlachten/alle.json','schlachten/ausgang.json','grenzen/jahre.json',...(await hole('grenzen/jahre.json')).map(j=>`grenzen/${j}.json`)],c=await caches.open('chronoglobe-1');let n=0;
+ const alle=['./','schlachten/alle.json','schlachten/ausgang.json','grenzen/abschnitte.json',...(await hole('grenzen/abschnitte.json')).map(j=>`grenzen/ab${j}.json`)],c=await caches.open('chronoglobe-1');let n=0;
  for(const a of alle){const p=new URL(a,location.href).pathname;if(!await c.match(p)){const r=await fetch(a);if(!r.ok)throw 0;await c.put(p,r)}anSeite('offline',{fertig:++n,gesamt:alle.length})}
 }catch{anSeite('offline',{fehler:true})}},4000);
 </script></body></html>
