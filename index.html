@@ -80,8 +80,10 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 .drin aside:not(.ganz)>*:not(.kopf,#buehne),.drin aside:not(.ganz) #bild{display:none!important}.drin #buehne{margin:0 -12px;border-left-width:4px}.drin #buehne figcaption{padding:6px 0 0 10px}.drin aside:not(.ganz) h2{font-size:17px;margin:2px 0 0}
 .drin aside:not(.ganz) #buehne{margin-top:0!important}.drin aside:not(.ganz) #buehne figcaption{position:static!important;padding-top:6px!important;background:none!important}.drin aside:not(.ganz) #info span:nth-child(n+3){display:none}
 .drin aside.ganz .kopf{float:none;display:flex;justify-content:flex-end;position:sticky;margin:0 -12px;padding:6px 8px}.drin aside.ganz #buehne:has(#bild:not([hidden])){margin-top:-46px}}
+#tipp{position:fixed;z-index:4;pointer-events:none;max-width:260px;padding:5px 8px;border-radius:4px;background:rgba(0,0,0,.72);color:#eee;font-size:12px}#tipp[hidden]{display:none}
 </style></head><body>
 <div id="globe"></div>
+<div id="tipp" hidden></div>
 <header>
 <div id="marke"><h1>ChronoGlobe</h1><button id="jahr" aria-haspopup="true" aria-expanded="false"></button><div id="epoche"></div><div id="stand"></div><div id="klima"></div><div id="legende" hidden><b></b><i></i><span></span><span></span></div></div>
 <div id="suche"><input type="search" id="frage" autocomplete="off"><div id="treffer" class="glas" hidden></div></div>
@@ -328,6 +330,39 @@ let kat='alle', art='', offen=null, gezeigt=[];
 let jahre, karte=null, laden=0; const cache={};
 const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},65%,55%,${a})`};
 const hole=u=>fetch(u).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
+// Grenzen und Länderfarben werden ins Erdbild gemalt: als 3D-Flächen auf der Kugel brauchte jedes Jahr Sekunden
+const leinwand=document.createElement('canvas'), stift=leinwand.getContext('2d'), B=leinwand.width=4096, H=leinwand.height=2048;
+let gemalt={f:LAENDER,fuellung:null,rand:'rgba(255,255,255,.25)',tipp:null}, textur, malt;
+const erdbilder={}, erdbild=u=>erdbilder[u]||(erdbilder[u]=new Promise((ja,nein)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ja(i);i.onerror=nein;i.src=u}));
+// Umriss je Gebiet nur einmal berechnen; über die Datumsgrenze hinweg weiterzeichnen und gegenüber wiederholen
+const pfade=new WeakMap();
+function pfad(p){
+ let w=pfade.get(p);if(w)return w;w=new Path2D();
+ const g=p.geometry;
+ for(const poly of g.type=='Polygon'?[g.coordinates]:g.coordinates)for(const ring of poly){
+  let vor=ring[0][0],min=vor,max=vor;const r=ring.map(([x,y])=>{while(x-vor>180)x-=360;while(x-vor<-180)x+=360;vor=x;min=Math.min(min,x);max=Math.max(max,x);return[x,y]});
+  for(const v of [0,min<-180?360:null,max>180?-360:null]){if(v===null)continue;
+   r.forEach(([x,y],i)=>w[i?'lineTo':'moveTo']((x+v+180)/360*B,(90-y)/180*H));w.closePath()}
+ }
+ pfade.set(p,w);return w;
+}
+// Mehrere Aufrufe vor dem nächsten Bild werden zu einem
+const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(async()=>{
+ try{
+  const bild=await erdbild($('nacht').checked?'ebenen/nacht.jpg':BILD).catch(()=>erdbild(BILD));
+  malt=null;
+  stift.drawImage(bild,0,0,B,H);
+  stift.lineWidth=Math.max(1,2.6*zoom);stift.lineJoin='round';stift.strokeStyle=gemalt.rand;
+  for(const p of gemalt.f){const w=pfad(p);if(gemalt.fuellung){stift.fillStyle=gemalt.fuellung(p);stift.fill(w,'evenodd')}stift.stroke(w)}
+  if(textur)textur.needsUpdate=true;
+ }finally{malt=null;fertig()}
+})));
+// f: Gebiete in Zeichenreihenfolge (große zuerst), tipp: Text beim Überfahren
+function karteZeigen(f,fuellung,rand,tipp){gemalt={f,fuellung,rand,tipp};$('tipp').hidden=true;return male()}
+const treffer=new WeakMap();
+function gebietBei(lat,lon){
+ for(let i=gemalt.f.length-1;i>=0;i--){const p=gemalt.f[i];let drin=treffer.get(p);if(!drin)treffer.set(p,drin=flaeche(p.geometry));if(drin({lat,lon}))return p}
+}
 // Länderwerte: Farbskala logarithmisch und über alle Jahre fest, damit man Veränderungen sieht
 const SKALEN={bevoelkerung:[1e5,1.4e9,''],wirtschaft:[500,80000,' $'],co2:[.05,20,' t'],strom:[50,20000,' kWh'],kriegstote:[10,1e5,''],lebenserwartung:[25,85,'',1],kindersterblichkeit:[2,500,' ‰'],alphabetisierung:[0,100,' %',1],verstaedterung:[0,100,' %',1],kalorien:[1800,3800,' kcal',1],geburten:[1,8,'',1],schuljahre:[0,14,'',1],groesse:[155,183,' cm',1]};
 const zahl=v=>v.toLocaleString(L,{notation:v<1e4?'standard':'compact',maximumSignificantDigits:3});
@@ -360,12 +395,12 @@ async function grenzen(j){
    const w=cache[e]||(cache[e]=await hole(`ebenen/${e}.json`));
    if(nr!==laden)return;
    const s=SKALEN[e], wert=p=>{const r=(w[p.properties.iso]||[]).filter(x=>x[0]<=j&&j-x[0]<=(e=='kriegstote'?0:30)).pop();return r};
-   if(karte!=='werte'){karte='werte';globe.polygonsData(LAENDER)}
-   globe.polygonCapColor(p=>{const r=wert(p);return r&&r[1]>0?ton(r[1],s):'rgba(90,90,100,.35)'}).polygonStrokeColor(()=>'rgba(255,255,255,.35)')
-    .polygonLabel(p=>{const r=wert(p);return `<b>${p.properties[L]}</b><br>${r?`${zahl(r[1])}${s[2]} (${r[0]})`:t('keineDaten')}`});
+   karte='werte';
+   karteZeigen(LAENDER,p=>{const r=wert(p);return r&&r[1]>0?ton(r[1],s):'rgba(90,90,100,.35)'},'rgba(255,255,255,.35)',
+    p=>{const r=wert(p);return `<b>${p.properties[L]}</b><br>${r?`${zahl(r[1])}${s[2]} (${r[0]})`:t('keineDaten')}`});
    const [titel,,unten,oben]=$('legende').children;
    $('legende').hidden=false;titel.textContent=t(e);unten.textContent=zahl(s[0])+s[2];oben.textContent=zahl(s[1])+s[2];$('stand').textContent=LAENDER.some(p=>wert(p))?(land?'':t('verlaufTipp')):t('keineDaten');verlauf(j);
-   return;
+   return malt;
   }
   if(!$('reiche').checked)throw 0;
   jahre=jahre||await hole('grenzen/abschnitte.json');
@@ -374,16 +409,15 @@ async function grenzen(j){
   if(nr!==laden)return;
   $('stand').textContent=`${t('grenzen')}: ${fmt(j)}`;
   const f=alle.filter(p=>p.properties.v<=j&&j<=p.properties.b), stand=`${ab}:${f.map(p=>alle.indexOf(p))}`;
-  if(karte===stand)return; karte=stand;
-  // Kleine Gebiete liegen knapp über großen, sonst flimmern Überschneidungen
-  [...f].sort((a,b)=>b.properties.a-a.properties.a).forEach((p,i)=>p.hoehe=.003+i*.000008);
+  if(karte===stand)return malt; karte=stand;
   const titel=p=>L=='de'&&p.d||reich(p.n);
-  globe.polygonsData(f).polygonCapColor(p=>farbe(p.properties.s,.38)).polygonStrokeColor(()=>'rgba(255,255,255,.35)')
-   .polygonLabel(p=>`<b>${sicher(titel(p.properties))}</b>${p.properties.s!==p.properties.n?`<br>${sicher(reich(p.properties.s))}`:''}`);
+  // Große Gebiete zuerst, damit kleine darauf sichtbar bleiben
+  return karteZeigen(f.sort((a,b)=>b.properties.a-a.properties.a),p=>farbe(p.properties.s,.38),'rgba(255,255,255,.45)',
+   p=>`<b>${sicher(titel(p.properties))}</b>${p.properties.s!==p.properties.n?`<br>${sicher(reich(p.properties.s))}`:''}`);
  }catch(e){
   // abgeschaltet, ohne Netz oder als lokale Datei: heutige Grenzen
   if(nr!==laden)return; karte=null; $('stand').textContent=$('reiche').checked?`${t('grenzen')}: ${t('heute')}`:'';
-  globe.polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonLabel(()=>'');
+  return karteZeigen(LAENDER,null,'rgba(255,255,255,.3)',null);
  }
 }
 // Daten von Wikidata, je Kategorie eine Datei (bekannteste zuerst)
@@ -430,13 +464,19 @@ function auswahl(liste,max){
 let zoom=1;
 const radius=d=>(d.kurz?.14+Math.min(d.n,150)/600:DRIN?.9:.5)*zoom;
 const globe=new Globe($('globe')).globeImageUrl(BILD).backgroundColor('#060a13').atmosphereColor('#6fa8ff').atmosphereAltitude(.18)
- .polygonsTransitionDuration(0).polygonsData(LAENDER).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.25)').polygonAltitude(p=>p.hoehe||.003)
  .pathPoints('weg').pathColor(f=>f.farbe).pathStroke(2).pathPointAlt(.008).pathDashLength(.04).pathDashGap(.015).pathDashAnimateTime(30000).pathTransitionDuration(0)
  .pathLabel(f=>`<b>${f[L]}</b><br>${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`).onPathClick(f=>sage(`${f[L]}, ${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`))
  .pointsTransitionDuration(0).pointResolution(8).pointLat('lat').pointLng('lon').pointColor(d=>KATS[d.kat][1]).pointAltitude(d=>d.kurz?.006:.014).pointRadius(radius)
  .pointLabel(d=>`<b>${sicher(feld(d,'name'))}</b><br>${fmt(d.jahr)} · ${sicher(feld(d,'thema'))}`).onPointClick(d=>{zeige(d);melde(d)});
 // Beim Hineinzoomen die Punkte verkleinern, damit sich dichte Gegenden auflösen
-globe.onZoom(({altitude})=>{const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;globe.pointRadius(d=>radius(d))}});
+globe.onZoom(({altitude})=>{const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;globe.pointRadius(d=>radius(d));male()}});
+// Sobald das Erdbild steht, übernimmt die bemalte Fläche
+globe.onGlobeReady(async()=>{
+ const m=globe.globeMaterial(), alt=m.map;
+ await male();
+ textur=new alt.constructor(leinwand);textur.colorSpace=alt.colorSpace;textur.anisotropy=Math.min(8,globe.renderer().capabilities.getMaxAnisotropy());textur.needsUpdate=true;
+ m.map=textur;m.needsUpdate=true;alt.dispose();
+});
 // Ring um das offene Ereignis
 globe.ringLat('lat').ringLng('lon').ringColor(()=>f=>`rgba(255,179,71,${1-f})`).ringMaxRadius(()=>5*zoom).ringPropagationSpeed(3).ringRepeatPeriod(matchMedia('(prefers-reduced-motion:reduce)').matches?0:900).ringAltitude(.012);
 globe.pointOfView({lat:40,lng:20,altitude:2});
@@ -452,7 +492,16 @@ function waehle(p){
  land=gleich?null:{geo:p.geometry,iso:e.iso,name:()=>e.n?reich(e.n):e[L],drin:flaeche(p.geometry)};
  stopp();schliessen();neu();verlauf(jahrVon(+$('zeit').value));if(land&&innerWidth<=700){document.body.classList.add('mitListe');$('listeAuf').setAttribute('aria-expanded',true)}
 }
-globe.onPolygonClick(waehle);$('gebiet').onclick=()=>waehle(null);
+globe.onGlobeClick(({lat,lng})=>{const p=gebietBei(lat,lng);if(p)waehle(p)});
+// Name beim Überfahren mit der Maus; Punkte und Feldzüge haben Vorrang
+{let punkt=false,weg=false,x,y,bald=false;
+ globe.onPointHover(d=>{punkt=!!d;if(d)$('tipp').hidden=true}).onPathHover(d=>{weg=!!d;if(d)$('tipp').hidden=true});
+ const zeigen=()=>{bald=false;const el=$('tipp'), o=!punkt&&!weg&&gemalt.tipp&&globe.toGlobeCoords(x,y), p=o&&gebietBei(o.lat,o.lng);
+  el.hidden=!p;if(!p)return;el.innerHTML=gemalt.tipp(p);el.style.left=Math.min(x+12,innerWidth-el.offsetWidth-4)+'px';el.style.top=y+16+'px'};
+ $('globe').addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons){$('tipp').hidden=true;return}
+  const r=$('globe').querySelector('canvas').getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(!bald){bald=true;requestAnimationFrame(zeigen)}});
+ $('globe').addEventListener('pointerleave',()=>$('tipp').hidden=true);
+}$('gebiet').onclick=()=>waehle(null);
 // Den Globus in die freie Fläche rücken
 function ruecke(){
  const a=document.querySelector('aside'), auf=!a.hidden, schmal=innerWidth<=700, f=document.querySelector('footer').offsetHeight;
@@ -565,7 +614,7 @@ function neu(){
  $('gebiet').hidden=!land;if(land){$('gebiet').textContent=`${land.name()} ×`;$('gebiet').title=t('aufheben')}
  $('anzahl').textContent=!geladen&&!daten.length?t('laedt'):(punkte.length<s.length?`${punkte.length.toLocaleString(L)} ${t('von')} `:'')+`${s.length.toLocaleString(L)} ${s.length==1?(L=='de'?'Eintrag':'entry'):L=='de'&&punkte.length>=s.length?'Einträge':t('ereignisse')}`;
  globe.pointsData(punkte);
- if(!offen)grenzen(j);
+ if(!offen)bildFertig=grenzen(j);
  // Liste: eigene Ereignisse und die bekanntesten Einträge, nach Jahr
  const top=punkte.filter(d=>d.kurz).sort((a,b)=>b.n-a.n).slice(0,120);
  reihe=gezeigt.concat(top).sort((a,b)=>a.jahr-b.jahr);
@@ -581,8 +630,8 @@ function dichte(){
  g.fillStyle='#ffffff14';g.fillRect(von*w/N,0,(bis-von)*w/N,h);g.fillStyle=kat=='alle'?'#7fa2ee':KATS[kat][1];
  n.forEach((v,i)=>{if(v){const y=Math.max(2,Math.sqrt(v/max)*h);g.globalAlpha=i+1>=von&&i<=bis?1:.4;g.fillRect(i*w/N,h-y,w/N-devicePixelRatio,y)}});
 }
-let lauf;
-function stopp(){clearInterval(lauf);lauf=null;$('play').textContent=t('play')}
+let lauf, reise=0, bildFertig;
+function stopp(){clearTimeout(lauf);lauf=null;$('play').textContent=t('play')}
 function gehe(schritt){$('zeit').value=+$('zeit').value+schritt;if(offen)schliessen();neu()}
 function setzeJahr(j,s=1){j=Math.max(-3000,Math.min(2025,j))||(s<0?-1:1);stopp();if(offen)schliessen();$('zeit').value=reglerVon(j);neu();dichte()}
 for(const [id,s] of [['zurueck',-1],['vor',1]]){const b=$(id);let warte;
@@ -596,10 +645,17 @@ $('jahrWahl').onsubmit=e=>{e.preventDefault();const n=parseInt($('jahrZahl').val
 $('jahrWahl').onkeydown=e=>{if(e.key=='Escape'){e.stopPropagation();jahrZu()}};
 addEventListener('pointerdown',e=>{if(!e.target.closest('#jahrWahl,#jahr'))jahrZu()});
 $('play').onclick=()=>{if(lauf)return stopp();if(+$('zeit').value>=1000)$('zeit').value=0;$('play').textContent=t('pause');
- lauf=setInterval(()=>{gehe(3);const d=gezeigt[gezeigt.length-1];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);if(+$('zeit').value>=1000)stopp()},450)};
+ const dies=++reise, weiter=async()=>{
+  const ab=performance.now();gehe(3);const d=gezeigt[gezeigt.length-1];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);
+  await bildFertig;await new Promise(ja=>requestAnimationFrame(()=>requestAnimationFrame(ja)));
+  if(!lauf||dies!==reise)return;
+  if(+$('zeit').value>=1000)return stopp();
+  lauf=setTimeout(weiter,Math.max(0,450-(performance.now()-ab)));
+ };
+ lauf=setTimeout(weiter,450)};
 $('zeit').oninput=()=>{stopp();if(offen)schliessen();neu()};
 $('reiche').onchange=$('wege').onchange=$('ebene').onchange=()=>grenzen(offen?offen.jahr:jahrVon(+$('zeit').value));
-$('nacht').onchange=()=>globe.globeImageUrl($('nacht').checked?'ebenen/nacht.jpg':BILD);
+$('nacht').onchange=male;
 $('fenster').onchange=$('nurVideo').onchange=$('mehr').onchange=neu;
 $('ebenenAuf').onclick=()=>{$('ebenen').hidden=!$('ebenen').hidden;$('ebenenAuf').setAttribute('aria-expanded',!$('ebenen').hidden)};
 for(const j of [-3000,1,1000,1500,1800,1900,2000]){const s=document.createElement('span');s.dataset.jahr=j;s.style.left=reglerVon(j)/10+'%';if(j==-3000)s.style.transform='none';$('skala').append(s)}
