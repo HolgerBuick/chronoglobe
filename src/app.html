@@ -162,8 +162,13 @@ let jahre, karte=null, laden=0; const cache={};
 const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},65%,55%,${a})`};
 const hole=u=>fetch(u).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
 // Grenzen und Länderfarben werden ins Erdbild gemalt: als 3D-Flächen auf der Kugel brauchte jedes Jahr Sekunden
-const leinwand=document.createElement('canvas'), stift=leinwand.getContext('2d'), B=leinwand.width=4096, H=leinwand.height=2048;
-let gemalt={f:LAENDER,fuellung:null,rand:'rgba(255,255,255,.25)',tipp:null}, textur, malt;
+const B=4096, H=2048, flaechenbild=t=>{const c=document.createElement('canvas');c.width=B/t;c.height=H/t;const g=c.getContext('2d');g.scale(1/t,1/t);return{c,g,textur:null}};
+// Scharf im Stillstand, halb so fein während Zeitreise, Schieben und gedrückten Pfeilen
+const scharf=flaechenbild(1), grob=flaechenbild(2);
+let bewegtBis=0, ruhe;
+function bewegt(){bewegtBis=performance.now()+400;clearTimeout(ruhe);ruhe=setTimeout(male,420)}
+function ruht(){bewegtBis=0;clearTimeout(ruhe);male()}
+let gemalt={f:LAENDER,fuellung:null,rand:'rgba(255,255,255,.25)',tipp:null}, malt;
 const erdbilder={}, erdbild=u=>erdbilder[u]||(erdbilder[u]=new Promise((ja,nein)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ja(i);i.onerror=nein;i.src=u}));
 // Umriss je Gebiet nur einmal berechnen; über die Datumsgrenze hinweg weiterzeichnen und gegenüber wiederholen
 const pfade=new WeakMap();
@@ -182,10 +187,11 @@ const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(async()=>{
  try{
   const bild=await erdbild($('nacht').checked?'ebenen/nacht.jpg':BILD).catch(()=>erdbild(BILD));
   malt=null;
+  const ziel=lauf||performance.now()<bewegtBis?grob:scharf, stift=ziel.g;
   stift.drawImage(bild,0,0,B,H);
   stift.lineWidth=Math.max(1,2.6*zoom);stift.lineJoin='round';stift.strokeStyle=gemalt.rand;
   for(const p of gemalt.f){const w=pfad(p);if(gemalt.fuellung){stift.fillStyle=gemalt.fuellung(p);stift.fill(w,'evenodd')}stift.stroke(w)}
-  if(textur)textur.needsUpdate=true;
+  if(ziel.textur){ziel.textur.needsUpdate=true;globe.globeMaterial().map=ziel.textur}
  }finally{malt=null;fertig()}
 })));
 // f: Gebiete in Zeichenreihenfolge (große zuerst), tipp: Text beim Überfahren
@@ -305,8 +311,8 @@ globe.onZoom(({altitude})=>{const z=Math.round(Math.min(1,Math.max(.2,altitude/2
 globe.onGlobeReady(async()=>{
  const m=globe.globeMaterial(), alt=m.map;
  await male();
- textur=new alt.constructor(leinwand);textur.colorSpace=alt.colorSpace;textur.anisotropy=Math.min(8,globe.renderer().capabilities.getMaxAnisotropy());textur.needsUpdate=true;
- m.map=textur;m.needsUpdate=true;alt.dispose();
+ for(const z of [scharf,grob]){z.textur=new alt.constructor(z.c);z.textur.colorSpace=alt.colorSpace;z.textur.anisotropy=Math.min(8,globe.renderer().capabilities.getMaxAnisotropy());z.textur.needsUpdate=true}
+ m.map=scharf.textur;m.needsUpdate=true;alt.dispose();
 });
 // Ring um das offene Ereignis
 globe.ringLat('lat').ringLng('lon').ringColor(()=>f=>`rgba(255,179,71,${1-f})`).ringMaxRadius(()=>5*zoom).ringPropagationSpeed(3).ringRepeatPeriod(matchMedia('(prefers-reduced-motion:reduce)').matches?0:900).ringAltitude(.012);
@@ -462,12 +468,12 @@ function dichte(){
  n.forEach((v,i)=>{if(v){const y=Math.max(2,Math.sqrt(v/max)*h);g.globalAlpha=i+1>=von&&i<=bis?1:.4;g.fillRect(i*w/N,h-y,w/N-devicePixelRatio,y)}});
 }
 let lauf, reise=0, bildFertig;
-function stopp(){clearTimeout(lauf);lauf=null;$('play').textContent=t('play')}
+function stopp(){if(lauf)male();clearTimeout(lauf);lauf=null;$('play').textContent=t('play')}
 function gehe(schritt){$('zeit').value=+$('zeit').value+schritt;if(offen)schliessen();neu()}
 function setzeJahr(j,s=1){j=Math.max(-3000,Math.min(2025,j))||(s<0?-1:1);stopp();if(offen)schliessen();$('zeit').value=reglerVon(j);neu();dichte()}
 for(const [id,s] of [['zurueck',-1],['vor',1]]){const b=$(id);let warte;
- const schritt=(n=1)=>setzeJahr((jahrVon(+$('zeit').value)||1)+s*n,s), ende=()=>clearTimeout(warte);
- b.onpointerdown=e=>{if(e.button)return;ende();schritt();let z=0;const weiter=()=>{schritt(++z>15?10:1);warte=setTimeout(weiter,140)};warte=setTimeout(weiter,450)};
+ const schritt=(n=1)=>setzeJahr((jahrVon(+$('zeit').value)||1)+s*n,s), ende=()=>{clearTimeout(warte);if(bewegtBis)ruht()};
+ b.onpointerdown=e=>{if(e.button)return;ende();schritt();let z=0;const weiter=()=>{bewegt();schritt(++z>15?10:1);warte=setTimeout(weiter,140)};warte=setTimeout(weiter,450)};
  b.onpointerup=b.onpointerleave=b.onpointercancel=ende;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)schritt()};}
 const jahrZu=()=>{$('jahrWahl').hidden=true;$('jahr').setAttribute('aria-expanded',false)};
 $('jahr').onclick=()=>{if(!$('jahrWahl').hidden)return jahrZu();const j=offen?offen.jahr:jahrVon(+$('zeit').value)||1;$('jahrWahl').hidden=false;$('jahr').setAttribute('aria-expanded',true);$('jahrZahl').value=Math.abs(j);$('vChr').setAttribute('aria-pressed',j<0);$('jahrZahl').focus();$('jahrZahl').select()};
@@ -484,7 +490,8 @@ $('play').onclick=()=>{if(lauf)return stopp();if(+$('zeit').value>=1000)$('zeit'
   lauf=setTimeout(weiter,Math.max(0,450-(performance.now()-ab)));
  };
  lauf=setTimeout(weiter,450)};
-$('zeit').oninput=()=>{stopp();if(offen)schliessen();neu()};
+$('zeit').oninput=()=>{bewegt();stopp();if(offen)schliessen();neu()};
+$('zeit').onchange=ruht;
 $('reiche').onchange=$('wege').onchange=$('ebene').onchange=()=>grenzen(offen?offen.jahr:jahrVon(+$('zeit').value));
 $('nacht').onchange=male;
 $('fenster').onchange=$('nurVideo').onchange=$('mehr').onchange=neu;
