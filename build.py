@@ -22,11 +22,13 @@ for d in daten:
         d.update({k: e[k] for k in ("q", "b", "t", "wde", "wen") if k in e})
 # Ereignisse der Lernpakete (lernen/*.txt); die Dateien für die Lern-App entstehen gleich mit
 bauen.main(); bauen.fuer_globus(daten)
-# Englische Videos: von Hand gewählt, sonst der Treffer zum Wikidata-Eintrag
+# Videos: von Hand gewählt, sonst der Treffer zum Wikidata-Eintrag
 hand = json.loads((root/"src/videos_en.json").read_text(encoding="utf-8"))
+hand_de = json.loads((root/"src/videos_de.json").read_text(encoding="utf-8"))
 auto = json.loads((root/"punkte/videos.json").read_text(encoding="utf-8"))
 for d in daten:
     v = hand.get(d["name"]) or auto.get(d.get("q"), {}).get("en")
+    if not d["video"] and d["name"] in hand_de: d.update(zip(("video", "titel", "kanal"), hand_de[d["name"]]))
     if not d["video"] and "de" in auto.get(d.get("q"), {}): d.update(zip(("video", "titel", "kanal"), auto[d["q"]]["de"]))
     if v:
         d["en"].update(zip(("video", "titel", "kanal"), v))

@@ -64,7 +64,7 @@ Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die Ap
 - Die Daten sind nicht geprüft: Jahre und Orte können bei Wikidata falsch oder nur ungefähr sein.
 
 ## Videos zu den Wikidata-Einträgen
-`python3 videos.py` liest die Uploadlisten bekannter Doku-Kanäle über die YouTube Data API (1 Einheit je 50 Videos) und ordnet Titel den Einträgen zu. Ergebnis: `punkte/videos.json`. Die Zuordnung ist automatisch, einzelne Treffer können danebenliegen. Von Hand gewählte englische Videos der ausgewählten Ereignisse stehen in `src/videos_en.json`.
+`python3 videos.py` liest die Uploadlisten bekannter Doku-Kanäle über die YouTube Data API (1 Einheit je 50 Videos) und ordnet Titel den Einträgen zu. Ergebnis: `punkte/videos.json`. Die Zuordnung ist automatisch, einzelne Treffer können danebenliegen. Von Hand gewählte englische Videos der ausgewählten Ereignisse stehen in `src/videos_en.json`, deutsche für die Ereignisse der Lernpakete in `src/videos_de.json`.
 
 ## Naturgewalten und Konflikte
 
