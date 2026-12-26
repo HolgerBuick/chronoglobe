@@ -1,6 +1,11 @@
 {
  "version": 1,
  "name": "ChronoGlobe",
+ "about": {
+  "icon": "🌍",
+  "name": "History",
+  "de": "Geschichte"
+ },
  "datasets": [
   {
    "title": "World History 1347–1789",

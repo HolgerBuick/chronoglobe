@@ -111,5 +111,5 @@ def main():
             if l == "en": eintrag = {"title": d["meta"]["title"], **x, "structures": len(d["nodes"]), "connections": len(d["edges"])}
             else: eintrag["de"] = {**x, "label": d["meta"]["label"]}
         liste.append(eintrag); print(f"{name}: {len(teile[1])} Ereignisse, {len(teile[0])} Themen, {len(teile[2])} Folgen")
-    (HIER / "index.json").write_text(json.dumps({"version": 1, "name": "ChronoGlobe", "datasets": liste}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (HIER / "index.json").write_text(json.dumps({"version": 1, "name": "ChronoGlobe", "about": {"icon": "🌍", "name": "History", "de": "Geschichte"}, "datasets": liste}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 if __name__ == "__main__": main()
