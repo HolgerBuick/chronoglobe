@@ -5,6 +5,9 @@ Installierbar als App, als Datei herunterladbar, jedes Ereignis hat einen eigene
 
 Live: https://holgerbuick.github.io/chronoglobe/
 
+## Kino
+Das Fenster zu einem Eintrag lässt sich auf die ganze Fläche ziehen (⛶ oder „Im Kino ansehen“): großes Video, daneben Jahr, Titel, Bild und Texte, darunter das „Programm“ der Videos aus der Liste, auf Wunsch nacheinander. `?ansicht=kino#kennung` öffnet gleich so (ohne Vollbild); so zeigt es der Baukasten.
+
 ## Aufbau
 
 - `index.html` – die fertige Seite (wird erzeugt, nicht von Hand ändern)

@@ -80,9 +80,43 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 .drin footer{left:6px;right:6px;bottom:6px;padding:4px 8px}.drin .z{flex-wrap:nowrap}.drin #leiste{order:0;flex:1}.drin #play{min-height:34px;padding:4px 10px;font-size:0}.drin #play::first-letter{font-size:15px}
 .drin.offen footer,.drin:has(aside.ganz) header{display:none}.drin aside{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-height:calc(100% - 12px);padding:0 12px 8px}
 .drin #mehrInfo{display:block}.drin #zu{margin-left:0}.drin .kopf{float:right;position:relative;margin:6px -4px 0 8px;padding:0;background:none}
-.drin aside:not(.ganz)>*:not(.kopf,#buehne),.drin aside:not(.ganz) #bild{display:none!important}.drin #buehne{margin:0 -12px;border-left-width:4px}.drin #buehne figcaption{padding:6px 0 0 10px}.drin aside:not(.ganz) h2{font-size:17px;margin:2px 0 0}
-.drin aside:not(.ganz) #buehne{margin-top:0!important}.drin aside:not(.ganz) #buehne figcaption{position:static!important;padding-top:6px!important;background:none!important}.drin aside:not(.ganz) #info span:nth-child(n+3){display:none}
+.drin aside:not(.ganz,.kino)>*:not(.kopf,#buehne),.drin aside:not(.ganz,.kino) #bild{display:none!important}.drin #buehne{margin:0 -12px;border-left-width:4px}.drin #buehne figcaption{padding:6px 0 0 10px}.drin aside:not(.ganz,.kino) h2{font-size:17px;margin:2px 0 0}
+.drin aside:not(.ganz,.kino) #buehne{margin-top:0!important}.drin aside:not(.ganz,.kino) #buehne figcaption{position:static!important;padding-top:6px!important;background:none!important}.drin aside:not(.ganz,.kino) #info span:nth-child(n+3){display:none}
 .drin aside.ganz .kopf{float:none;display:flex;justify-content:flex-end;position:sticky;margin:0 -12px;padding:6px 8px}.drin aside.ganz #buehne:has(#bild:not([hidden])){margin-top:-46px}}
+/* Kino: dasselbe Fenster auf der ganzen Fläche, das Video läuft beim Wechsel weiter */
+#kinoMarke,#programm,#kinoStart{display:none}.zug :is(#kinoAuf,#kinoStart){display:none!important}
+aside:not(.zug) #kinoStart{display:block;width:100%;margin:8px 0 0;font-weight:600}#kinoAuf{margin-left:auto}#kinoAuf+#zu{margin-left:0}
+body.kino>:is(header,#liste,footer,#menue,#gruss,#tipp){visibility:hidden}
+aside.kino{--info:clamp(320px,31vw,500px);position:fixed;z-index:20;inset:0;width:auto;max-height:none!important;border:0;border-radius:0;overflow:auto;backdrop-filter:none;-webkit-backdrop-filter:none;padding:66px 24px 24px calc(100% - var(--info));
+ background:radial-gradient(110% 80% at 0 0,color-mix(in srgb,var(--f) 26%,transparent),transparent 62%),radial-gradient(90% 70% at 100% 100%,#1b2a55,transparent 70%),#060a13}
+aside.kino .kopf{position:fixed;left:0;right:0;top:0;z-index:3;margin:0;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(#060a13 55%,#060a1300)}
+@media(max-width:640px){#kinoMarke span{display:none}}@media(max-height:520px) and (min-width:641px){aside.kino #mitte{justify-content:flex-start;top:60px;bottom:8px}aside.kino #mitte #video{width:min(100%,calc((100vh - 76px)*16/9))}}
+aside.kino #kinoMarke{display:block;margin-right:auto;order:-1;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--leise)}#kinoMarke b{color:var(--akzent)}
+aside.kino :is(#mehrInfo,#kinoStart){display:none}aside.kino #kinoAuf{margin:0}
+aside.kino #mitte{position:fixed;left:24px;top:66px;bottom:20px;width:calc(100% - var(--info) - 56px);display:flex;flex-direction:column;justify-content:safe center;gap:10px;overflow:auto;scrollbar-width:none;padding:2px}
+aside.kino #mitte>*{flex:none}
+aside.kino #video{position:relative;width:min(100%,calc((100vh - 350px)*16/9));min-width:min(100%,320px);align-self:center}
+aside.kino #video iframe,aside.kino #video>a img{display:block;border-radius:16px;box-shadow:0 0 0 1px #ffffff1f,0 24px 70px #000c,0 0 110px -18px var(--f)}
+aside.kino #video p{margin:8px 0 0;text-align:center;font-size:13px}
+aside.kino #video.ohne{aspect-ratio:16/9;border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:linear-gradient(#0000 55%,#060a13e6),var(--poster,none) center/contain no-repeat,#0c1426;box-shadow:0 0 0 1px #ffffff1f,0 24px 70px #000c,0 0 110px -18px var(--f)}
+aside.kino #quelle{text-align:center}
+aside.kino #programm:not([hidden]){display:block;margin-top:6px}
+#progKopf{display:flex;align-items:center;justify-content:space-between;gap:8px}#progKopf b{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--leise)}
+#folge{border-radius:99px;font-size:13px;min-height:32px;padding:3px 14px}#folge[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:#1a1204;font-weight:600}
+#progReihe{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:thin}
+#progReihe button{flex:none;width:148px;padding:0;overflow:hidden;text-align:left;border-radius:12px;font-size:12px;line-height:1.3;opacity:.72}
+#progReihe button:is(:hover,:focus-visible){opacity:1}#progReihe button[aria-current=true]{opacity:1;border-color:var(--akzent);box-shadow:0 0 0 1px var(--akzent)}
+#progReihe img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}#progReihe span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:5px 8px 7px}#progReihe small{color:var(--akzent);font-weight:700;margin-right:5px}
+aside.kino #buehne{margin:0;border-left:0}aside.kino #buehne figcaption{position:static!important;padding:0!important;background:none!important}
+aside.kino #buehne:has(#bild){margin-top:0}aside.kino #buehne{display:flex;flex-direction:column-reverse}aside.kino #bild{height:230px;margin-top:16px;border-radius:14px}aside.kino:has(#video.ohne) #bild{display:none}
+aside.kino #info{align-items:center;font-size:13px}aside.kino #info span:first-child{flex-basis:100%;background:none;color:var(--akzent);padding:0;font-size:clamp(40px,5vw,72px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+aside.kino h2{font-size:clamp(24px,2.6vw,38px);margin:10px 0 0;text-shadow:none!important}
+aside.kino #text{font-size:17px}aside.kino #auszug{font-size:15px;line-height:1.6}
+/* Hochkant: Video oben, darunter alles Weitere */
+@media(max-aspect-ratio:1/1),(max-width:640px){aside.kino{display:flex;flex-direction:column;padding:0 14px 24px;top:0}
+aside.kino>*{flex:none}aside.kino .kopf{position:sticky;left:auto;right:auto;margin:0 -14px;order:-3;background:#060a13}
+aside.kino #mitte{display:contents}aside.kino #video{order:-2;position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:2;width:100%;min-width:0;background-color:#060a13}
+aside.kino #quelle{order:-1;margin:6px 0 10px}aside.kino #bild{height:200px}aside.kino #video p{display:none}aside.kino #video.ohne p{display:block}}
 #tipp{position:fixed;z-index:4;pointer-events:none;max-width:260px;padding:5px 8px;border-radius:4px;background:rgba(0,0,0,.72);color:#eee;font-size:12px}#tipp[hidden]{display:none}
 /* Am Handy liegt das Suchfeld nicht dauernd über dem Globus, sondern hinter der Lupe */
 #sucheAuf{display:none}
@@ -107,7 +141,7 @@ footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wr
 <div id="liste" class="glas"><div id="listeKopf"><button id="listeZu">×</button><span id="anzahl" role="status"></span><button id="gebiet" hidden></button><div id="verlauf" hidden></div></div><div id="inhalt"></div></div>
 <form id="jahrWahl" class="glas" hidden><input id="jahrZahl" type="text" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button" id="vChr" aria-pressed="false"></button><button>OK</button></form>
 <div id="gruss" class="glas" role="dialog" aria-labelledby="grussTitel" hidden><h2 id="grussTitel" data-t="gruss"></h2><ul><li data-t="tipp1"></li><li data-t="tipp2"></li><li data-t="tipp3"></li></ul><div><button id="los" data-t="los"></button><button id="losZufall">🎲 <span data-t="zufall"></span></button></div></div>
-<aside class="glas" hidden><div class="kopf"><button id="davor">‹</button><button id="danach">›</button><button id="teilenEreignis" data-t="teilen"></button><button id="mehrInfo" aria-expanded="false"></button><button id="zu">×</button></div><figure id="buehne"><img id="bild" alt="" hidden><figcaption><div id="info"></div><h2 id="titel"></h2></figcaption></figure><p id="text"></p><div id="video"></div><small id="quelle"></small><a id="lernen" class="knopf" hidden target="_blank" rel="noopener" data-t="lernen"></a><a id="kasten" class="knopf" hidden target="_blank" rel="noopener" data-t="kasten"></a><div id="fakten"></div><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
+<aside class="glas" hidden><div class="kopf"><button id="davor">‹</button><button id="danach">›</button><button id="teilenEreignis" data-t="teilen"></button><button id="mehrInfo" aria-expanded="false"></button><span id="kinoMarke"><span>ChronoGlobe · </span><b data-t="kino"></b></span><button id="kinoAuf" aria-pressed="false">⛶</button><button id="zu">×</button></div><figure id="buehne"><img id="bild" alt="" hidden><figcaption><div id="info"></div><h2 id="titel"></h2></figcaption></figure><p id="text"></p><div id="mitte"><div id="video"></div><small id="quelle"></small><button id="kinoStart" data-t="imKino"></button><div id="programm" hidden><div id="progKopf"><b data-t="programm"></b><button id="folge" aria-pressed="false" data-t="folge"></button></div><div id="progReihe"></div></div></div><a id="lernen" class="knopf" hidden target="_blank" rel="noopener" data-t="lernen"></a><a id="kasten" class="knopf" hidden target="_blank" rel="noopener" data-t="kasten"></a><div id="fakten"></div><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
 <div id="hinweis" role="status"></div>
 <footer class="glas">
 <div id="ebenen" class="glas" hidden>
@@ -143,14 +177,14 @@ const TEXTE={
 de:{appKurz:'App & Teilen',installieren:'Als App installieren',datei:'Als Datei herunterladen',appTeilen:'ChronoGlobe teilen',offline:'Die installierte App öffnet auch ohne Internet. Videos und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
 quellen:'Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
 zufall:'Überrasch mich',gruss:'Willkommen bei ChronoGlobe',tipp1:'Zieh den Regler unten, um durch 5000 Jahre zu reisen.',tipp2:'Tippe auf einen Punkt für Video und Geschichte.',tipp3:'Tippe auf ein Land, um nur dessen Einträge zu sehen.',los:'Los geht’s',laedt:'Daten werden geladen …',ursachen:'Ursachen',folgen:'Folgen',lernen:'🎓 In der Lern-App üben',kasten:'🧱 Im Baukasten öffnen',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',feldzug:'Feldzug',ausbreitung:'Ausbreitung',stationen:'Stationen',unterwegs:'Unterwegs zur selben Zeit',wikiSuchen:'Auf Wikipedia suchen',liste:'Liste',verlaufTipp:'Tippe auf ein Land für den Verlauf.',geburten:'Kinder pro Frau',schuljahre:'Schuljahre (Durchschnitt)',groesse:'Körpergröße (Männer)',gMensch:'Menschen',gGesund:'Gesundheit',gBildung:'Bildung',gWirtschaft:'Wirtschaft & Energie',gKonflikt:'Konflikte',gReligion:'Religionen',alleKats:'Alle Kategorien zeigen',suchenKurz:'Suchen',rel:'Religionen',rel_c:'Christentum',rel_i:'Islam',rel_h:'Hinduismus',rel_b:'Buddhismus',rel_j:'Judentum',rel_s:'Sikhismus',rel_k:'Chinesische Religionen',rel_z:'Zoroastrismus',rel_n:'Shintō',auch:'auch',mehrheit:'vorherrschend',verbreitet:'bedeutende Minderheit',relHinweis:'Grobe Näherung nach heutigen Ländern',leben:'Lebensdaten',alter:'Alter',jahreAlt:'Jahre',gestorben:'Gestorben in',nobel:'Nobelpreis',welterbe:'Welterbe',erbeSeit:'UNESCO-Welterbe seit',erbe:'UNESCO-Welterbe',ja:'ja',bildVon:'Bild: Wikimedia Commons (Urheber und Lizenz)',alleArten:'Alle Arten',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'▶ Zeitreise',pause:'❚❚ Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'alle Daten',nurVideo:'nur mit Video',reiche:'Historische Reiche',wege:'Feldzüge',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
-ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',ytSuchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',mehrInfo:'Mehr',wenigerInfo:'Weniger',zu:'Schließen',zeitleiste:'Zeitleiste',jahrWaehlen:'Jahr eingeben',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
+ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',keinVideo:'Noch kein Video hinterlegt.',ytSuchen:'Auf YouTube suchen',oeffnen:'Video auf YouTube öffnen',ansehen:'Video ansehen',kanal:'Kanal',mehrInfo:'Mehr',wenigerInfo:'Weniger',kino:'Kino',imKino:'⛶ Im Kino ansehen',kinoZu:'Kino verlassen',programm:'Programm',folge:'▶▶ Nacheinander',zu:'Schließen',zeitleiste:'Zeitleiste',jahrWaehlen:'Jahr eingeben',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
 ohneEbene:'Länderdaten: aus',nacht:'Nachtlichter (heute, NASA)',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 ios:'Auf dem iPhone: unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.',browser:'Im Menü des Browsers „App installieren“ oder „Zum Startbildschirm“ wählen.'},
 en:{appKurz:'App & Share',installieren:'Install as app',datei:'Download as a file',appTeilen:'Share ChronoGlobe',offline:'The installed app also opens without internet. Videos and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
 quellen:'Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
 zufall:'Surprise me',gruss:'Welcome to ChronoGlobe',tipp1:'Drag the slider below to travel through 5000 years.',tipp2:'Tap a dot for its video and story.',tipp3:'Tap a country to see only its entries.',los:'Let’s go',laedt:'Loading data …',ursachen:'Causes',folgen:'Consequences',lernen:'🎓 Practise in the learning app',kasten:'🧱 Open in Baukasten',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',feldzug:'Campaign',ausbreitung:'Spread',stationen:'Stages',unterwegs:'Along the way at the time',wikiSuchen:'Search on Wikipedia',liste:'List',verlaufTipp:'Tap a country to see its history.',geburten:'Children per woman',schuljahre:'Years of schooling (average)',groesse:'Body height (men)',gMensch:'People',gGesund:'Health',gBildung:'Education',gWirtschaft:'Economy & energy',gKonflikt:'Conflicts',gReligion:'Religions',alleKats:'Show all categories',suchenKurz:'Search',rel:'Religions',rel_c:'Christianity',rel_i:'Islam',rel_h:'Hinduism',rel_b:'Buddhism',rel_j:'Judaism',rel_s:'Sikhism',rel_k:'Chinese religions',rel_z:'Zoroastrianism',rel_n:'Shinto',auch:'also',mehrheit:'predominant',verbreitet:'significant minority',relHinweis:'Rough approximation by present-day countries',leben:'Lifetime',alter:'Age',jahreAlt:'years',gestorben:'Died in',nobel:'Nobel Prize',welterbe:'World Heritage',erbeSeit:'UNESCO World Heritage since',erbe:'UNESCO World Heritage',ja:'yes',bildVon:'Image: Wikimedia Commons (author and licence)',alleArten:'All types',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'▶ Time travel',pause:'❚❚ Pause',jahre:'years',alleZeiten:'all times',mehr:'all data',nurVideo:'with video only',reiche:'Historical realms',wege:'Campaigns',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
-ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',ytSuchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',mehrInfo:'More',wenigerInfo:'Less',zu:'Close',zeitleiste:'Timeline',jahrWaehlen:'Enter a year',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
+ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',keinVideo:'No video yet.',ytSuchen:'Search on YouTube',oeffnen:'Open video on YouTube',ansehen:'Watch video',kanal:'Channel',mehrInfo:'More',wenigerInfo:'Less',kino:'Cinema',imKino:'⛶ Watch in cinema view',kinoZu:'Leave cinema view',programm:'Programme',folge:'▶▶ Play on',zu:'Close',zeitleiste:'Timeline',jahrWaehlen:'Enter a year',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
 ohneEbene:'Country data: off',nacht:'Night lights (today, NASA)',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
 epochen:['Early civilisations','Antiquity','Middle Ages','Early modern period','Industrial age','20th century','Present day'],
 ios:'On iPhone: tap “Share” at the bottom, then “Add to Home Screen”.',browser:'Choose “Install app” or “Add to Home screen” in your browser menu.'}};
@@ -496,7 +530,7 @@ function verwandt(d){
 async function wikipedia(d){
  const sp=artikel(d,L)?L:L=='de'?'en':'de', titel=artikel(d,sp);
  $('auszug').textContent='';$('cc').textContent='';
- const datei=plus(d).b, gross=u=>{const i=$('bild');i.onload=()=>i.hidden=false;i.onerror=()=>{i.hidden=true;fehlt=true;const e=ersatz;ersatz='';if(e&&offen===d)gross(e)};if(i.src!==u){i.hidden=true;i.src=u}else if(i.naturalWidth)i.hidden=false};let ersatz='',fehlt=!datei;
+ const datei=plus(d).b, gross=u=>{const i=$('bild');i.onload=()=>{i.hidden=false;$('mitte').style.setProperty('--poster',`url("${i.src}")`)};i.onerror=()=>{i.hidden=true;fehlt=true;const e=ersatz;ersatz='';if(e&&offen===d)gross(e)};if(i.src!==u){i.hidden=true;i.src=u}else if(i.naturalWidth)i.hidden=false};let ersatz='',fehlt=!datei;
  if(datei){gross(commons(datei,960));$('cc').innerHTML=`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(datei)}" target="_blank" rel="noopener">${t('bildVon')}</a>`}else $('bild').hidden=true;
  if(!titel)return;
  const url=`https://${sp}.wikipedia.org/wiki/${encodeURIComponent(titel.replace(/ /g,'_'))}`;
@@ -513,7 +547,7 @@ function ganz(an){document.querySelector('aside').classList.toggle('ganz',an);$(
 $('mehrInfo').onclick=()=>{const a=document.querySelector('aside');ganz(!a.classList.contains('ganz'));a.scrollTop=0;ruecke()};
 // Fenster zu einem Feldzug (oder einem Weg der Ausbreitung): was war das, und was geschah unterwegs
 function zeigeZug(f){
- stopp(); const war=offen; offen=null; zug=f; $('gruss').hidden=true; $('menue').hidden=true; $('ebenen').hidden=true; document.body.classList.remove('mitListe');
+ kino(false); stopp(); const war=offen; offen=null; zug=f; $('gruss').hidden=true; $('menue').hidden=true; $('ebenen').hidden=true; document.body.classList.remove('mitListe');
  if(war){history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
  const a=document.querySelector('aside');a.style.setProperty('--f',f.farbe);a.classList.add('zug');
  $('titel').textContent=f[L];$('info').innerHTML=[zeitraum(f),t(f.r?'ausbreitung':'feldzug'),f.r&&relName(f.r)].filter(Boolean).map(x=>`<span>${sicher(x)}</span>`).join('');
@@ -550,16 +584,43 @@ function zeige(d){
  if(!f) v.innerHTML=`${d.kurz?'':`<p>${t('keinVideo')}</p>`}<p><a href="${suche}" target="_blank" rel="noopener">${t('ytSuchen')}</a></p>`;
  else{const url=`https://www.youtube.com/watch?v=${f.id}`, link=`<a href="${url}" target="_blank" rel="noopener">${t('oeffnen')}</a>`;
   v.innerHTML=location.protocol=='file:'?`<a href="${url}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${f.id}/hqdefault.jpg" alt="${t('ansehen')}" style="width:100%;border-radius:10px"></a><p>${link}</p>`
-  :`<iframe src="https://www.youtube-nocookie.com/embed/${f.id}" title="${sicher(feld(d,'name'))}" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
- const a=document.querySelector('aside');a.hidden=false;ganz(false);a.scrollTop=0;ruecke();
+  :`<iframe src="https://www.youtube-nocookie.com/embed/${f.id}?enablejsapi=1${imKino()?'&autoplay=1&playsinline=1':''}" title="${sicher(feld(d,'name'))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
+ $('video').classList.toggle('ohne',!f);$('mitte').style.removeProperty('--poster');const i=$('bild');if(!i.hidden&&i.naturalWidth)$('mitte').style.setProperty('--poster',`url("${i.src}")`);
+ const rahmen=v.querySelector('iframe');if(rahmen)rahmen.onload=()=>rahmen.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','https://www.youtube-nocookie.com');
+ const a=document.querySelector('aside');a.hidden=false;ganz(false);a.scrollTop=0;ruecke();if(imKino())programm();
 }
 // Der offene Eintrag in der Liste, und Blättern in ihr
 let reihe=[];
 function markiere(){[...$('inhalt').children].forEach((b,i)=>{const da=reihe[i]===offen;b.setAttribute('aria-current',da);if(da&&innerWidth>700)b.scrollIntoView({block:'nearest'})})}
 function blaettern(s){if(!offen||!reihe.length)return;const i=reihe.indexOf(offen);let k;if(i>=0)k=i+s;else{const n=reihe.findIndex(d=>d.jahr>offen.jahr);k=s>0?(n<0?0:n):(n<0?reihe.length:n)-1}const d=reihe[(k+reihe.length)%reihe.length];zeige(d);melde(d)}
 $('davor').onclick=()=>blaettern(-1);$('danach').onclick=()=>blaettern(1);
-function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;$('video').innerHTML='';offen=null;if(zug){zug=null;a.classList.remove('zug');globe.pathStroke(()=>2)}globe.ringsData([]);ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
-$('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){schliessen();listeSchliessen();$('menue').hidden=$('ebenen').hidden=$('treffer').hidden=$('gruss').hidden=true}});
+// Kino: das offene Fenster füllt den Bildschirm
+const imKino=()=>document.querySelector('aside').classList.contains('kino');
+// Programm: die Einträge der Liste, die ein Video haben, rund um den offenen
+function sendungen(){const a=reihe.filter(video);if(offen&&video(offen)&&!a.includes(offen))a.push(offen);return a.sort((x,y)=>x.jahr-y.jahr)}
+function programm(){
+ const a=sendungen(), i=a.indexOf(offen), ab=Math.max(0,(i<0?a.findIndex(d=>d.jahr>offen.jahr):i)-12);
+ $('programm').hidden=a.length<2;
+ $('progReihe').replaceChildren(...a.slice(ab,ab+30).map(d=>{const b=document.createElement('button');b.setAttribute('aria-current',d===offen);
+  b.innerHTML=`<img src="https://i.ytimg.com/vi/${video(d).id}/mqdefault.jpg" alt="" loading="lazy"><span><small>${fmt(d.jahr)}</small>${sicher(feld(d,'name'))}</span>`;b.onclick=()=>{zeige(d);melde(d)};return b}));
+ const da=$('progReihe').querySelector('[aria-current=true]');if(da)$('progReihe').scrollLeft=da.offsetLeft-$('progReihe').offsetLeft-($('progReihe').clientWidth-da.offsetWidth)/2;
+}
+function weiter(){const a=sendungen(), i=a.indexOf(offen), d=i>=0&&a[i+1];if(d){zeige(d);melde(d)}}
+addEventListener('message',e=>{const r=$('video').querySelector('iframe');if(!r||e.source!==r.contentWindow)return;let m;try{m=JSON.parse(e.data)}catch{return}
+ const s=m.event=='onStateChange'?m.info:m.info?.playerState;if(s===0&&r.dataset.aus!='1'){r.dataset.aus='1';if(imKino()&&$('folge').getAttribute('aria-pressed')=='true')weiter()}else if(s===1)r.dataset.aus=''});
+function kino(an,voll=true){
+ const a=document.querySelector('aside');if(an===imKino()||an&&(a.hidden||zug))return;
+ a.classList.toggle('kino',an);document.body.classList.toggle('kino',an);$('kinoAuf').setAttribute('aria-pressed',an);$('kinoAuf').textContent=an?'↙':'⛶';$('kinoAuf').title=$('kinoAuf').ariaLabel=t(an?'kinoZu':'kino');a.scrollTop=0;
+ if(an){programm();if(voll)document.documentElement.requestFullscreen?.().catch(()=>{})}else{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});ruecke()}
+}
+$('kinoAuf').onclick=()=>kino(!imKino());
+// „Im Kino ansehen“ startet das Video gleich; die Knöpfe oben lassen es, wie es ist
+$('kinoStart').onclick=()=>{kino(true);const r=$('video').querySelector('iframe');r?.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','https://www.youtube-nocookie.com')};
+$('folge').onclick=()=>$('folge').setAttribute('aria-pressed',$('folge').getAttribute('aria-pressed')!='true');
+// Zurück-Taste oder Esc beenden den Vollbildmodus, dann auch das Kino
+addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)kino(false)});
+function schliessen(){kino(false);const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;$('video').innerHTML='';offen=null;if(zug){zug=null;a.classList.remove('zug');globe.pathStroke(()=>2)}globe.ringsData([]);ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
+$('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(imKino())return kino(false);schliessen();listeSchliessen();$('menue').hidden=$('ebenen').hidden=$('treffer').hidden=$('gruss').hidden=true}});
 const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 // Zweite Reihe: Arten der gewählten Kategorie, dazu Nobelpreis und Welterbe
 const artVon=d=>d.kurz?d.art[0]:'', passt=d=>art=='*p'?!!plus(d).p:art=='*w'?'w' in plus(d):artVon(d)==art;
@@ -666,6 +727,7 @@ $('frage').oninput=()=>{
 function beschrifte(){
  document.documentElement.lang=L; $('sprache').textContent=L=='de'?'EN':'DE'; $('sprache').title=L=='de'?'Switch to English':'Auf Deutsch umschalten';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('kinoAuf').title=$('kinoAuf').ariaLabel=t(imKino()?'kinoZu':'kino');
  for(const i of ['zu','listeZu']){$(i).setAttribute('aria-label',t('zu'));$(i).title=t('zu')} $('vChr').textContent=L=='de'?'v. Chr.':'BC'; $('jahr').title=$('jahrZahl').ariaLabel=t('jahrWaehlen'); $('zeit').setAttribute('aria-label',t('zeitleiste')); $('frage').placeholder=t('suchen'); $('play').textContent=t(lauf?'pause':'play');
  for(const [k,b] of [['davor','davor'],['danach','danach'],['frueher','zurueck'],['spaeter','vor'],['zufall','zufall'],['liste','listeAuf'],['alleKats','katsAlle'],['suchenKurz','sucheAuf'],['appKurz','appAuf']]){$(b).title=t(k);$(b).setAttribute('aria-label',t(k))}
  for(const o of $('fenster').options)o.textContent=o.value=='9999'?t('alleZeiten'):`± ${o.value} ${t('jahre')}`;
@@ -693,7 +755,9 @@ $('installieren').onclick=async()=>{if(angebot){angebot.prompt();await angebot.u
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 // Direktlinks wie …/#fall-der-berliner-mauer oder …/#q131969
 async function ausLink(){const h=location.hash.slice(1);if(!h)return schliessen();if(/^(q|eq|vo|ts|uc)\d+$/.test(h))await laedt;
- const d=DATEN.find(d=>d.id===h)||DATEN.find(d=>slug(d.name)===h||(d.q||'').toLowerCase()===h)||daten.find(d=>d.q.toLowerCase()===h);if(d)springe(d)}
+ const d=DATEN.find(d=>d.id===h)||DATEN.find(d=>slug(d.name)===h||(d.q||'').toLowerCase()===h)||daten.find(d=>d.q.toLowerCase()===h);if(d){springe(d);if(NURKINO)kino(true,false)}}
+// „?ansicht=kino“: Einträge öffnen sich gleich im Kino, ohne Vollbild (Baukasten-Baustein „Kino“)
+const NURKINO=new URLSearchParams(location.search).get('ansicht')=='kino';
 // Zufälliger Eintrag mit Video
 function zufall(){const a=DATEN.concat(daten).filter(d=>d!==offen&&video(d));land=null;const d=a[Math.floor(Math.random()*a.length)];springe(d);melde(d)}
 const begruesst=()=>{$('gruss').hidden=true;try{localStorage.setItem('gesehen','1')}catch{}};
