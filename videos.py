@@ -9,7 +9,10 @@ KANAELE = {  # Reihenfolge = Vorrang
 
 def api(pfad, **p):
     req = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/{pfad}?{urllib.parse.urlencode(p)}")
-    return json.load(urllib.request.urlopen(req, timeout=30))
+    for versuch in range(3):
+        try: return json.load(urllib.request.urlopen(req, timeout=60))
+        except TimeoutError:
+            if versuch == 2: raise
 
 def uploads(handle):
     datei = cache/f"kanal_{handle}.json"
@@ -44,7 +47,7 @@ NICHT_SO = {"de": "Johannes Christina Victoria Madonna Babylon Königsberg", "en
 def register(sprache):
     namen = {}
     for datei in (root/"punkte").glob("*.json"):
-        if datei.stem in ("videos", "staedte", "noaa", "ucdp"): continue
+        if datei.stem in ("videos", "staedte", "noaa", "ucdp", "zusatz", "religion"): continue
         for z in json.loads(datei.read_text(encoding="utf-8")):
             q, jahr, n, person = z[0], z[1], z[4], z[13]
             if q in NICHT: continue
@@ -94,5 +97,8 @@ for (sprache, q), l in kandidaten.items():
     for _, vid, titel, kanal in sorted(l):
         if vid in gut:
             aus.setdefault(q, {})[sprache] = [vid, titel, kanal]; break
+# von Hand aus der YouTube-Suche ausgewählt (deutsch), hat Vorrang vor der automatischen Zuordnung
+for q, v in json.loads((root/"src/videos_wikidata.json").read_text(encoding="utf-8")).items():
+    aus.setdefault(q, {})["de"] = v
 (root/"punkte"/"videos.json").write_text(json.dumps(aus, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(len(aus), "Einträge mit Video,", sum("de" in v for v in aus.values()), "deutsch,", sum("en" in v for v in aus.values()), "englisch")
