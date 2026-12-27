@@ -8,7 +8,7 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#060a13;color:#e8ecf4;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 #globe{position:fixed;inset:0}[hidden]{display:none!important}a{color:var(--akzent)}
 button,select,input[type=search],.knopf{font:inherit;color:inherit;background:#1a2642;border:1px solid var(--rand);border-radius:10px;padding:7px 12px;min-height:38px;text-decoration:none}
-#lernen:not([hidden]),#kasten:not([hidden]){display:flex;align-items:center;justify-content:center;margin:12px 0}button,select,.knopf{cursor:pointer}button:hover,select:hover,.knopf:hover{border-color:var(--akzent)}
+#lernen:not([hidden]){display:flex;align-items:center;justify-content:center;margin:12px 0}button,select,.knopf{cursor:pointer}button:hover,select:hover,.knopf:hover{border-color:var(--akzent)}
 /* Auswahlfelder als echtes Dropdown statt Pop-up des Handys (wo der Browser das nicht kann, bleibt sein eigenes) */
 @supports (appearance:base-select){select,select::picker(select){appearance:base-select}
 select{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
@@ -122,13 +122,16 @@ aside.kino #quelle{order:-1;margin:6px 0 10px}aside.kino #bild{height:200px}asid
 #sucheAuf{display:none}
 @media(max-width:700px){body:not(.drin) #sucheAuf{display:inline-block}body:not(.drin) header:not(.sucht) #suche{display:none}body:not(.drin) header:not(.sucht) #legende{top:108px}body:not(.drin) nav{gap:4px}body:not(.drin) nav button{padding-inline:9px}}
 #relFarben span{display:inline-block;margin:0 8px 2px 0;white-space:nowrap}#relFarben span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px;background:var(--f)}#relFarben small{display:block}#relFarben:empty{display:none}
+/* Der Knopf in den Baukasten sieht in allen Apps gleich aus (dort VERTRAG.md, „Gemeinsame Bedienung“) */
+.bk-knopf { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none; } .bk-knopf[hidden] { display:none; }
+.bk-knopf{border:1px solid var(--rand,#ffffff22);background:var(--glas);color:inherit}
 </style></head><body>
 <div id="globe"></div>
 <div id="tipp" hidden></div>
 <header>
 <div id="marke"><h1>ChronoGlobe</h1><button id="jahr" aria-haspopup="true" aria-expanded="false"></button><div id="epoche"></div><div id="stand"></div><div id="klima"></div><div id="legende" hidden><b></b><i></i><span></span><span></span><div id="relFarben"></div></div></div>
 <div id="suche"><input type="search" id="frage" autocomplete="off"><div id="treffer" class="glas" hidden></div></div>
-<nav><button id="sucheAuf" aria-expanded="false">🔍</button><button id="zufall">🎲 <span class="breit" data-t="zufall"></span></button><button id="sprache"></button><button id="listeAuf" aria-expanded="false">☰</button><button id="appAuf" aria-expanded="false">⤓ <span class="breit" data-t="appKurz"></span></button></nav>
+<nav><button id="sucheAuf" aria-expanded="false">🔍</button><button id="zufall">🎲 <span class="breit" data-t="zufall"></span></button><button id="sprache"></button><button id="listeAuf" aria-expanded="false">☰</button><button id="appAuf" aria-expanded="false">⤓ <span class="breit" data-t="appKurz"></span></button><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=globus">🧱</a></nav>
 </header>
 <div id="menue" class="glas" hidden>
 <button id="installieren" data-t="installieren"></button>
@@ -141,7 +144,7 @@ aside.kino #quelle{order:-1;margin:6px 0 10px}aside.kino #bild{height:200px}asid
 <div id="liste" class="glas"><div id="listeKopf"><button id="listeZu">×</button><span id="anzahl" role="status"></span><button id="gebiet" hidden></button><div id="verlauf" hidden></div></div><div id="inhalt"></div></div>
 <form id="jahrWahl" class="glas" hidden><input id="jahrZahl" type="text" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button" id="vChr" aria-pressed="false"></button><button>OK</button></form>
 <div id="gruss" class="glas" role="dialog" aria-labelledby="grussTitel" hidden><h2 id="grussTitel" data-t="gruss"></h2><ul><li data-t="tipp1"></li><li data-t="tipp2"></li><li data-t="tipp3"></li></ul><div><button id="los" data-t="los"></button><button id="losZufall">🎲 <span data-t="zufall"></span></button></div></div>
-<aside class="glas" hidden><div class="kopf"><button id="davor">‹</button><button id="danach">›</button><button id="teilenEreignis" data-t="teilen"></button><button id="mehrInfo" aria-expanded="false"></button><span id="kinoMarke"><span>ChronoGlobe · </span><b data-t="kino"></b></span><button id="kinoAuf" aria-pressed="false">⛶</button><button id="zu">×</button></div><figure id="buehne"><img id="bild" alt="" hidden><figcaption><div id="info"></div><h2 id="titel"></h2></figcaption></figure><p id="text"></p><div id="mitte"><div id="video"></div><small id="quelle"></small><button id="kinoStart" data-t="imKino"></button><div id="programm" hidden><div id="progKopf"><b data-t="programm"></b><button id="folge" aria-pressed="false" data-t="folge"></button></div><div id="progReihe"></div></div></div><a id="lernen" class="knopf" hidden target="_blank" rel="noopener" data-t="lernen"></a><a id="kasten" class="knopf" hidden target="_blank" rel="noopener" data-t="kasten"></a><div id="fakten"></div><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
+<aside class="glas" hidden><div class="kopf"><button id="davor">‹</button><button id="danach">›</button><button id="teilenEreignis" data-t="teilen"></button><button id="mehrInfo" aria-expanded="false"></button><span id="kinoMarke"><span>ChronoGlobe · </span><b data-t="kino"></b></span><button id="kinoAuf" aria-pressed="false">⛶</button><button id="zu">×</button></div><figure id="buehne"><img id="bild" alt="" hidden><figcaption><div id="info"></div><h2 id="titel"></h2></figcaption></figure><p id="text"></p><div id="mitte"><div id="video"></div><small id="quelle"></small><button id="kinoStart" data-t="imKino"></button><div id="programm" hidden><div id="progKopf"><b data-t="programm"></b><button id="folge" aria-pressed="false" data-t="folge"></button></div><div id="progReihe"></div></div></div><a id="lernen" class="knopf" hidden target="_blank" rel="noopener" data-t="lernen"></a><div id="fakten"></div><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
 <div id="hinweis" role="status"></div>
 <footer class="glas">
 <div id="ebenen" class="glas" hidden>
@@ -168,6 +171,7 @@ const $=id=>document.getElementById(id);
 // In einer anderen Seite: ihr melden, was angetippt wurde (vertragsgleich mit HumanMed und der Lern-App: JSON-RPC, „bereit“, „gewaehlt“, „offline“)
 const DRIN=parent!==window, anSeite=(method,params={})=>{if(DRIN)parent.postMessage({jsonrpc:'2.0',method,params},'*')};
 document.body.classList.toggle('drin',DRIN);
+const KASTEN='https://holgerbuick.github.io/baukasten/?apps=globus';
 // Sprache: ?lang=… vor gespeicherter Wahl vor Browsereinstellung
 let merk;try{merk=localStorage.getItem('sprache')}catch{}
 let L=new URLSearchParams(location.search).get('lang')||merk||(navigator.language.startsWith('de')?'de':'en'); if(L!='de')L='en';
@@ -548,11 +552,11 @@ $('mehrInfo').onclick=()=>{const a=document.querySelector('aside');ganz(!a.class
 // Fenster zu einem Feldzug (oder einem Weg der Ausbreitung): was war das, und was geschah unterwegs
 function zeigeZug(f){
  kino(false); stopp(); const war=offen; offen=null; zug=f; $('gruss').hidden=true; $('menue').hidden=true; $('ebenen').hidden=true; document.body.classList.remove('mitListe');
- if(war){history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
+ if(war){history.replaceState(null,'',location.pathname+location.search);$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
  const a=document.querySelector('aside');a.style.setProperty('--f',f.farbe);a.classList.add('zug');
  $('titel').textContent=f[L];$('info').innerHTML=[zeitraum(f),t(f.r?'ausbreitung':'feldzug'),f.r&&relName(f.r)].filter(Boolean).map(x=>`<span>${sicher(x)}</span>`).join('');
  for(const i of ['text','quelle','fakten','auszug','cc'])$(i).textContent='';
- $('bild').hidden=true;$('lernen').hidden=$('kasten').hidden=true;
+ $('bild').hidden=true;$('lernen').hidden=true;
  const q=encodeURIComponent(f[L]);
  $('video').innerHTML=`<p><a href="https://www.youtube.com/results?search_query=${q}${L=='de'?'+Doku':'+documentary'}" target="_blank" rel="noopener">${t('ytSuchen')}</a> · <a href="https://${L}.wikipedia.org/w/index.php?search=${q}" target="_blank" rel="noopener">${t('wikiSuchen')}</a></p>`;
  $('mehrDazu').replaceChildren();
@@ -574,8 +578,8 @@ function zeige(d){
  if(!globe.pointsData().includes(d))globe.pointsData([...globe.pointsData(),d]);
  globe.ringsData([d]);fuelleFakten(d);wikipedia(d);verwandt(d);markiere();
  $('lernen').hidden=!d.lp;if(d.lp)$('lernen').href=`https://holgerbuick.github.io/colab-knowledge-graph/learning-app/${L=='de'?'de':'index'}.html#id=${d.lp}/${d.id}`;
- // Im Baukasten: das 20. Jahrhundert neben dem Radio von damals, die ältere Zeit neben der Lern-App
- $('kasten').hidden=!d.lp;if(d.lp)$('kasten').href=`https://holgerbuick.github.io/baukasten/?app=${d.lp=='weltgeschichte-1900-1991'?'radioglobus':'geschichte'}#${d.lp}/${d.id}`;
+ // Der Knopf oben nimmt das offene Ereignis mit in den Baukasten
+ $('kasten').href=KASTEN+(d.lp?`#${d.lp}/${d.id}`:'');
  if(d.kat=='macht'&&!fakten)Promise.all([hole('schlachten/alle.json'),hole('schlachten/ausgang.json').catch(()=>({}))]).then(([a,aus])=>{fakten=new Map(a.map(e=>[e.q,{...e,a:aus[e.q]}]));if(offen===d)fuelleFakten(d)},()=>{});
  const suche='https://www.youtube.com/results?search_query='+encodeURIComponent(feld(d,'name')+(L=='de'?' Doku':' documentary'));
  // Aus einer lokalen Datei verweigert YouTube das Einbetten
@@ -619,7 +623,7 @@ $('kinoStart').onclick=()=>{kino(true);const r=$('video').querySelector('iframe'
 $('folge').onclick=()=>$('folge').setAttribute('aria-pressed',$('folge').getAttribute('aria-pressed')!='true');
 // Zurück-Taste oder Esc beenden den Vollbildmodus, dann auch das Kino
 addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)kino(false)});
-function schliessen(){kino(false);const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;$('video').innerHTML='';offen=null;if(zug){zug=null;a.classList.remove('zug');globe.pathStroke(()=>2)}globe.ringsData([]);ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}history.replaceState(null,'',location.pathname+location.search);grenzen(jahrVon(+$('zeit').value))}
+function schliessen(){kino(false);const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;$('video').innerHTML='';offen=null;if(zug){zug=null;a.classList.remove('zug');globe.pathStroke(()=>2)}globe.ringsData([]);ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}history.replaceState(null,'',location.pathname+location.search);$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
 $('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(imKino())return kino(false);schliessen();listeSchliessen();$('menue').hidden=$('ebenen').hidden=$('treffer').hidden=$('gruss').hidden=true}});
 const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 // Zweite Reihe: Arten der gewählten Kategorie, dazu Nobelpreis und Welterbe
