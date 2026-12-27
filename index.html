@@ -5,6 +5,8 @@
 // Alle Apps liegen unter derselben Adresse und teilen sich darum die Wahl; offene Fenster ziehen sofort mit.
 // Knöpfe mit data-aussehen="dunkel|hell|auto" schalten um. Die Farben macht jede App selbst: html[data-theme=light].
 (() => {
+  // Im Baukasten braucht keine App den Knopf dorthin. Hier, weil diese Datei vor dem ersten Bild läuft: So blitzt er nie auf.
+  if (window.parent !== window) document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.bk-knopf{display:none!important}' }));
   const NAME = 'hb:aussehen', geraet = matchMedia('(prefers-color-scheme: light)'), wurzel = document.documentElement;
   let bisZu;   // gilt, wenn der Browser nichts speichern darf
   const wahl = () => { try { return localStorage.getItem(NAME) || bisZu || 'dunkel'; } catch { return bisZu || 'dunkel'; } };
@@ -162,7 +164,7 @@ html[data-theme=light] :is(#kats button[aria-pressed=true],#vChr[aria-pressed=tr
 <header>
 <div id="marke"><h1>ChronoGlobe</h1><button id="jahr" aria-haspopup="true" aria-expanded="false"></button><div id="epoche"></div><div id="stand"></div><div id="klima"></div><div id="legende" hidden><b></b><i></i><span></span><span></span><div id="relFarben"></div></div></div>
 <div id="suche"><input type="search" id="frage" autocomplete="off"><div id="treffer" class="glas" hidden></div></div>
-<nav><button id="sucheAuf" aria-expanded="false">🔍</button><button id="zufall">🎲 <span class="breit" data-t="zufall"></span></button><button id="sprache"></button><button id="listeAuf" aria-expanded="false">📋</button><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=globus">🧱</a><button id="appAuf" aria-expanded="false">⋯</button></nav>
+<nav><button id="sucheAuf" aria-expanded="false">🔍</button><button id="zufall">🎲 <span class="breit" data-t="zufall"></span></button><button id="sprache"></button><button id="listeAuf" aria-expanded="false">📋</button><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=globus"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path fill="#ffc93c" d="M142 116h78v38h72v-38h78v38h36v116H106V154h36z"/><path fill="#fff" d="M106 270h150v116H106z"/><path fill="#c8302b" d="M256 270h150v116H256z"/></svg></a><button id="appAuf" aria-expanded="false">⋯</button></nav>
 </header>
 <div id="menue" class="glas" hidden>
 <div class="aussehen" role="group" aria-label="Hell oder dunkel"><button type="button" data-aussehen="dunkel">Dunkel</button><button type="button" data-aussehen="hell">Hell</button><button type="button" data-aussehen="auto">Wie Handy</button></div>
