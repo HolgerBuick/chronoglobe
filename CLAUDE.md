@@ -8,6 +8,7 @@
 
 ## Gehört zum Baukasten
 **Neues gehört auch dorthin, nicht nur Umbenanntes:** Ein neues Lernpaket in `lernen/` braucht im Baukasten einen Eintrag (`katalog.json`, `pakete` bei `geschichte`, ggf. dessen Beschreibung). Danach `python3 tests/bezuege.py` (dort; mit `--hier` schon vor dem Hochladen); fertig ist die Arbeit erst, wenn er nichts mehr meldet.
+Auch der Fernseher (`HolgerBuick/fernseher`) zeigt die Ereignisse und Videos von hier: nach neuen Ereignissen oder Videos dort `python3 tools/baue_programm.py`, dann im Baukasten `python3 inhalte/bau.py`.
 Der Knopf 🧱 oben rechts (Klasse `bk-knopf`) sieht in allen Apps gleich aus und verhält sich gleich: dort `VERTRAG.md`, „Gemeinsame Bedienung“. Nicht nur hier ändern.
 
 `HolgerBuick/baukasten` verbindet ChronoGlobe, Lern-App, HumanMed und Radio; Module sprechen nur mit ihm, nie miteinander. Architektur und Schnittstelle: dort `VERTRAG.md` (Regeln) und `UEBERGABE.md` (Gründe, Offenes); vor Änderungen am Zusammenspiel lesen.
