@@ -52,6 +52,10 @@ und die Welttemperatur ([NASA GISTEMP](https://github.com/datasets/global-temp))
 Lebenserwartung, Kindersterblichkeit, Lese- und Schreibfähigkeit, Stadtbevölkerung, Kalorien, Kinder pro Frau, Schuljahre und Körpergröße kommen aus dem Archiv [owid-datasets](https://github.com/owid/owid-datasets) (Gapminder, UN, Clio Infra u. a.).
 Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
+## Religionen
+
+`src/religionen.json` gibt je heutigem Land an, ab welchem Jahr welche Religion vorherrschte und welche daneben bedeutend war, dazu Wege der Ausbreitung. Alles von Hand gesetzt und nur eine grobe Näherung. `python3 religion.py` ordnet nach jedem Lauf von `wikidata.py` die Einträge der Kategorie Glaube über Wikidata (P140) einer Religion zu (`punkte/religion.json`).
+
 ## Daten von Wikidata
 
 Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die App rund 63.000 Einträge von [Wikidata](https://www.wikidata.org) (CC0): Schlachten, Revolutionen, Naturkatastrophen, Expeditionen, Bauwerke, Städte, Erfindungsorte wie Universitäten und Sternwarten, Kirchen, Gemälde, Skulpturen, Raumflüge, Verträge, Attentate, Nationalparks, Bahnhöfe, Olympische Spiele und die Geburtsorte bekannter Menschen.

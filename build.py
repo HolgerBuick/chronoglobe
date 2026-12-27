@@ -38,7 +38,7 @@ laender = subprocess.check_output(["node", "-e", js, str(nm)], text=True).strip(
 bild = "data:image/jpeg;base64," + base64.b64encode((nm/"three-globe/example/img/earth-blue-marble.jpg").read_bytes()).decode()
 lib = (nm/"globe.gl/dist/globe.gl.min.js").read_text().replace("</script", "<\\/script")
 html = (root/"src/app.html").read_text(encoding="utf-8")
-for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", (root/"src/reiche_de.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*BILD*/", bild), ("/*LIB*/", lib)):
+for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", (root/"src/reiche_de.json").read_text(encoding="utf-8")), ("/*RELIGIONEN*/", (root/"src/religionen.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*BILD*/", bild), ("/*LIB*/", lib)):
     html = html.replace(k, v, 1)
 (root/"index.html").write_text(html, encoding="utf-8")
 print(len(daten), "Ereignisse,", sum(bool(d["video"]) for d in daten), "mit Video,", sum(bool(d["en"].get("video")) for d in daten), "mit englischem Video")
