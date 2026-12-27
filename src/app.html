@@ -338,20 +338,26 @@ function auswahl(liste,max){
  g.forEach((a,i)=>aus.push(...a.slice(0,Math.ceil((max-aus.length)/(g.length-i)))));
  return aus;
 }
-// Welche der vielen Einträge gezeichnet werden: zuerst die aus dem gewählten Jahr, dann die nahen Jahre,
-// erst danach die bekanntesten aus dem übrigen Zeitfenster. Beim Hineinzoomen zählt zuerst die Gegend im Blick
+// Welche der vielen Einträge gezeichnet werden: immer zuerst die aus dem gewählten Jahr, dann die nahen Jahre, dann die
+// bekanntesten aus dem übrigen Zeitfenster. Beim Hineinzoomen geht innerhalb dessen die Gegend im Blick vor,
+// so kommt auch in vollen Jahren alles aus diesem Jahr zum Vorschein
 let auswahlAus=[], blick=null;
 const imBlick=()=>{const v=globe.pointOfView();return v.altitude<1.2?v:null};
+// Halbmesser der sichtbaren Gegend in Grad (bis in die Bildecken, mit etwas Rand)
+const weite=v=>v.altitude*32*Math.hypot(1,innerWidth/innerHeight);
 function punkteWahl(j){
- const max=innerWidth<700?350:900, b=blick=imBlick(), rang=d=>(b&&grad(d.lat,d.lon,b.lat,b.lng)>b.altitude*30?3:0)+(d.jahr==j?0:Math.abs(d.jahr-j)<=10?1:2);
+ const max=innerWidth<700?350:900, b=blick=imBlick(), jahr=offen?offen.jahr:j;
+ const rang=d=>{const draussen=b&&grad(d.lat,d.lon,b.lat,b.lng)>weite(b)?1:0;return d.jahr==jahr?draussen:2+2*draussen+(Math.abs(d.jahr-jahr)<=10?0:1)};
  const stufen=[[],[],[],[],[],[]], aus=[];for(const d of auswahlAus)stufen[rang(d)].push(d);
  for(const s of stufen)if(aus.length<max)aus.push(...auswahl(s,max-aus.length));
+ // Der geöffnete Eintrag behält seinen Punkt
+ if(offen&&offen.kurz&&!aus.includes(offen))aus.push(offen);
  return gezeigt.concat(aus);
 }
 // Nach dem Schwenken oder Zoomen neu auswählen
 let schwenk;
 function umsehen(){clearTimeout(schwenk);schwenk=setTimeout(()=>{const v=imBlick();if(!v&&!blick)return;
- if(v&&blick&&Math.abs(v.altitude-blick.altitude)<.05&&grad(v.lat,v.lng,blick.lat,blick.lng)<v.altitude*8)return;
+ if(v&&blick&&Math.abs(v.altitude/blick.altitude-1)<.1&&grad(v.lat,v.lng,blick.lat,blick.lng)<v.altitude*5)return;
  globe.pointsData(punkteWahl(jahrVon(+$('zeit').value)||1))},300)}
 let zoom=1, zug=null;
 const zeitraum=f=>fmt(f.von)+(f.bis!=f.von?' – '+fmt(f.bis):'');
