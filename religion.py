@@ -5,7 +5,7 @@ from abfrage import frage
 root = pathlib.Path(__file__).resolve().parent
 OBEN = dict(Q5043="c", Q432="i", Q9089="h", Q748="b", Q9268="j", Q9316="s", Q9601="z", Q9598="k", Q9581="k", Q812767="n")
 # Wo Wikidata nichts sagt, verrät es die Art
-ART = {"Moschee": "i", "Synagoge": "j", "Papst": "c"}
+ART = {"Moschee": "i", "Synagoge": "j", "Papst": "c", "Buddhistischer Tempel": "b", "Hindutempel": "h", "Shintō-Schrein": "n", "Gurdwara": "s"}
 
 def stuecke(a, n):
     for i in range(0, len(a), n): yield a[i:i + n]
@@ -41,10 +41,10 @@ def main():
     aus = {}
     for e in eintraege:
         q, art = e[0], e[11]
+        if art in ART: aus[q] = ART[art]; continue
         for r in von.get(q, []):
             k = religion(r)
             if k: aus[q] = k; break
-        if q not in aus and art in ART: aus[q] = ART[art]
     (root/"punkte/religion.json").write_text(json.dumps(aus, separators=(",", ":")), encoding="utf-8")
     import collections
     print(len(aus), "von", len(eintraege), collections.Counter(aus.values()).most_common())

@@ -425,7 +425,7 @@ const katName=k=>KATS[k][L=='de'?0:2];
 const slug=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const sicher=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 // Name, Untertitel und Text eines Eintrags: eigene Ereignisse haben alles selbst, die von Wikidata kommen kompakt
-const OHNE=/^(Gemälde|Skulptur|Konzil|Eurovision)/, GEGRUENDET=/^(Nationalpark|Zoo|Botanischer|Bahnhof|U-Bahn|Tunnel|Turm|Hafen)/;
+const OHNE=/^(Gemälde|Skulptur|Konzil|Eurovision)/, GEGRUENDET=/^(Nationalpark|Zoo|Botanischer|Bahnhof|U-Bahn|Tunnel|Turm|Hafen|Früheres Reich)/;
 const feld=(d,k)=>d.kurz?(k=='name'?d[L]||d.de||d.en:k=='thema'?d.art[L=='de'?0:1]+(d.person?', '+t('geboren'):d.bau&&!OHNE.test(d.art[0])?', '+t('gegruendet'):''):d[L=='de'?'xde':'xen']):L=='de'?d[k]:d.en[k];
 const artikel=(d,l)=>d['w'+l]?String(d['w'+l]).replace(/_/g,' '):'';
 let kat='alle', art='', offen=null, gezeigt=[];

@@ -58,7 +58,7 @@ Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 ## Daten von Wikidata
 
-Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die App rund 63.000 Einträge von [Wikidata](https://www.wikidata.org) (CC0): Schlachten, Revolutionen, Naturkatastrophen, Expeditionen, Bauwerke, Städte, Erfindungsorte wie Universitäten und Sternwarten, Kirchen, Gemälde, Skulpturen, Raumflüge, Verträge, Attentate, Nationalparks, Bahnhöfe, Olympische Spiele und die Geburtsorte bekannter Menschen.
+Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die App rund 68.000 Einträge von [Wikidata](https://www.wikidata.org) (CC0): Schlachten, Kriege, frühere Reiche, Tempel, Bands, Revolutionen, Naturkatastrophen, Expeditionen, Bauwerke, Städte, Erfindungsorte wie Universitäten und Sternwarten, Kirchen, Gemälde, Skulpturen, Raumflüge, Verträge, Attentate, Nationalparks, Bahnhöfe, Olympische Spiele und die Geburtsorte bekannter Menschen.
 
 - `python3 wikidata.py` holt sie nach `punkte/<kategorie>.json`. Welche Arten geholt werden und wie bekannt ein Eintrag sein muss, steht oben im Skript.
 - `python3 zusatz.py` holt zu den Einträgen Todesjahr und Sterbeort, Nobelpreise, UNESCO-Welterbe und den Namen des Bildes bei Wikimedia Commons nach `punkte/zusatz.json`. Nach jedem Lauf von `wikidata.py` erneut aufrufen; Vorhandenes wird übernommen.

@@ -36,6 +36,9 @@ PERSON = [  # Jahr und Ort der Geburt
  ("freiheit","Q1476215",15,"Menschenrechtler","Human rights activist"), ("freiheit","Q3242115",15,"Revolutionär","Revolutionary"),
  ("macht","Q116",30,"Monarch","Monarch"), ("macht","Q47064",25,"Militär","Military officer"),
  ("macht","Q82955",60,"Politiker","Politician"), ("klang","Q36180",50,"Schriftsteller","Writer"), ("klang","Q177220",60,"Sänger","Singer"), ("klang","Q33999",70,"Schauspieler","Actor"),
+ ("wissen","Q201788",35,"Historiker","Historian"), ("wissen","Q81096",30,"Ingenieur","Engineer"), ("wissen","Q188094",35,"Ökonom","Economist"), ("wissen","Q212980",35,"Psychologe","Psychologist"), ("wissen","Q82594",20,"Informatiker","Computer scientist"),
+ ("kunst","Q33231",30,"Fotograf","Photographer"), ("freiheit","Q1930187",40,"Journalist","Journalist"),
+ ("sport","Q10841764",30,"Formel-1-Fahrer","Formula One driver"), ("sport","Q11338576",30,"Boxer","Boxer"), ("sport","Q2309784",35,"Radrennfahrer","Cyclist"), ("sport","Q10873124",30,"Schachspieler","Chess player"), ("sport","Q10843402",30,"Schwimmer","Swimmer"),
  ("sport","Q937857",60,"Fußballspieler","Footballer"), ("sport","Q11513337",30,"Leichtathlet","Athlete"), ("sport","Q10833314",40,"Tennisspieler","Tennis player"),
 ]
 
@@ -57,6 +60,9 @@ MEHR = [  # (Kategorie, Typ, Mindestzahl, deutsch, englisch, Abfrage)
  ("klang","Q276",15,"Eurovision Song Contest","Eurovision Song Contest",lambda typ, n: f"?s wdt:P179 wd:{typ}; wikibase:sitelinks ?n; wdt:P585|wdt:P580 ?d. FILTER(?n>={n}) ?s wdt:P276/wdt:P131?/wdt:P625 ?c"), ("klang","Q868557",12,"Musikfestival","Music festival",werk(zeit="wdt:P571|wdt:P580")), ("klang","Q220505",10,"Filmfestival","Film festival",werk()),
  ("klang","Q1060829",10,"Konzerthaus","Concert hall",offen_),
  ("wissen","Q194195",15,"Freizeitpark","Amusement park",offen_), ("wissen","Q31855",12,"Forschungsinstitut","Research institute",werk()),
+ ("macht","Q198",12,"Krieg","War",wann), ("macht","Q3024240",25,"Früheres Reich","Historical state",werk()),
+ ("glaube","Q5393308",5,"Buddhistischer Tempel","Buddhist temple",werk()), ("glaube","Q842402",5,"Hindutempel","Hindu temple",werk()), ("glaube","Q845945",5,"Shintō-Schrein","Shinto shrine",werk()), ("glaube","Q192375",2,"Gurdwara","Gurdwara",werk()),
+ ("klang","Q215380",35,"Band","Band",lambda typ, n: f"?s wdt:P31/wdt:P279* wd:{typ}; wikibase:sitelinks ?n; wdt:P571 ?d; wdt:P740/wdt:P625 ?c. FILTER(?n>={n})"),
  ("freiheit","Q131569",10,"Vertrag","Treaty",wann), ("freiheit","Q40231",25,"Wahl","Election",wann),
 ]
 
