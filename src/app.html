@@ -338,6 +338,21 @@ function auswahl(liste,max){
  g.forEach((a,i)=>aus.push(...a.slice(0,Math.ceil((max-aus.length)/(g.length-i)))));
  return aus;
 }
+// Welche der vielen Einträge gezeichnet werden: zuerst die aus dem gewählten Jahr, dann die nahen Jahre,
+// erst danach die bekanntesten aus dem übrigen Zeitfenster. Beim Hineinzoomen zählt zuerst die Gegend im Blick
+let auswahlAus=[], blick=null;
+const imBlick=()=>{const v=globe.pointOfView();return v.altitude<1.2?v:null};
+function punkteWahl(j){
+ const max=innerWidth<700?350:900, b=blick=imBlick(), rang=d=>(b&&grad(d.lat,d.lon,b.lat,b.lng)>b.altitude*30?3:0)+(d.jahr==j?0:Math.abs(d.jahr-j)<=10?1:2);
+ const stufen=[[],[],[],[],[],[]], aus=[];for(const d of auswahlAus)stufen[rang(d)].push(d);
+ for(const s of stufen)if(aus.length<max)aus.push(...auswahl(s,max-aus.length));
+ return gezeigt.concat(aus);
+}
+// Nach dem Schwenken oder Zoomen neu auswählen
+let schwenk;
+function umsehen(){clearTimeout(schwenk);schwenk=setTimeout(()=>{const v=imBlick();if(!v&&!blick)return;
+ if(v&&blick&&Math.abs(v.altitude-blick.altitude)<.05&&grad(v.lat,v.lng,blick.lat,blick.lng)<v.altitude*8)return;
+ globe.pointsData(punkteWahl(jahrVon(+$('zeit').value)||1))},300)}
 let zoom=1, zug=null;
 const zeitraum=f=>fmt(f.von)+(f.bis!=f.von?' – '+fmt(f.bis):'');
 // Abstand in Grad, auf kurze Entfernungen genau genug
@@ -371,7 +386,7 @@ const globe=new Globe($('globe')).globeImageUrl(BILD).backgroundColor('#060a13')
  .pointsTransitionDuration(0).pointResolution(8).pointLat('lat').pointLng('lon').pointColor(d=>KATS[d.kat][1]).pointAltitude(d=>d.kurz?.006:.014).pointRadius(radius)
  .pointLabel(d=>`<b>${sicher(feld(d,'name'))}</b><br>${fmt(d.jahr)} · ${sicher(feld(d,'thema'))}`);
 // Beim Hineinzoomen die Punkte verkleinern, damit sich dichte Gegenden auflösen
-globe.onZoom(({altitude})=>{const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;globe.pointRadius(d=>radius(d));male()}});
+globe.onZoom(({altitude})=>{umsehen();const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;globe.pointRadius(d=>radius(d));male()}});
 // Sobald das Erdbild steht, übernimmt die bemalte Fläche
 globe.onGlobeReady(async()=>{
  const m=globe.globeMaterial(), alt=m.map;
@@ -516,6 +531,7 @@ function zeige(d){
  stopp(); grenzen(d.jahr); offen=d; $('gruss').hidden=true; history.replaceState(null,'','#'+(d.kurz?d.q.toLowerCase():d.id||slug(d.name))); $('menue').hidden=true; $('ebenen').hidden=true; document.body.classList.remove('mitListe'); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
  document.querySelector('aside').style.setProperty('--f',KATS[d.kat][1]);$('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
  $('jahr').textContent=fmt(d.jahr);$('epoche').textContent=epoche(d.jahr);
+ if(!globe.pointsData().includes(d))globe.pointsData([...globe.pointsData(),d]);
  globe.ringsData([d]);fuelleFakten(d);wikipedia(d);verwandt(d);markiere();
  $('lernen').hidden=!d.lp;if(d.lp)$('lernen').href=`https://holgerbuick.github.io/colab-knowledge-graph/learning-app/${L=='de'?'de':'index'}.html#id=${d.lp}/${d.id}`;
  // Im Baukasten: das 20. Jahrhundert neben dem Radio von damals, die ältere Zeit neben der Lern-App
@@ -568,14 +584,15 @@ function neu(){
  let inKat=kat=='alle'?zeit:zeit.filter(d=>d.kat==kat);alleRel=inKat;if(rel)inKat=inKat.filter(d=>relVon(d)==rel);arten(inKat);
  const s=art?inKat.filter(passt):inKat;
  gezeigt=s.filter(d=>!d.kurz);
- const punkte=gezeigt.concat(auswahl(s.filter(d=>d.kurz),innerWidth<700?350:900));
+ auswahlAus=s.filter(d=>d.kurz);
+ const punkte=punkteWahl(j);
  if(!offen){$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}
  $('gebiet').hidden=!land;if(land){$('gebiet').textContent=`${land.name()} ×`;$('gebiet').title=t('aufheben')}
  $('anzahl').textContent=!geladen&&!daten.length?t('laedt'):(punkte.length<s.length?`${punkte.length.toLocaleString(L)} ${t('von')} `:'')+`${s.length.toLocaleString(L)} ${s.length==1?(L=='de'?'Eintrag':'entry'):L=='de'&&punkte.length>=s.length?'Einträge':t('ereignisse')}`;
  globe.pointsData(punkte);
  if(!offen)bildFertig=grenzen(j);
  // Liste: eigene Ereignisse und die bekanntesten Einträge, nach Jahr
- const top=punkte.filter(d=>d.kurz).sort((a,b)=>b.n-a.n).slice(0,120);
+ const top=punkte.filter(d=>d.kurz).sort((a,b)=>(b.jahr==j)-(a.jahr==j)||b.n-a.n).slice(0,120);
  reihe=gezeigt.concat(top).sort((a,b)=>a.jahr-b.jahr);
  const zuege=$('wege').checked&&!land&&!art&&(kat=='alle'||kat=='macht')&&!$('ebene').value.startsWith('rel')?feldzuege(j):[];
  $('inhalt').replaceChildren(...zuege.map(zugEintrag),...reihe.map(d=>eintrag(d,()=>{zeige(d);melde(d)})));if(offen)markiere();dichte();
