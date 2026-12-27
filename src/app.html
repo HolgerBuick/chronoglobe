@@ -588,7 +588,7 @@ function zeige(d){
  if(!f) v.innerHTML=`${d.kurz?'':`<p>${t('keinVideo')}</p>`}<p><a href="${suche}" target="_blank" rel="noopener">${t('ytSuchen')}</a></p>`;
  else{const url=`https://www.youtube.com/watch?v=${f.id}`, link=`<a href="${url}" target="_blank" rel="noopener">${t('oeffnen')}</a>`;
   v.innerHTML=location.protocol=='file:'?`<a href="${url}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${f.id}/hqdefault.jpg" alt="${t('ansehen')}" style="width:100%;border-radius:10px"></a><p>${link}</p>`
-  :`<iframe src="https://www.youtube-nocookie.com/embed/${f.id}?enablejsapi=1${imKino()?'&autoplay=1&playsinline=1':''}" title="${sicher(feld(d,'name'))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
+  :`<iframe src="https://www.youtube-nocookie.com/embed/${f.id}?enablejsapi=1${imKino()&&(!DRIN||$('folge').getAttribute('aria-pressed')=='true')?'&autoplay=1&playsinline=1':''}" title="${sicher(feld(d,'name'))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>${link}</p>`;}
  $('video').classList.toggle('ohne',!f);$('mitte').style.removeProperty('--poster');const i=$('bild');if(!i.hidden&&i.naturalWidth)$('mitte').style.setProperty('--poster',`url("${i.src}")`);
  const rahmen=v.querySelector('iframe');if(rahmen)rahmen.onload=()=>rahmen.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','https://www.youtube-nocookie.com');
  const a=document.querySelector('aside');a.hidden=false;ganz(false);a.scrollTop=0;ruecke();if(imKino())programm();
