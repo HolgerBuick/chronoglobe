@@ -923,12 +923,14 @@ function verwandt(d){
  for(const [k,l] of [['ursachen',mitId(d.ursachen)],['folgen',mitId(d.folgen)],['zurzeit',beste(x=>!x.person&&Math.abs(x.jahr-d.jahr)<=spanne&&!nah(x,d,1))],['nahe',beste(x=>nah(x,d,.7))]]){
   if(!l.length)continue;const h=document.createElement('h3');h.textContent=t(k);const g=document.createElement('div');g.className='karten';g.append(...l.map(kachel));$('mehrDazu').append(h,g)}
 }
+// Kein Bild zeigen, auch nicht das noch ladende des vorigen Eintrags
+function bildWeg(){const i=$('bild');i.onload=i.onerror=null;i.hidden=true}
 // Einleitung und Bild direkt von Wikipedia
 async function wikipedia(d){
  const sp=artikel(d,L)?L:L=='de'?'en':'de', titel=artikel(d,sp);
  $('auszug').textContent='';$('cc').textContent='';
  const datei=plus(d).b, gross=u=>{const i=$('bild');i.onload=()=>{i.hidden=false};i.onerror=()=>{i.hidden=true;fehlt=true;const e=ersatz;ersatz='';if(e&&offen===d)gross(e)};if(i.src!==u){i.hidden=true;i.src=u}else if(i.naturalWidth)i.hidden=false};let ersatz='',fehlt=!datei;
- if(datei){gross(commons(datei,960));$('cc').innerHTML=`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(datei)}" target="_blank" rel="noopener">${t('bildVon')}</a>`}else $('bild').hidden=true;
+ if(datei){gross(commons(datei,960));$('cc').innerHTML=`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(datei)}" target="_blank" rel="noopener">${t('bildVon')}</a>`}else bildWeg();
  if(!titel)return;
  const url=`https://${sp}.wikipedia.org/wiki/${encodeURIComponent(titel.replace(/ /g,'_'))}`;
  $('cc').innerHTML=(datei?$('cc').innerHTML+' · ':'')+`<a href="${url}" target="_blank" rel="noopener">${t('wiki')}</a>`;
@@ -949,7 +951,7 @@ function zeigeZug(f){
  const a=document.querySelector('aside');a.style.setProperty('--f',f.farbe);a.classList.add('zug');
  $('titel').textContent=f[L];$('info').innerHTML=[zeitraum(f),t(f.r?'ausbreitung':'feldzug'),f.r&&relName(f.r)].filter(Boolean).map(x=>`<span>${sicher(x)}</span>`).join('');
  for(const i of ['text','quelle','fakten','auszug','cc'])$(i).textContent='';
- $('bild').hidden=true;$('lernen').hidden=true;
+ bildWeg();$('lernen').hidden=true;
  const q=encodeURIComponent(f[L]);
  $('video').innerHTML=`<p><a href="https://www.youtube.com/results?search_query=${q}${L=='de'?'+Doku':'+documentary'}" target="_blank" rel="noopener">${t('ytSuchen')}</a> · <a href="https://${L}.wikipedia.org/w/index.php?search=${q}" target="_blank" rel="noopener">${t('wikiSuchen')}</a></p>`;
  $('mehrDazu').replaceChildren();
