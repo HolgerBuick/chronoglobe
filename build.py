@@ -40,6 +40,7 @@ lib = (nm/"globe.gl/dist/globe.gl.min.js").read_text().replace("</script", "<\\/
 html = (root/"src/app.html").read_text(encoding="utf-8")
 for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", (root/"src/reiche_de.json").read_text(encoding="utf-8")), ("/*RELIGIONEN*/", (root/"src/religionen.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*BILD*/", bild), ("/*LIB*/", lib)):
     html = html.replace(k, v, 1)
+html = html.replace('<script src="menue.js"></script>', "<script>" + (root/"menue.js").read_text(encoding="utf-8") + "</script>", 1)
 html = html.replace('<script src="aussehen.js"></script>', "<script>" + (root/"aussehen.js").read_text(encoding="utf-8") + "</script>", 1)
 (root/"index.html").write_text(html, encoding="utf-8")
 print(len(daten), "Ereignisse,", sum(bool(d["video"]) for d in daten), "mit Video,", sum(bool(d["en"].get("video")) for d in daten), "mit englischem Video")
