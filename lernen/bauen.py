@@ -93,7 +93,7 @@ def fuer_globus(daten):
         for e in ereignisse:
             d = nach_name.get(e["de"]["name"])
             if not d:
-                d = dict(name=e["de"]["name"], kat=e["kat"], thema=t[e["thema"]]["de"]["name"], text=e["de"]["text"], video="", en=dict(name=e["en"]["name"], thema=t[e["thema"]]["en"]["name"], text=e["en"]["text"]))
+                d = dict(name=e["de"]["name"], kat=e["kat"], thema=t[e["thema"]]["de"]["name"], text=e["de"]["text"], en=dict(name=e["en"]["name"], thema=t[e["thema"]]["en"]["name"], text=e["en"]["text"]))
                 daten.append(d)
             elif d["jahr"] != e["jahr"]: sys.exit(f"{e['id']}: Jahr anders als in src/ereignisse.csv")
             d.update(jahr=e["jahr"], lat=e["lat"], lon=e["lon"], id=e["id"], lp=name); d["en"]["name"] = e["en"]["name"]

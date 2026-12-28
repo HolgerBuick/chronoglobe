@@ -1,6 +1,6 @@
 # ChronoGlobe
 
-Globus mit Zeitleiste: Ereignisse der Weltgeschichte in elf Kategorien, mit passendem YouTube-Video.
+Globus mit Zeitleiste: Ereignisse der Weltgeschichte in elf Kategorien, mit Bild und Text. Videos dazu zeigt der [Fernseher](https://github.com/HolgerBuick/fernseher).
 Installierbar als App, als Datei herunterladbar, jedes Ereignis hat einen eigenen Link.
 
 Live: https://holgerbuick.github.io/chronoglobe/
@@ -8,8 +8,7 @@ Live: https://holgerbuick.github.io/chronoglobe/
 ## Aufbau
 
 - `index.html` – die fertige Seite (wird erzeugt, nicht von Hand ändern)
-- `src/ereignisse.csv` – Jahr, Name, Koordinaten, Kategorie, Thema, Text, Video-ID
-- `src/videos.json` – Titel (und Kanal, falls bekannt) je Video
+- `src/ereignisse.csv` – Jahr, Name, Koordinaten, Kategorie, Thema, Text
 - `src/app.html` – Oberfläche
 - `manifest.webmanifest`, `sw.js`, `icon*` – für die Installation
 
@@ -18,15 +17,7 @@ Live: https://holgerbuick.github.io/chronoglobe/
     npm ci
     python3 build.py
 
-## Neue Videos suchen
-
-`suche.py` schreibt Kandidaten nach `kandidaten.json`. Dafür braucht es einen Schlüssel
-für die YouTube Data API v3 in der Umgebungsvariable `YT_KEY`. Schlüssel nie einchecken.
-
 ## Hinweise
-
-Die Videos sind nach Titel und Kanal bzw. Suchtreffer ausgewählt und nicht inhaltlich geprüft.
-Sie gehören ihren jeweiligen Urhebern.
 
 Verwendet: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), Erdtextur aus
 [three-globe](https://github.com/vasturiano/three-globe), Ländergrenzen aus
@@ -58,7 +49,7 @@ Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 ## Daten von Wikidata
 
-Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die App rund 68.000 Einträge von [Wikidata](https://www.wikidata.org) (CC0): Schlachten, Kriege, frühere Reiche, Tempel, Bands, Revolutionen, Naturkatastrophen, Expeditionen, Bauwerke, Städte, Erfindungsorte wie Universitäten und Sternwarten, Kirchen, Gemälde, Skulpturen, Raumflüge, Verträge, Attentate, Nationalparks, Bahnhöfe, Olympische Spiele und die Geburtsorte bekannter Menschen.
+Neben den ausgewählten Ereignissen (in der App mit ★) zeigt die App rund 68.000 Einträge von [Wikidata](https://www.wikidata.org) (CC0): Schlachten, Kriege, frühere Reiche, Tempel, Bands, Revolutionen, Naturkatastrophen, Expeditionen, Bauwerke, Städte, Erfindungsorte wie Universitäten und Sternwarten, Kirchen, Gemälde, Skulpturen, Raumflüge, Verträge, Attentate, Nationalparks, Bahnhöfe, Olympische Spiele und die Geburtsorte bekannter Menschen.
 
 - `python3 wikidata.py` holt sie nach `punkte/<kategorie>.json`. Welche Arten geholt werden und wie bekannt ein Eintrag sein muss, steht oben im Skript.
 - `python3 zusatz.py` holt zu den Einträgen Todesjahr und Sterbeort, Nobelpreise, UNESCO-Welterbe und den Namen des Bildes bei Wikimedia Commons nach `punkte/zusatz.json`. Nach jedem Lauf von `wikidata.py` erneut aufrufen; Vorhandenes wird übernommen.
@@ -68,8 +59,9 @@ Neben den ausgewählten Ereignissen (mit Video, in der App mit ★) zeigt die Ap
 - Beim Anklicken kommt die Einleitung direkt von Wikipedia und das Bild von Wikimedia Commons (sonst von Wikipedia). Die Bilder haben jeweils eigene Lizenzen; die App verlinkt die Seite mit Urheber und Lizenz.
 - Die Daten sind nicht geprüft: Jahre und Orte können bei Wikidata falsch oder nur ungefähr sein.
 
-## Videos zu den Wikidata-Einträgen
-`python3 videos.py` liest die Uploadlisten bekannter Doku-Kanäle über die YouTube Data API (1 Einheit je 50 Videos) und ordnet Titel den Einträgen zu. Ergebnis: `punkte/videos.json`. Die Zuordnung ist automatisch, einzelne Treffer können danebenliegen. Von Hand gewählte englische Videos der ausgewählten Ereignisse stehen in `src/videos_en.json`, deutsche für die Ereignisse der Lernpakete in `src/videos_de.json`.
+## Videos und Kennungen
+Hier stehen keine Videos. Sie liegen im Fernseher (`videos.json`, `videos_gefunden.json`), je Eintrag unter seiner Kennung: `paket/id` bei Ereignissen der Lernpakete, sonst `chronoglobe/` und das, was in der Adresse hinter `#` steht (`chronoglobe/pyramiden-von-gizeh`, `chronoglobe/q19024`).
+ChronoGlobe meldet jeden angetippten Eintrag unter dieser Kennung an den Baukasten; der Fernseher zeigt dann das Video dazu. Bei Ereignissen aus `src/ereignisse.csv` entsteht sie aus dem deutschen Namen: Wer ihn ändert, zieht die Kennung im Fernseher nach.
 
 ## Naturgewalten und Konflikte
 
