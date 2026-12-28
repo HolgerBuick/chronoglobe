@@ -89,7 +89,7 @@
    "name": "Die Pest erreicht Europa",
    "parent": "thema-seuchen",
    "etymology": "",
-   "function": "Handelsschiffe vom Schwarzen Meer bringen die Seuche in den Hafen. In wenigen Jahren stirbt etwa ein Drittel der Menschen in Europa.",
+   "function": "Handelsschiffe vom Schwarzen Meer bringen die Seuche in den Hafen. In wenigen Jahren stirbt etwa ein Drittel der Menschen in Europa. Bei der Beulenpest schwellen die Lymphknoten zu Beulen an, von denen die Krankheit ihren Namen hat.",
    "year": 1347,
    "place": "Messina, Sizilien",
    "geo": [
@@ -243,7 +243,7 @@
    "name": "Vasco da Gama erreicht Indien",
    "parent": "thema-entdecken",
    "etymology": "",
-   "function": "Zum ersten Mal kommt ein Schiff aus Europa auf dem Seeweg an die Küste der Gewürze. Portugal kann nun ohne Zwischenhändler einkaufen.",
+   "function": "Zum ersten Mal kommt ein Schiff aus Europa auf dem Seeweg an die Küste der Gewürze. Portugal kann nun ohne Zwischenhändler einkaufen. Auf der langen Fahrt fehlt frische Nahrung, viele Seeleute erkranken an Skorbut.",
    "year": 1498,
    "place": "Kozhikode (Calicut), Indien",
    "geo": [

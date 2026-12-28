@@ -34,8 +34,8 @@ de Freiheit & Rechte | Aufstände, Verfassungen und Erklärungen gegen die Macht
 en Freedom & Rights | Uprisings, constitutions and declarations against the power of rulers.
 
 1347 pest | 38.19 15.55 | seuchen
-de Die Pest erreicht Europa | Messina, Sizilien | Schwarzer Tod | Handelsschiffe vom Schwarzen Meer bringen die Seuche in den Hafen. In wenigen Jahren stirbt etwa ein Drittel der Menschen in Europa.
-en The Black Death Reaches Europe | Messina, Sicily | Black Death | Trading ships from the Black Sea carry the disease into the harbour. Within a few years about a third of the people in Europe die.
+de Die Pest erreicht Europa | Messina, Sizilien | Schwarzer Tod | Handelsschiffe vom Schwarzen Meer bringen die Seuche in den Hafen. In wenigen Jahren stirbt etwa ein Drittel der Menschen in Europa. Bei der Beulenpest schwellen die Lymphknoten zu Beulen an, von denen die Krankheit ihren Namen hat.
+en The Black Death Reaches Europe | Messina, Sicily | Black Death | Trading ships from the Black Sea carry the disease into the harbour. Within a few years about a third of the people in Europe die. In bubonic plague the lymph nodes swell into the buboes that give the disease its name.
 
 1381 bauernaufstand | 51.51 -0.08 | freiheit | Q498871
 de Bauernaufstand in England | London, England | Bauernaufstand von 1381 in England | Wat Tyler führt Bauern und Handwerker in die Hauptstadt. Sie verlangen das Ende der Leibeigenschaft und einer neuen Kopfsteuer; der junge König lässt den Aufstand niederschlagen.
@@ -78,8 +78,8 @@ de Kolumbus erreicht Amerika | Bahamas | Christoph Kolumbus | Er sucht im Auftra
 en Columbus Reaches the Americas | Bahamas | Christopher Columbus | Sailing for Spain, he looks for a western route to Asia and lands on an island in the Caribbean. For Europe this opens contact with a new continent, for its peoples it is a catastrophe.
 
 1498 gama | 11.25 75.77 | entdecken
-de Vasco da Gama erreicht Indien | Kozhikode (Calicut), Indien | Vasco da Gama | Zum ersten Mal kommt ein Schiff aus Europa auf dem Seeweg an die Küste der Gewürze. Portugal kann nun ohne Zwischenhändler einkaufen.
-en Vasco da Gama Reaches India | Kozhikode (Calicut), India | Vasco da Gama | For the first time a ship from Europe arrives by sea at the coast of spices. Portugal can now buy without middlemen.
+de Vasco da Gama erreicht Indien | Kozhikode (Calicut), Indien | Vasco da Gama | Zum ersten Mal kommt ein Schiff aus Europa auf dem Seeweg an die Küste der Gewürze. Portugal kann nun ohne Zwischenhändler einkaufen. Auf der langen Fahrt fehlt frische Nahrung, viele Seeleute erkranken an Skorbut.
+en Vasco da Gama Reaches India | Kozhikode (Calicut), India | Vasco da Gama | For the first time a ship from Europe arrives by sea at the coast of spices. Portugal can now buy without middlemen. On the long voyage there is no fresh food, and many sailors fall ill with scurvy.
 
 1503 mona-lisa | 43.77 11.26 | kunst
 de Leonardos Mona Lisa | Florenz, Italien | Mona Lisa | Leonardo da Vinci beginnt das Bild einer Kaufmannsfrau. Mit weichen Übergängen von Licht und Schatten wirkt ihr Lächeln lebendig.

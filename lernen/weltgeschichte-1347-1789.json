@@ -81,7 +81,7 @@
    "name": "The Black Death Reaches Europe",
    "parent": "thema-seuchen",
    "etymology": "",
-   "function": "Trading ships from the Black Sea carry the disease into the harbour. Within a few years about a third of the people in Europe die.",
+   "function": "Trading ships from the Black Sea carry the disease into the harbour. Within a few years about a third of the people in Europe die. In bubonic plague the lymph nodes swell into the buboes that give the disease its name.",
    "year": 1347,
    "place": "Messina, Sicily",
    "geo": [
@@ -224,7 +224,7 @@
    "name": "Vasco da Gama Reaches India",
    "parent": "thema-entdecken",
    "etymology": "",
-   "function": "For the first time a ship from Europe arrives by sea at the coast of spices. Portugal can now buy without middlemen.",
+   "function": "For the first time a ship from Europe arrives by sea at the coast of spices. Portugal can now buy without middlemen. On the long voyage there is no fresh food, and many sailors fall ill with scurvy.",
    "year": 1498,
    "place": "Kozhikode (Calicut), India",
    "geo": [
