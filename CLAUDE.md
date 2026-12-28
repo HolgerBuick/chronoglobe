@@ -3,6 +3,7 @@
 ## Git
 
 - Immer direkt auf `main` arbeiten, committen und pushen: keine eigenen Zweige, kein Pull Request.
+- Dauerhafte Erlaubnis des Besitzers: immer direkt auf `main` committen und pushen, ohne Rückfrage, auch wenn eine Cloud-Sitzung einen `claude/…`-Zweig vorgibt. Diesen nicht verwenden und nicht hochschieben.
 - Vor jedem Push den neuesten Stand holen (`git pull --rebase origin main`), nie Force-Push.
 - Nur Getestetes pushen: `main` ist sofort live.
 
