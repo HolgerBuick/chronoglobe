@@ -1,6 +1,7 @@
 """Baut index.html. Aufruf: npm ci && python3 build.py"""
 import base64, json, pathlib, re, subprocess, sys, unicodedata
-root = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(root/"lernen")); import bauen; nm = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else root/"node_modules").resolve()
+import regal
+root = pathlib.Path(__file__).resolve().parent; nm = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else root/"node_modules").resolve()
 daten = []
 lines = (root/"src/ereignisse.csv").read_text(encoding="utf-8").strip().split("\n")[1:]
 for l in lines:
@@ -15,8 +16,8 @@ for d in daten:
     e = wd.get(ids.get(d["name"]))
     if e:
         d.update({k: e[k] for k in ("q", "b", "t", "wde", "wen") if k in e})
-# Ereignisse der Lernpakete (lernen/*.txt); die Dateien für die Lern-App entstehen gleich mit
-bauen.main(); bauen.fuer_globus(daten)
+# Ereignisse aus dem gemeinsamen Regal
+regal.eintragen(daten)
 # Jedes Ereignis hat eine feste Kennung: Unter ihr steht es in der Adresse, und unter ihr kennen es Baukasten und Fernseher
 def kennung(n):
     n = n.lower()
