@@ -664,14 +664,29 @@ function springe(d){if(land&&!land.drin(d))land=null;sucheZeigen(false);$('zeit'
 function sucheZeigen(an){document.querySelector('header').classList.toggle('sucht',an);$('sucheAuf').setAttribute('aria-expanded',an);if(an)$('frage').focus();else{$('frage').blur();$('treffer').hidden=true}}
 $('sucheAuf').onclick=()=>sucheZeigen(!document.querySelector('header').classList.contains('sucht'));
 addEventListener('pointerdown',e=>{if(!e.target.closest('#suche,#sucheAuf')&&document.querySelector('header').classList.contains('sucht'))sucheZeigen(false)});
-const finde=(q,wieviele)=>DATEN.concat(daten).filter(d=>slug(feld(d,'name')).includes(q)).sort((x,y)=>(y.n||1000)-(x.n||1000)).slice(0,wieviele);
-// Im Baukasten gibt es nur dessen Suchfeld, es fragt hier mit (menue.js)
-window.hbSuche=text=>{const q=slug(text);return q.length<2?[]:finde(q,20).map(d=>({name:feld(d,'name'),text:fmt(d.jahr),id:kennung(d),tu:()=>{springe(d);melde(d)}}))};
-$('frage').oninput=()=>{
- const q=slug($('frage').value);$('treffer').hidden=q.length<2;if(q.length<2)return;
- const a=finde(q,30);
- $('treffer').replaceChildren(...a.map(d=>eintrag(d,()=>{springe(d);melde(d)})));if(!a.length)$('treffer').textContent=t('nichts');
+// Unter welchen Namen etwas zu finden ist, der angezeigte zuerst; die anderen stehen in den Büchern (regal.py)
+const namen=d=>{const n=d.kurz?[d.de,d.en]:[d.name,d.en.name];if(L!='de')n.reverse();return [...new Set([...n,...d.auch||[],...!d.kurz&&d.en.auch||[]])]};
+let worte=new WeakMap();
+const wortVon=d=>{let w=worte.get(d);if(!w)worte.set(d,w=namen(d).filter(Boolean).map(hbWort));return w};
+// Das Beste zuerst (menue.js), die eigenen Ereignisse eine Stufe vor den Einträgen aus Wikidata, dann nach Bekanntheit. Im Baukasten kommt genau dasselbe heraus.
+function finde(text,wieviele){
+ const q=hbWort(text);if(q.p.length<2)return [];const a=[];
+ for(const d of DATEN.concat(daten)){const b=hbBester(wortVon(d),q);if(b)a.push({d,guete:b.guete+(d.kurz&&b.guete>=1?1:0),auch:b.nr?namen(d).filter(Boolean)[b.nr]:undefined})}
+ a.sort((x,y)=>x.guete-y.guete||(y.d.n||1000)-(x.d.n||1000));
+ // Dasselbe Ereignis gibt es auch in Wikidata: Gleicher Name im selben Jahr steht nur einmal da
+ const schon=new Set(),aus=[];for(const x of a){const k=feld(x.d,'name').toLowerCase()+'|'+x.d.jahr;if(schon.has(k))continue;schon.add(k);aus.push(x);if(aus.length>=wieviele)break}
+ return aus;
+}
+// Im Baukasten gibt es nur dessen Suchfeld, es fragt hier mit (menue.js). Dort kommen die Einträge aus Wikidata erst mit der ersten Suche
+window.hbSuche=text=>{const l=finde(text,20).map(({d,guete,auch})=>({name:feld(d,'name'),text:fmt(d.jahr),id:kennung(d),guete,auch,tu:()=>{springe(d);melde(d)}}));
+ if(text.trim().length>1){ladeJetzt();l.laedt=!geladenIst}return l};
+window.hbSuche.alles=true;
+const suche=()=>{
+ const text=$('frage').value;$('treffer').hidden=hbWort(text).p.length<2;if($('treffer').hidden)return;
+ const a=finde(text,20);
+ $('treffer').replaceChildren(...a.map(({d})=>eintrag(d,()=>{springe(d);melde(d)})));if(!a.length)$('treffer').textContent=t(geladenIst?'nichts':'laedt');
 };
+$('frage').oninput=suche;laedt.then(()=>{if(!$('treffer').hidden&&$('frage').value)suche()});
 // Alle festen Beschriftungen in der gewählten Sprache
 function beschrifte(){
  document.documentElement.lang=L; $('sprache').textContent=L=='de'?'🌍 App in English':'🌍 App auf Deutsch'; $('sprache').title=L=='de'?'Switch to English':'Auf Deutsch umschalten';
@@ -684,7 +699,7 @@ function beschrifte(){
  for(const s of $('skala').children)s.textContent=fmt(+s.dataset.jahr);
  for(const b of $('kats').children)b.children[1].textContent=b.dataset.kat=='alle'?(L=='de'?'Alles':'All'):katName(b.dataset.kat);
 }
-$('sprache').onclick=()=>{L=L=='de'?'en':'de';try{localStorage.setItem('sprache',L)}catch{}
+$('sprache').onclick=()=>{L=L=='de'?'en':'de';worte=new WeakMap();try{localStorage.setItem('sprache',L)}catch{}
  const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);
  const d=offen,z=zug;beschrifte();karte=null;neu();if(d)zeige(d);else{grenzen(jahrVon(+$('zeit').value));if(z)zeigeZug(z)}};
 $('zeit').value=Math.round(reglerVon(1700));beschrifte();masse();ruecke();neu();laedt.then(()=>{neu();masse();ruecke()});

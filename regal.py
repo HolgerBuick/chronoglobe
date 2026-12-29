@@ -26,6 +26,8 @@ def eintragen(daten):
                 daten.append(d)
             elif d["jahr"] != n["year"]: sys.exit(f"{lp}/{i}: Jahr anders als in src/ereignisse.csv")
             d.update(jahr=n["year"], lat=n["geo"][0], lon=n["geo"][1], id=i, lp=lp); d["en"]["name"] = e["name"]
+            for ziel, x in ((d, n), (d["en"], e)):   # die anderen Namen, für die Suche („Mauerfall“)
+                if x.get("synonyms"): ziel["auch"] = x["synonyms"]
             if n.get("q"): d.setdefault("q", n["q"])
             for l, x in (("de", n), ("en", e)): d.setdefault("w" + l, x.get("wiki"))
             for feld, a, b in (("ursachen", "to", "from"), ("folgen", "from", "to")):

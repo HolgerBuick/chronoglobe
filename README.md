@@ -55,7 +55,7 @@ Neben den ausgewählten Ereignissen (in der App mit ★) zeigt die App rund 68.0
 - `python3 zusatz.py` holt zu den Einträgen Todesjahr und Sterbeort, Nobelpreise, UNESCO-Welterbe und den Namen des Bildes bei Wikimedia Commons nach `punkte/zusatz.json`. Nach jedem Lauf von `wikidata.py` erneut aufrufen; Vorhandenes wird übernommen.
 - `abfrage.py` ist die gemeinsame Abfrage an Wikidata.
 - `python3 schlachten.py` holt Beteiligte und Opferzahlen der Schlachten.
-- Auf dem Globus erscheinen die bekanntesten Einträge des gewählten Zeitraums, gerecht auf die Kategorien verteilt. Die Suche findet alle.
+- Auf dem Globus erscheinen die bekanntesten Einträge des gewählten Zeitraums, gerecht auf die Kategorien verteilt. Die Suche findet alle, auch unter anderen Namen („Mauerfall“). Diese Namen stehen nur in den Büchern (`synonyms.txt` in `colab-knowledge-graph/buecher`), `regal.py` bringt sie beim Bauen mit: Nach einer Änderung dort hier neu bauen.
 - Beim Anklicken kommt die Einleitung direkt von Wikipedia und das Bild von Wikimedia Commons (sonst von Wikipedia). Die Bilder haben jeweils eigene Lizenzen; die App verlinkt die Seite mit Urheber und Lizenz.
 - Die Daten sind nicht geprüft: Jahre und Orte können bei Wikidata falsch oder nur ungefähr sein.
 
