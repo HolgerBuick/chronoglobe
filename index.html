@@ -332,9 +332,9 @@ aside{top:auto;bottom:calc(var(--fuss,200px) + 4px);right:8px;width:calc(100vw -
 footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wrap:wrap;justify-content:space-between}#leiste{order:-1;flex:0 0 100%;padding:0}#zurueck,#vor{min-width:40px;padding:7px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#play,#ebenenAuf{padding-inline:9px}#dichte{height:22px}#fenster{flex:1;min-width:0;padding-inline:8px}}
 @media(max-width:400px){#ebenenAuf span{display:none}#ebenenAuf{min-width:42px}}
 /* In einer anderen Seite: Einrichten, Begrüßung und der Weg zur Lern-App fallen weg; ist wenig Höhe da, bleiben Globus, Zeitleiste und eine Zeile zum Ereignis */
-#mehrInfo,#auszugKurz{display:none}aside.zug :is(#davor,#danach,#teilenEreignis){display:none}.drin :is(#appAuf,#menue,#gruss,#lernen,#kasten){display:none!important}
-@media(max-height:480px){.drin :is(header>*:not(#marke),#klima,#stand,#legende,#liste,#kats,#katsAlle,#arten,#ebenen,#ebenenAuf,#fenster,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
-.drin header{top:6px;left:10px;display:block}.drin h1{display:none}.drin #jahr{font-size:26px}.drin #epoche{font-size:12px}
+#mehrInfo,#auszugKurz{display:none}aside.zug :is(#davor,#danach,#teilenEreignis){display:none}.drin :is(#gruss,#lernen,#kasten){display:none!important}
+@media(max-height:480px){.drin :is(header>*:not(#marke,nav),nav>*:not(#appAuf),#klima,#stand,#legende,#liste,#kats,#katsAlle,#arten,#ebenen,#ebenenAuf,#fenster,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
+.drin header{top:6px;left:10px;right:6px;display:flex;justify-content:space-between;align-items:flex-start}.drin h1{display:none}.drin #jahr{font-size:26px}.drin #epoche{font-size:12px}
 .drin footer{left:6px;right:6px;bottom:6px;padding:4px 8px}.drin .z{flex-wrap:nowrap}.drin #leiste{order:0;flex:1}.drin #play{min-height:34px;padding:4px 10px;font-size:0}.drin #play::first-letter{font-size:15px}
 .drin.offen footer,.drin:has(aside.ganz) header{display:none}.drin aside{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-height:calc(100% - 12px);padding:0 12px 8px}
 .drin #mehrInfo{display:block}.drin #zu{margin-left:0}.drin .kopf{float:right;position:relative;margin:6px -4px 0 8px;padding:0;background:none}
