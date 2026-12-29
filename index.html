@@ -34,6 +34,8 @@
 // oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
 // Zurück-Taste: 1. schließt das zuletzt Geöffnete (Fenster wie oben; alles andere mit data-hb-zurueck="Wähler des Knopfs, der es schließt"),
 // 2. geht durch die Ansichten rückwärts (history.pushState, das macht die App selbst), 3. verlässt die installierte App erst beim zweiten Mal.
+// Suche: Im Baukasten gibt es nur ein Suchfeld, das oben. Das der App (Klasse hb-suche) ist dort weg. Damit nichts verloren geht, fragt der Baukasten sie mit:
+// window.hbSuche = text => [{ name, text, id, tu }] (auch als Promise), `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn wie nach dem Antippen.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
 // Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
 (() => {
@@ -55,7 +57,7 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
   const drin = window.parent !== window;
   const LEISTE = `.hb-name{box-sizing:border-box!important;height:44px!important;margin:0!important;padding:0!important;font:700 16px/44px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;white-space:nowrap!important;flex:none!important}
 .hb-name *{color:inherit!important;font:inherit!important}
-.hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name{display:none!important}' : '');
+.hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name,.hb-suche{display:none!important}' : '');
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const FENSTER = `@media (max-width:700px){dialog:modal,.hb-blatt{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:88dvh!important;border-radius:18px 18px 0 0!important;overflow:auto!important;transform:none!important;overscroll-behavior:contain}.hb-blatt{z-index:40!important}}
@@ -108,6 +110,17 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
     const d = e.target; if (d !== unten || !(d instanceof window.HTMLDialogElement) || !d.open || d.querySelector('textarea')) return;
     const r = d.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
     if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close();
+  });
+  // Der Baukasten sucht hier mit. Nur Seiten derselben Adresse dürfen fragen: Die Funde können Eigenes enthalten.
+  const funde = new Map(); let fund = 0;
+  if (drin) addEventListener('message', async e => {
+    const { jsonrpc, id, method, params } = e.data ?? {}; if (jsonrpc !== '2.0' || e.source !== window.parent || e.origin !== location.origin) return;
+    if (method === 'oeffne') funde.get(params?.nr)?.();
+    if (method !== 'suche' || id == null) return;
+    let l = []; try { l = await window.hbSuche?.(String(params?.text ?? '')) ?? []; } catch (f) { console.error(f); }
+    const treffer = l.slice(0, params?.anzahl || 20).map(({ name, text, id, tu }) => { funde.set(++fund, tu); return { nr: fund, name, text, id }; });
+    for (const nr of funde.keys()) { if (funde.size <= 200) break; funde.delete(nr); }
+    window.parent.postMessage({ jsonrpc: '2.0', id, result: { treffer } }, e.origin);
   });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
@@ -222,7 +235,7 @@ footer{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-
 @media(max-width:1000px){header{grid-template-columns:1fr auto}#suche{grid-column:1/3;grid-row:2;justify-self:stretch;width:auto}#marke{grid-row:1}nav{grid-row:1;grid-column:2}#liste{top:210px}}
 @media(max-width:700px){#listeZu{display:block;float:right;margin:-5px -6px 0 8px;min-width:40px;font-size:20px;line-height:1}#listeAuf{display:inline-block}#liste{display:none;left:8px;right:8px;width:auto;top:146px;z-index:7}body.mitListe #liste{display:block}body.mitListe #legende{display:none}
 header{left:10px;right:10px;gap:6px}#jahr{font-size:32px}h1{font-size:11px}.breit{display:none}#klima{display:none}#legende{position:absolute;top:148px;left:0;padding:6px 8px;background:var(--glas);border-radius:8px}.offen #suche,.offen #legende,.offen #gruss{display:none}
-aside{top:auto;bottom:calc(var(--fuss,200px) + 4px);right:8px;width:calc(100vw - 16px);max-height:56dvh}#bild{height:200px}.kachel{height:92px}
+aside{top:auto;bottom:calc(var(--fuss,200px) + 4px);right:8px;width:calc(100vw - 16px);max-height:min(56dvh,calc(100% - var(--fuss,200px) - 88px))}#bild{height:200px}.kachel{height:92px}
 footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wrap:wrap;justify-content:space-between}#leiste{order:-1;flex:0 0 100%;padding:0}#zurueck,#vor{min-width:40px;padding:7px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#play,#ebenenAuf{padding-inline:9px}#dichte{height:22px}#fenster{flex:1;min-width:0;padding-inline:8px}}
 @media(max-width:400px){#ebenenAuf span{display:none}#ebenenAuf{min-width:42px}}
 /* In einer anderen Seite: Einrichten, Begrüßung und der Weg zur Lern-App fallen weg; ist wenig Höhe da, bleiben Globus, Zeitleiste und eine Zeile zum Ereignis */
@@ -255,8 +268,8 @@ html[data-theme=light] :is(#kats button[aria-pressed=true],#vChr[aria-pressed=tr
 <div id="tipp" hidden></div>
 <header>
 <div id="marke"><h1 class="hb-name">ChronoGlobe</h1><button id="jahr" aria-haspopup="true" aria-expanded="false"></button><div id="epoche"></div><div id="stand"></div><div id="klima"></div><div id="legende" hidden><b></b><i></i><span></span><span></span><div id="relFarben"></div></div></div>
-<div id="suche" data-hb-zurueck="#sucheAuf"><input type="search" id="frage" autocomplete="off"><div id="treffer" class="glas" hidden></div></div>
-<nav><button id="sucheAuf" aria-expanded="false">🔍</button><button id="zufall">🎲 <span class="breit" data-t="zufall"></span></button><button id="listeAuf" aria-expanded="false">📋</button><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=globus"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path fill="#ffc93c" d="M142 116h78v38h72v-38h78v38h36v116H106V154h36z"/><path fill="#fff" d="M106 270h150v116H106z"/><path fill="#c8302b" d="M256 270h150v116H256z"/></svg></a><button class="hb-rund hb-mehr" id="appAuf" aria-expanded="false">⋯</button></nav>
+<div id="suche" class="hb-suche" data-hb-zurueck="#sucheAuf"><input type="search" id="frage" autocomplete="off"><div id="treffer" class="glas" hidden></div></div>
+<nav><button id="sucheAuf" class="hb-suche" aria-expanded="false">🔍</button><button id="zufall">🎲 <span class="breit" data-t="zufall"></span></button><button id="listeAuf" aria-expanded="false">📋</button><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=globus"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path fill="#ffc93c" d="M142 116h78v38h72v-38h78v38h36v116H106V154h36z"/><path fill="#fff" d="M106 270h150v116H106z"/><path fill="#c8302b" d="M256 270h150v116H256z"/></svg></a><button class="hb-rund hb-mehr" id="appAuf" aria-expanded="false">⋯</button></nav>
 </header>
 <div id="menue" class="glas hb-blatt" hidden>
 <div class="hb-kopf"><b class="hb-titel">ChronoGlobe</b><button type="button" class="hb-zu" aria-label="Schließen" onclick="menue()">✕</button></div>
@@ -1078,9 +1091,12 @@ function springe(d){if(land&&!land.drin(d))land=null;sucheZeigen(false);$('zeit'
 function sucheZeigen(an){document.querySelector('header').classList.toggle('sucht',an);$('sucheAuf').setAttribute('aria-expanded',an);if(an)$('frage').focus();else{$('frage').blur();$('treffer').hidden=true}}
 $('sucheAuf').onclick=()=>sucheZeigen(!document.querySelector('header').classList.contains('sucht'));
 addEventListener('pointerdown',e=>{if(!e.target.closest('#suche,#sucheAuf')&&document.querySelector('header').classList.contains('sucht'))sucheZeigen(false)});
+const finde=(q,wieviele)=>DATEN.concat(daten).filter(d=>slug(feld(d,'name')).includes(q)).sort((x,y)=>(y.n||1000)-(x.n||1000)).slice(0,wieviele);
+// Im Baukasten gibt es nur dessen Suchfeld, es fragt hier mit (menue.js)
+window.hbSuche=text=>{const q=slug(text);return q.length<2?[]:finde(q,20).map(d=>({name:feld(d,'name'),text:fmt(d.jahr),id:kennung(d),tu:()=>{springe(d);melde(d)}}))};
 $('frage').oninput=()=>{
  const q=slug($('frage').value);$('treffer').hidden=q.length<2;if(q.length<2)return;
- const a=DATEN.concat(daten).filter(d=>slug(feld(d,'name')).includes(q)).sort((x,y)=>(y.n||1000)-(x.n||1000)).slice(0,30);
+ const a=finde(q,30);
  $('treffer').replaceChildren(...a.map(d=>eintrag(d,()=>{springe(d);melde(d)})));if(!a.length)$('treffer').textContent=t('nichts');
 };
 // Alle festen Beschriftungen in der gewählten Sprache
