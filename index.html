@@ -361,6 +361,14 @@ aside h2{margin:8px 0 0;font-size:21px;line-height:1.25;text-wrap:balance}
 #mehrDazu h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--leise);margin:16px 0 6px}
 #mehrInfo,#auszugKurz{display:none}aside.zug :is(#davor,#danach,#teilenEreignis){display:none}.drin :is(#lernen,#kasten){display:none!important}
 
+/* Marken auf dem Globus (eigene Fläche darüber) und die Liste dessen, was unter einer Marke liegt */
+#marken{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#globe.zeigt canvas{cursor:pointer}
+#stapel{position:fixed;z-index:6;left:0;top:calc(60px + env(safe-area-inset-top));bottom:0;width:var(--breite);display:flex;flex-direction:column;background:var(--tafel);border-right:1px solid var(--rand)}
+#stapelKopf{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-top:1px solid var(--rand);border-bottom:1px solid var(--rand)}#stapelKopf h2{flex:1;margin:0;font-size:15px}#stapelKopf button{min-height:32px;padding:3px 12px}#stapelKopf .iknopf{width:32px;padding:0}
+#stapelFilter{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--rand);scrollbar-width:none}#stapelFilter:empty{display:none}
+#stapelFilter button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 10px;border-radius:15px;font-size:12px}#stapelFilter button[aria-pressed=true]{background:var(--wahl);border-color:var(--akzent)}#stapelFilter i{width:8px;height:8px;border-radius:50%;background:var(--f)}
+#stapelInhalt{flex:1;min-height:0;overflow:auto;padding:6px 8px 10px;scrollbar-width:thin}
+
 /* Fenster oben rechts: Menü und Ebenen */
 #menue,#ebenen{position:fixed;right:10px;top:calc(60px + env(safe-area-inset-top));z-index:9;padding:12px 14px;display:grid;gap:8px;width:min(300px,calc(100vw - 28px));max-height:75vh;overflow:auto;background:var(--tafel)}#menue .knopf{text-align:center}#menue p{margin:0;font-size:12px;color:var(--leise)}
 #ebenen label{display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer}#ebenen input{width:16px;height:16px;accent-color:var(--akzent)}#ebenen label:has(:disabled){opacity:.45;cursor:default}
@@ -385,12 +393,14 @@ body:not(.auf) :is(#inhalt,#kKopf,#kInhalt,#kQuelle,#zahlen){display:none}body:n
 .z{flex-wrap:wrap;justify-content:center}#leiste{order:-1;flex:0 0 100%;padding:0}#dichte{height:22px}#zurueck,#vor{width:44px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .z{position:relative}#fenster{position:absolute;right:0;bottom:2px;width:auto;max-width:36%;font-size:13px}
 aside{top:auto;left:0;right:0;width:auto;bottom:var(--fuss);max-height:min(58dvh,calc(100dvh - var(--fuss) - 70px));border:0;border-top:1px solid var(--rand);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px #0005}.kopf{border-top:0}#bild{height:180px}.kachel{height:92px}
+#stapel{top:auto;right:0;width:auto;bottom:var(--fuss);max-height:min(50dvh,calc(100dvh - var(--fuss) - 70px));border:0;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px #0005}#stapelKopf{border-top:1px solid var(--rand);border-radius:14px 14px 0 0}
 .offen :is(#seite,#legende){display:none}
 }
 /* In einer anderen Seite mit wenig Höhe: Globus, Zeitleiste und eine Zeile zum Ereignis */
 @media(max-height:480px){.drin{--links:0px}.drin :is(header>nav>*:not(#appAuf),#klima,#stand,#legende,#seite,#ebenen,#fenster,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
 .drin #marke{padding:2px 8px 4px}.drin header{top:6px;right:6px;justify-content:flex-end}.drin #marke{left:10px;top:6px}.drin #jahr{font-size:24px}.drin #epoche{font-size:12px}
 .drin footer{left:6px;right:6px;bottom:6px;padding:4px 8px;border-radius:12px}.drin .z{flex-wrap:nowrap}.drin #leiste{order:0;flex:1}.drin #play{min-height:34px;width:34px}
+.drin #stapel{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-height:calc(100% - 12px);border:1px solid var(--rand);border-radius:12px}
 .drin.offen footer,.drin:has(aside.ganz) header,.drin:has(aside.ganz) #marke{display:none}.drin aside{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-height:calc(100% - 12px);padding:0 12px 8px;border:1px solid var(--rand);border-radius:12px}
 .drin #mehrInfo{display:block}.drin #zu{margin-left:0}.drin .kopf{float:right;position:relative;margin:6px -4px 0 8px;padding:0;background:none;border:0}
 .drin aside:not(.ganz)>*:not(.kopf,#buehne),.drin aside:not(.ganz) #bild{display:none!important}.drin #buehne{margin:0 -12px}.drin aside:not(.ganz) h2{font-size:16px;margin:2px 0 0}.drin aside:not(.ganz) #info span:nth-child(n+3){display:none}
@@ -431,6 +441,7 @@ aside{top:auto;left:0;right:0;width:auto;bottom:var(--fuss);max-height:min(58dvh
 </div>
 <form id="jahrWahl" class="glas" data-hb-zurueck="#jahr" hidden><input id="jahrZahl" type="text" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button" id="vChr" aria-pressed="false"></button><button>OK</button></form>
 <aside data-hb-zurueck="#zu" hidden><div class="kopf"><button id="davor" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="danach" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button id="teilenEreignis" data-t="teilen"></button><button id="mehrInfo" aria-expanded="false"></button><button id="zu" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure id="buehne"><img id="bild" alt="" hidden><figcaption><div id="info"></div><h2 id="titel"></h2></figcaption></figure><p id="text"></p><p id="suchLink"></p><a id="lernen" class="knopf" hidden target="_blank" rel="noopener" data-t="lernen"></a><div id="fakten"></div><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
+<div id="stapel" data-hb-zurueck="#stapelZu" hidden><div id="stapelKopf"><h2 id="stapelTitel"></h2><button id="stapelNah"></button><button id="stapelZu" class="iknopf">✕</button></div><div id="stapelFilter"></div><div id="stapelInhalt"></div></div>
 <div id="hinweis" role="status"></div>
 <footer class="glas">
 <div class="z"><button id="zurueck" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="play" class="iknopf"></button><button id="vor" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -790,7 +801,7 @@ nacht:'Night lights (today, NASA)',bevoelkerung:'Population',wirtschaft:'GDP per
 epochen:['Early civilisations','Antiquity','Middle Ages','Early modern period','Industrial age','20th century','Present day'],
 }};
 const t=k=>TEXTE[L][k];
-const KATS={macht:['Macht & Krieg','#ff5a36','Power & War'],freiheit:['Freiheit & Rechte','#ffa630','Freedom & Rights'],entdecken:['Entdecken','#4fd1ff','Exploration'],wissen:['Wissen & Erfinden','#6ff29a','Science & Invention'],kunst:['Bauen & Gestalten','#ff7fd0','Building & Art'],klang:['Wort & Klang','#b18cff','Words & Music'],glaube:['Glauben & Denken','#ffef6a','Faith & Thought'],natur:['Naturgewalten','#d9a066','Forces of Nature'],staedte:['Städte','#ffffff','Cities'],technik:['Technik & Verkehr','#8fa8ff','Technology & Transport'],sport:['Sport','#c6f34a','Sports']};
+const KATS={macht:['Macht & Krieg','#d9533f','Power & War'],freiheit:['Freiheit & Rechte','#dd8a2e','Freedom & Rights'],entdecken:['Entdecken','#2b93b8','Exploration'],wissen:['Wissen & Erfinden','#35996a','Science & Invention'],kunst:['Bauen & Gestalten','#bd5c96','Building & Art'],klang:['Wort & Klang','#8069c9','Words & Music'],glaube:['Glauben & Denken','#b8962a','Faith & Thought'],natur:['Naturgewalten','#99724a','Forces of Nature'],staedte:['Städte','#6b7a93','Cities'],technik:['Technik & Verkehr','#4a6fc4','Technology & Transport'],sport:['Sport','#6f932f','Sports']};
 const katName=k=>KATS[k][L=='de'?0:2];
 const slug=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const sicher=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
@@ -1001,15 +1012,15 @@ function auswahl(liste,max){
  g.forEach((a,i)=>aus.push(...a.slice(0,Math.ceil((max-aus.length)/(g.length-i)))));
  return aus;
 }
-// Welche der vielen Einträge gezeichnet werden: immer zuerst die aus dem gewählten Jahr, dann die nahen Jahre, dann die
+// Welche der vielen Einträge in die Liste kommen: immer zuerst die aus dem gewählten Jahr, dann die nahen Jahre, dann die
 // bekanntesten aus dem übrigen Zeitfenster. Beim Hineinzoomen geht innerhalb dessen die Gegend im Blick vor,
 // so kommt auch in vollen Jahren alles aus diesem Jahr zum Vorschein
-let auswahlAus=[], blick=null;
+let auswahlAus=[];
 const imBlick=()=>{const v=globe.pointOfView();return v.altitude<1.2?v:null};
 // Halbmesser der sichtbaren Gegend in Grad (bis in die Bildecken, mit etwas Rand)
 const weite=v=>v.altitude*32*Math.hypot(1,innerWidth/innerHeight);
 function punkteWahl(j){
- const max=schmal()?350:900, b=blick=imBlick(), jahr=offen?offen.jahr:j;
+ const max=schmal()?350:900, b=imBlick(), jahr=offen?offen.jahr:j;
  const rang=d=>{const draussen=b&&grad(d.lat,d.lon,b.lat,b.lng)>weite(b)?1:0;return d.jahr==jahr?draussen:2+2*draussen+(Math.abs(d.jahr-jahr)<=10?0:1)};
  const stufen=[[],[],[],[],[],[]], aus=[];for(const d of auswahlAus)stufen[rang(d)].push(d);
  for(const s of stufen)if(aus.length<max)aus.push(...auswahl(s,max-aus.length));
@@ -1017,26 +1028,13 @@ function punkteWahl(j){
  if(offen&&offen.kurz&&!aus.includes(offen))aus.push(offen);
  return gezeigt.concat(aus);
 }
-// Nach dem Schwenken oder Zoomen neu auswählen
-let schwenk;
-function umsehen(){clearTimeout(schwenk);schwenk=setTimeout(()=>{const v=imBlick();if(!v&&!blick)return;
- if(v&&blick&&Math.abs(v.altitude/blick.altitude-1)<.1&&grad(v.lat,v.lng,blick.lat,blick.lng)<v.altitude*5)return;
- globe.pointsData(punkteWahl(jahrVon(+$('zeit').value)||1))},300)}
 let zoom=1, zug=null;
 const zeitraum=f=>fmt(f.von)+(f.bis!=f.von?' – '+fmt(f.bis):'');
 // Abstand in Grad, auf kurze Entfernungen genau genug
 const grad=(a,b,c,d)=>Math.hypot(a-c,((b-d+540)%360-180)*Math.cos((a+c)*Math.PI/360));
 // Punkte entlang einer Route, höchstens ein Grad auseinander
 const route=f=>f.fein||(f.fein=f.weg.flatMap(([a,b],i)=>{const n=f.weg[i+1];if(!n)return[[a,b]];const d=(n[1]-b+540)%360-180, k=Math.max(1,Math.ceil(Math.max(Math.abs(n[0]-a),Math.abs(d))));return Array.from({length:k},(_,s)=>[a+(n[0]-a)*s/k,b+d*s/k])}));
-// Was liegt unter dem Finger? Punkte und Linien sind zum genauen Treffen zu klein, deshalb zählt der Abstand auf dem Bildschirm
-function punktBei(o,x,y){
- let beste=null,min=Infinity;
- for(const d of globe.pointsData()){
-  if(grad(d.lat,d.lon,o.lat,o.lng)>10)continue;
-  const q=globe.getScreenCoords(d.lat,d.lon,d.kurz?.006:.014),a=Math.hypot(q.x-x,q.y-y);if(a<min){min=a;beste=d}
- }
- return{d:beste,abstand:min};
-}
+// Linien sind zum genauen Treffen zu klein, deshalb zählt der Abstand auf dem Bildschirm
 function linieBei(o,x,y,grenze){
  let beste=null,min=grenze;
  for(const f of globe.pathsData()){let vor=null;
@@ -1048,15 +1046,11 @@ function linieBei(o,x,y,grenze){
  }
  return beste;
 }
-const radius=d=>(d.kurz?.14+Math.min(d.n,150)/600:DRIN?.9:.5)*zoom;
 const weltGrund=()=>getComputedStyle(document.documentElement).getPropertyValue('--grund').trim()||'#060a13';
 const globe=new Globe($('globe')).width($('globe').clientWidth).height($('globe').clientHeight).globeImageUrl(BILD).backgroundColor(weltGrund()).atmosphereColor('#6fa8ff').atmosphereAltitude(.18)
  .pathPoints('weg').pathColor(f=>f.farbe).pathStroke(f=>f===zug?4:2).pathPointAlt(.008).pathDashLength(.04).pathDashGap(.015).pathDashAnimateTime(30000).pathTransitionDuration(0)
- .pathLabel(f=>`<b>${f[L]}</b><br>${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`)
- .pointsTransitionDuration(0).pointResolution(8).pointLat('lat').pointLng('lon').pointColor(d=>KATS[d.kat][1]).pointAltitude(d=>d.kurz?.006:.014).pointRadius(radius)
- .pointLabel(d=>`<b>${sicher(feld(d,'name'))}</b><br>${fmt(d.jahr)} · ${sicher(feld(d,'thema'))}`);
-// Beim Hineinzoomen die Punkte verkleinern, damit sich dichte Gegenden auflösen
-globe.onZoom(({altitude})=>{umsehen();const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;globe.pointRadius(d=>radius(d));male()}});
+ .pathLabel(f=>`<b>${f[L]}</b><br>${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`);
+globe.onZoom(({altitude})=>{const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;male()}});
 // Sobald das Erdbild steht, übernimmt die bemalte Fläche
 globe.onGlobeReady(async()=>{
  const m=globe.globeMaterial(), alt=m.map;
@@ -1064,9 +1058,127 @@ globe.onGlobeReady(async()=>{
  for(const z of [scharf,grob]){z.textur=new alt.constructor(z.c);z.textur.colorSpace=alt.colorSpace;z.textur.anisotropy=Math.min(8,globe.renderer().capabilities.getMaxAnisotropy());z.textur.needsUpdate=true}
  m.map=scharf.textur;m.needsUpdate=true;alt.dispose();
 });
-// Ring um das offene Ereignis
-globe.ringLat('lat').ringLng('lon').ringColor(()=>f=>`rgba(255,179,71,${1-f})`).ringMaxRadius(()=>5*zoom).ringPropagationSpeed(3).ringRepeatPeriod(matchMedia('(prefers-reduced-motion:reduce)').matches?0:900).ringAltitude(.012);
 globe.pointOfView({lat:40,lng:20,altitude:2});
+// ---------- Marken ----------
+// Was auf dem Bildschirm zu dicht läge, wird zu einer Marke mit Anzahl gebündelt. Gebündelt wird auf der Kugel (je Zoomstufe),
+// damit beim Drehen nichts springt; gezeichnet wird auf eine eigene Fläche über dem Globus.
+const KATZEICHEN={
+ macht:'M5 5l10 10M19 5 9 15M13 17l4-4M11 17l-4-4M15 15l4 4M9 15l-4 4',
+ freiheit:'M6 21V4M6 5h11l-2.5 4 2.5 4H6',
+ entdecken:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M15.5 8.5l-2 5-5 2 2-5z',
+ wissen:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3',
+ kunst:'M4 20h16M5 9h14L12 4zM7 12v5M12 12v5M17 12v5',
+ klang:'M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0a2.500 2.500 0 1 1 5 0M19 16a2.500 2.500 0 1 1-5 0a2.500 2.500 0 1 1 5 0',
+ glaube:'M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500c2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13',
+ natur:'M3 19 9 7l4 7 2-3 6 8z',
+ staedte:'M4 21V9l6-3v15M10 21V4l8 4v13M3 21h18M13.500 10v.5M13.500 14v.5',
+ technik:'M12 8.500a3.500 3.500 0 1 0 0 7a3.500 3.500 0 1 0 0-7M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100',
+ sport:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5c0 3 1.500 4 3 4M16 6h3c0 3-1.500 4-3 4M12 13v4M8 20h8M9.500 17h5'};
+const BILDZEICHEN=Object.fromEntries(Object.entries(KATZEICHEN).map(([k,v])=>[k,new Path2D(v)]));
+let punkte=[], buendel=[], gezeichnet=[], stufe=null, neuZeichnen=true, ueber=null, stand='';
+const fl=document.createElement('canvas');fl.id='marken';$('globe').append(fl);
+const vektor=d=>d.v||(d.v=(()=>{const a=d.lat*Math.PI/180,o=d.lon*Math.PI/180;return[Math.cos(a)*Math.cos(o),Math.cos(a)*Math.sin(o),Math.sin(a)]})());
+// Grad je Bildpunkt in der Mitte der Kugel
+const gradJePixel=h=>h*2*Math.tan(globe.camera().fov*Math.PI/360)*180/Math.PI/globe.height();
+const zoomStufe=()=>Math.round(Math.log(Math.max(.02,globe.pointOfView().altitude))/Math.log(1.2));
+// Vorrang: eigene Ereignisse vor den vielen aus Wikidata, unter diesen die bekanntesten
+const vorrang=d=>d.kurz?d.n:1e6;
+function setzePunkte(a){punkte=a.slice().sort((x,y)=>vorrang(y)-vorrang(x));stufe=null;neuZeichnen=true}
+function buendeln(){
+ const abstand=(schmal()?48:46)*gradJePixel(Math.pow(1.2,stufe))*Math.PI/180, q=abstand*abstand, netz=new Map();buendel=[];
+ for(const d of punkte){
+  const v=vektor(d), x=Math.floor(v[0]/abstand), y=Math.floor(v[1]/abstand), z=Math.floor(v[2]/abstand);let ziel=null,min=q;
+  for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++)for(const b of netz.get(i+','+j+','+k)||[]){
+   const a=(b.v[0]-v[0])**2+(b.v[1]-v[1])**2+(b.v[2]-v[2])**2;if(a<min){min=a;ziel=b}}
+  if(ziel){ziel.alle.push(d);ziel.kat[d.kat]=(ziel.kat[d.kat]||0)+1;continue}
+  const b={v,d,alle:[d],kat:{[d.kat]:1}}, s=x+','+y+','+z;buendel.push(b);(netz.get(s)||netz.set(s,[]).get(s)).push(b);
+ }
+}
+const groesseVon=b=>b.alle.length==1?12:Math.min(23,13+Math.log2(b.alle.length)*1.35);
+// Wo eine Stelle auf dem Bildschirm liegt; null auf der Rückseite. nah: 1 vorn, gegen 0 am Rand der Kugel
+function ort(lat,lon,v){
+ const c=globe.camera().position, l=Math.hypot(c.x,c.y,c.z), p=globe.getCoords(lat,lon,.006), r=Math.hypot(p.x,p.y,p.z);
+ // gemessen am sichtbaren Teil der Kugel, damit auch nah herangezoomt nichts verblasst
+ const nah=((p.x*c.x+p.y*c.y+p.z*c.z)/(r*l)-r/l)/(1-r/l);if(nah<=.04)return null;
+ const s=globe.getScreenCoords(lat,lon,.006);return{x:s.x,y:s.y,nah:Math.min(1,nah*3)};
+}
+function scheibe(g,x,y,r,farbe){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=farbe;g.fill()}
+function zeichen(g,kat,x,y,gr){g.save();g.translate(x-gr/2,y-gr/2);g.scale(gr/24,gr/24);g.strokeStyle='#fff';g.lineWidth=2.1;g.lineCap=g.lineJoin='round';g.stroke(BILDZEICHEN[kat]);g.restore()}
+function marke(g,m){
+ const {x,y,r,b}=m, hoch=ueber===b;g.save();g.globalAlpha=m.nah;
+ const R=hoch?r+2:r;
+ g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=7;g.shadowOffsetY=2;scheibe(g,x,y,R,'#fff');g.shadowColor='transparent';
+ if(b.alle.length==1){scheibe(g,x,y,R-1.8,KATS[b.d.kat][1]);zeichen(g,b.d.kat,x,y,R*1.25)}
+ else{
+  // Ring: Anteile der Kategorien; in der Mitte die Anzahl
+  let w=-Math.PI/2;const teile=Object.entries(b.kat).sort((a,c)=>c[1]-a[1]);
+  for(const [k,n] of teile){const bis=w+n/b.alle.length*Math.PI*2;g.beginPath();g.moveTo(x,y);g.arc(x,y,R-1.5,w,bis);g.closePath();g.fillStyle=KATS[k][1];g.fill();w=bis}
+  scheibe(g,x,y,R-5,'#101829');
+  const n=b.alle.length, text=String(n);
+  g.fillStyle='#fff';g.font=`700 ${n<100?12:n<1000?11:10}px system-ui,-apple-system,"Segoe UI",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(text,x,y+.5);
+ }
+ g.restore();
+}
+// Das offene Ereignis: eine größere Nadel, deren Spitze auf der Stelle steht, mit Namen
+function nadel(g,d,x,y){
+ const r=17, cy=y-27;g.save();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=10;g.shadowOffsetY=3;
+ g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x-4,y-9,x-r,cy+12,x-r,cy);g.arc(x,cy,r,Math.PI,0);g.bezierCurveTo(x+r,cy+12,x+4,y-9,x,y);g.fillStyle='#fff';g.fill();g.shadowColor='transparent';
+ scheibe(g,x,cy,r-2.5,KATS[d.kat][1]);zeichen(g,d.kat,x,cy,20);scheibe(g,x,y,2.5,'#fff');g.restore();
+}
+function schild(g,text,x,y,belegt,immer){
+ g.font='600 12px system-ui,-apple-system,"Segoe UI",sans-serif';if(text.length>34)text=text.slice(0,32).trimEnd()+'…';
+ const w=g.measureText(text).width+14, k={x:x-w/2,y,w,h:20};
+ if(!immer&&belegt.some(o=>k.x<o.x+o.w&&o.x<k.x+k.w&&k.y<o.y+o.h&&o.y<k.y+k.h))return;
+ belegt.push(k);g.beginPath();g.roundRect(k.x,k.y,k.w,k.h,6);g.fillStyle='rgba(12,18,32,.86)';g.fill();g.fillStyle='#eef1f8';g.textAlign='center';g.textBaseline='middle';g.fillText(text,x,y+10.5);
+}
+function zeichneMarken(){
+ const w=globe.width(), h=globe.height(), dpr=Math.min(2,devicePixelRatio||1);
+ if(fl.width!=Math.round(w*dpr)||fl.height!=Math.round(h*dpr)){fl.width=Math.round(w*dpr);fl.height=Math.round(h*dpr)}
+ const g=fl.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ gezeichnet=[];
+ for(const b of buendel){const s=ort(b.d.lat,b.d.lon);if(!s)continue;const r=groesseVon(b)*(.75+.25*s.nah);if(s.x<-r||s.y<-r||s.x>w+r||s.y>h+r)continue;gezeichnet.push({b,r,...s})}
+ // Am Rand zuerst, vorn zuletzt: Vorderes liegt oben
+ gezeichnet.sort((a,b)=>a.nah-b.nah||b.r-a.r);
+ for(const m of gezeichnet)if(!(offen&&m.b.alle.length==1&&m.b.d===offen))marke(g,m);
+ const belegt=gezeichnet.map(m=>({x:m.x-m.r,y:m.y-m.r,w:2*m.r,h:2*m.r}));
+ const s=offen&&ort(offen.lat,offen.lon);
+ if(s){nadel(g,offen,s.x,s.y);schild(g,feld(offen,'name'),s.x,s.y+8,belegt,true)}
+ // Namen nah herangezoomt, wo Platz ist
+ if(globe.pointOfView().altitude<.9)for(const m of gezeichnet.slice().reverse())if(m.b.alle.length==1&&m.b.d!==offen&&m.nah>.8)schild(g,feld(m.b.d,'name'),m.x,m.y+m.r+3,belegt);
+}
+// Neu zeichnen nur, wenn sich Blick, Größe oder Inhalt geändert haben
+(function schleife(){
+ requestAnimationFrame(schleife);
+ const c=globe.camera(), jetzt=c.matrixWorld.elements.join()+c.projectionMatrix.elements.join()+globe.width()+'x'+globe.height()+(offen?offen.id||offen.q:'')+L;
+ const z=zoomStufe();
+ if(z!==stufe){stufe=z;buendeln();neuZeichnen=true}
+ if(neuZeichnen||jetzt!==stand){stand=jetzt;neuZeichnen=false;zeichneMarken()}
+})();
+// Die Marke unter dem Zeiger; die oberste gewinnt, rand: wie weit daneben noch zählt
+function markeBei(x,y,rand){
+ let beste=null,min=rand;
+ for(let i=gezeichnet.length-1;i>=0;i--){const m=gezeichnet[i],a=Math.hypot(m.x-x,m.y-y)-m.r;if(a<=0)return m.b;if(a<min){min=a;beste=m.b}}
+ return beste;
+}
+// Alles unter einer Marke zur Auswahl
+function stapelZeigen(b){
+ schliessen();listeSchliessen();stopp();
+ $('stapelTitel').textContent=`${b.alle.length.toLocaleString(L)} ${L=='de'?'Ereignisse hier':'events here'}`;
+ const alle=b.alle.slice().sort((a,c)=>a.jahr-c.jahr);let wahl='';
+ const fuellen=()=>{$('stapelInhalt').replaceChildren(...alle.filter(d=>!wahl||d.kat==wahl).map(d=>eintrag(d,()=>{zeige(d,true);melde(d)})));$('stapelInhalt').scrollTop=0;for(const c of $('stapelFilter').children)c.setAttribute('aria-pressed',c.value==wahl)};
+ // Bei vielen Einträgen: nach Kategorie eingrenzen
+ const kats=Object.entries(b.kat).sort((a,c)=>c[1]-a[1]);
+ $('stapelFilter').replaceChildren(...(alle.length>8&&kats.length>1?[['',alle.length],...kats]:[]).map(([k,n])=>{const c=document.createElement('button');c.value=k;if(k){c.style.setProperty('--f',KATS[k][1]);c.append(document.createElement('i'))}c.append(`${k?katName(k):L=='de'?'Alle':'All'} ${n.toLocaleString(L)}`);c.onclick=()=>{wahl=k;fuellen()};return c}));
+ fuellen();
+ // Näher heran nur, wenn sich die Stelle dabei auflöst
+ let weit=0;for(const d of b.alle)weit=Math.max(weit,grad(d.lat,d.lon,b.d.lat,b.d.lon));
+ const nah=$('stapelNah');nah.hidden=!(weit>.15&&globe.pointOfView().altitude>.12);nah.textContent=L=='de'?'Näher heran':'Zoom in';
+ nah.onclick=()=>{const v=globe.pointOfView(), ziel=Math.max(.1,Math.min(v.altitude*.45,weit/25));stapelZu();globe.pointOfView({lat:b.d.lat,lng:b.d.lon,altitude:ziel},900)};
+ $('stapelZu').setAttribute('aria-label',L=='de'?'Schließen':'Close');
+ $('stapel').hidden=false;$('stapelFilter').scrollLeft=0;ruecke();
+}
+function stapelZu(){if($('stapel').hidden)return;$('stapel').hidden=true;ruecke()}
+$('stapelZu').onclick=stapelZu;
 // Klick auf ein Land oder Reich: nur noch dessen Einträge
 let land=null;
 const imRing=(r,x,y)=>{let i=false;for(let a=0,b=r.length-1;a<r.length;b=a++){const [ax,ay]=r[a],[bx,by]=r[b];if((ay>y)!=(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)i=!i}return i};
@@ -1089,14 +1201,14 @@ function angetippt(x,y,finger){
  if(o){
   // Was man hier antippt, hat man vor sich: Die Kugel bleibt stehen (VERTRAG.md im Baukasten). Nur die anderen Apps rücken es in die Mitte.
   halt={x,y};
-  const {d,abstand}=punktBei(o,x,y), nimm=()=>{zeige(d,true);melde(d)};
-  if(abstand<=(finger?9:6))return nimm();
-  const f=linieBei(o,x,y,finger?20:9);if(f)return zeigeZug(f);
-  if(abstand<=(finger?15:6))return nimm();
+  const nimm=m=>{if(m.alle.length>1)return stapelZeigen(m);stapelZu();zeige(m.d,true);melde(m.d)};
+  let m=markeBei(x,y,finger?6:2);if(m)return nimm(m);
+  const f=linieBei(o,x,y,finger?20:9);if(f){stapelZu();return zeigeZug(f)}
+  if(m=markeBei(x,y,finger?14:4))return nimm(m);
   const p=gebietBei(o.lat,o.lng);if(p)return modus=='karten'?waehleLand(p.properties.iso):waehle(p);
  }
  // Nichts getroffen: offene Fenster zu, sonst die Gebietswahl aufheben
- if(!document.querySelector('aside').hidden)schliessen();else if(modus=='karten'){if(kland)waehleLand(kland)}else if(schmal()&&document.body.classList.contains('auf'))listeSchliessen();else if(land)waehle(null);
+ if(!document.querySelector('aside').hidden)schliessen();else if(!$('stapel').hidden)stapelZu();else if(modus=='karten'){if(kland)waehleLand(kland)}else if(schmal()&&document.body.classList.contains('auf'))listeSchliessen();else if(land)waehle(null);
 }
 {let ab=null,finger=false;const g=$('globe');
  g.addEventListener('pointerdown',e=>{finger=e.pointerType!='mouse';ab=e.isPrimary&&!e.button?[e.clientX,e.clientY]:null},true);
@@ -1104,14 +1216,18 @@ function angetippt(x,y,finger){
   const r=c.getBoundingClientRect();angetippt(e.clientX-r.left,e.clientY-r.top,finger)},true);
 }
 $('auf').onclick=()=>klappe(!document.body.classList.contains('auf'));
-// Name beim Überfahren mit der Maus; Punkte und Feldzüge haben Vorrang
-{let punkt=false,weg=false,x,y,bald=false;
- globe.onPointHover(d=>{punkt=!!d;if(d)$('tipp').hidden=true}).onPathHover(d=>{weg=!!d;if(d)$('tipp').hidden=true});
- const zeigen=()=>{bald=false;const el=$('tipp'), o=!punkt&&!weg&&gemalt.tipp&&globe.toGlobeCoords(x,y), p=o&&gebietBei(o.lat,o.lng);
-  el.hidden=!p;if(!p)return;el.innerHTML=gemalt.tipp(p);const g=$('globe').getBoundingClientRect();el.style.left=Math.min(g.left+x+12,innerWidth-el.offsetWidth-4)+'px';el.style.top=g.top+y+16+'px'};
- $('globe').addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons){$('tipp').hidden=true;return}
+// Name beim Überfahren mit der Maus; Marken und Feldzüge haben Vorrang
+{let weg=false,x,y,bald=false;
+ globe.onPathHover(d=>{weg=!!d;if(d&&!ueber)$('tipp').hidden=true});
+ const marken=b=>b!==ueber&&(ueber=b,neuZeichnen=true,$('globe').classList.toggle('zeigt',!!b));
+ const zeigen=()=>{bald=false;const el=$('tipp'), b=markeBei(x,y,2);marken(b);
+  let html=null;
+  if(b){const n=b.alle.length;html=b.alle.slice(0,n>4?3:4).map(d=>`<b>${sicher(feld(d,'name'))}</b> · ${fmt(d.jahr)}`).join('<br>')+(n>4?`<br>+ ${(n-3).toLocaleString(L)} ${L=='de'?'weitere':'more'}`:'')}
+  else{const o=!weg&&gemalt.tipp&&globe.toGlobeCoords(x,y), p=o&&gebietBei(o.lat,o.lng);if(p)html=gemalt.tipp(p)}
+  el.hidden=html===null;if(el.hidden)return;el.innerHTML=html;const g=$('globe').getBoundingClientRect();el.style.left=Math.min(g.left+x+14,innerWidth-el.offsetWidth-4)+'px';el.style.top=g.top+y+16+'px'};
+ $('globe').addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons){$('tipp').hidden=true;marken(null);return}
   const r=$('globe').querySelector('canvas').getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(!bald){bald=true;requestAnimationFrame(zeigen)}});
- $('globe').addEventListener('pointerleave',()=>$('tipp').hidden=true);
+ $('globe').addEventListener('pointerleave',()=>{$('tipp').hidden=true;marken(null)});
 }$('gebiet').onclick=()=>waehle(null);
 // Den Globus in die freie Fläche rücken. Nach einem Tipp auf die Kugel (halt: seine Stelle) bleibt sie,
 // außer das Fenster läge auf der Stelle: dann nur so weit, dass man sie wieder sieht.
@@ -1119,7 +1235,7 @@ let halt=null;
 addEventListener('pointerdown',e=>{if(!e.target.closest('#globe'))halt=null},true);
 addEventListener('keydown',()=>halt=null,true);
 function ruecke(){
- const a=document.querySelector('aside'), auf=!a.hidden, f=document.querySelector('footer').offsetHeight;
+ const e=document.querySelector('aside'), a=e.hidden?$('stapel'):e, auf=!a.hidden, f=document.querySelector('footer').offsetHeight;
  document.body.classList.toggle('offen',auf);
  if(halt){
   if(!auf)return;
@@ -1215,7 +1331,7 @@ function zeigeZug(f){
   for(const [k,l] of [['stationen',stationen],['unterwegs',unterwegs]]){
    if(!l.length)continue;const h=document.createElement('h3');h.textContent=t(k);const g=document.createElement('div');g.className='karten';g.append(...l.map(kachel));$('mehrDazu').append(h,g)}
  }
- globe.pathStroke(x=>x===zug?4:2);globe.ringsData([]);
+ globe.pathStroke(x=>x===zug?4:2);neuZeichnen=true;
  a.hidden=false;ganz(false);a.scrollTop=0;ruecke();markiere();
 }
 function zeige(d,hier){
@@ -1223,8 +1339,7 @@ function zeige(d,hier){
  stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen(); if(!hier)globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
  document.querySelector('aside').style.setProperty('--f',KATS[d.kat][1]);$('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
  $('jahr').textContent=fmt(d.jahr);$('epoche').textContent=epoche(d.jahr);
- if(!globe.pointsData().includes(d))globe.pointsData([...globe.pointsData(),d]);
- globe.ringsData([d]);fuelleFakten(d);wikipedia(d);verwandt(d);markiere();
+ neuZeichnen=true;fuelleFakten(d);wikipedia(d);verwandt(d);markiere();
  $('lernen').hidden=!d.lp;if(d.lp)$('lernen').href=`https://holgerbuick.github.io/colab-knowledge-graph/learning-app/${L=='de'?'de':'index'}.html#id=${d.lp}/${d.id}`;
  // Der Knopf oben nimmt das offene Ereignis mit in den Baukasten
  $('kasten').href=KASTEN+'#'+kennung(d);
@@ -1237,8 +1352,8 @@ let reihe=[];
 function markiere(){for(const b of $('inhalt').children){const da=!!b.ding&&(b.ding===offen||b.ding===zug);b.setAttribute('aria-current',da);if(da&&b.checkVisibility())b.scrollIntoView({block:'center'})}}
 function blaettern(s){if(!offen||!reihe.length)return;const i=reihe.indexOf(offen);let k;if(i>=0)k=i+s;else{const n=reihe.findIndex(d=>d.jahr>offen.jahr);k=s>0?(n<0?0:n):(n<0?reihe.length:n)-1}const d=reihe[(k+reihe.length)%reihe.length];zeige(d);melde(d)}
 $('davor').onclick=()=>blaettern(-1);$('danach').onclick=()=>blaettern(1);
-function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;if(zug){zug=null;a.classList.remove('zug');globe.pathStroke(()=>2)}globe.ringsData([]);ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
-$('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){schliessen();listeSchliessen();$('menue').hidden=$('ebenen').hidden=true}});
+function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;if(zug){zug=null;a.classList.remove('zug');globe.pathStroke(()=>2)}neuZeichnen=true;ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
+$('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('aside').hidden)stapelZu();schliessen();listeSchliessen();$('menue').hidden=$('ebenen').hidden=true}});
 const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 // Zweite Reihe: Arten der gewählten Kategorie, dazu Nobelpreis und Welterbe
 const artVon=d=>d.kurz?d.art[0]:'', passt=d=>art=='*p'?!!plus(d).p:art=='*w'?'w' in plus(d):artVon(d)==art;
@@ -1267,6 +1382,7 @@ $('religionWahl').onchange=()=>{rel=$('religionWahl').value;art='';stopp();neu()
 let alleRel=[];
 const artName={};
 function neu(){
+ stapelZu();
  if(modus=='karten')return neuKarte();
  const j=jahrVon(+$('zeit').value)||1, f=+$('fenster').value;
  const quelle=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>!land||land.drin(d));
@@ -1278,12 +1394,12 @@ function neu(){
  const s=art?inKat.filter(passt):inKat;
  gezeigt=s.filter(d=>!d.kurz);
  auswahlAus=s.filter(d=>d.kurz);
- const punkte=$('punkte').checked?punkteWahl(j):[];
+ const aufGlobus=$('punkte').checked?s:[];
  if(!offen){$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}
  $('gebiet').hidden=!land;if(land){$('gebiet').textContent=`${land.name()} ×`;$('gebiet').title=t('aufheben')}
  $('zahlen').hidden=!land?.iso;if(land?.iso)$('zahlen').textContent=`${t('zahlenZu')} ${landName(land.iso)}`;
- $('anzahl').textContent=!geladen&&!daten.length?t('laedt'):(punkte.length&&punkte.length<s.length?`${punkte.length.toLocaleString(L)} ${t('von')} `:'')+`${s.length.toLocaleString(L)} ${s.length==1?(L=='de'?'Eintrag':'entry'):L=='de'&&punkte.length>=s.length?'Einträge':t('ereignisse')}`;
- globe.pointsData(punkte);
+ $('anzahl').textContent=!geladen&&!daten.length?t('laedt'):`${s.length.toLocaleString(L)} ${s.length==1?(L=='de'?'Eintrag':'entry'):L=='de'?'Einträge':t('ereignisse')}`;
+ setzePunkte(aufGlobus);
  if(!offen)bildFertig=grenzen(j);
  // Liste: eigene Ereignisse und die bekanntesten Einträge, nach Jahr
  const top=punkteWahl(j).filter(d=>d.kurz).sort((a,b)=>(b.jahr==j)-(a.jahr==j)||b.n-a.n).slice(0,120);
@@ -1326,6 +1442,7 @@ function zuEreignissen(){
 // Punkte: bei den Ereignissen an, in den Länderdaten aus, beides unter „Ebenen“ umschaltbar
 const punkteAn={ereignisse:true,karten:false};
 function zeigeModus(){
+ stapelZu();
  const k=modus=='karten';document.body.classList.toggle('weltkarten',k);
  $('katWahl').hidden=$('liste').hidden=k;$('kartenWahl').hidden=$('ktafel').hidden=!k;
  if(k)$('artWahl').hidden=$('religionWahl').hidden=true;
@@ -1340,12 +1457,12 @@ $('kartenWahl').onchange=()=>setzeKarte($('kartenWahl').value);
 function neuKarte(){
  const j=jetztJahr();
  if(!offen){$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}
- // Ereignispunkte nur auf Wunsch: die bekanntesten Einträge rund um das Jahr
- let punkte=[];
- if($('punkte').checked){const z=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>imFenster(d,j,10));gezeigt=z.filter(d=>!d.kurz);auswahlAus=z.filter(d=>d.kurz);punkte=punkteWahl(j)}
+ // Ereignisse nur auf Wunsch: die rund um das Jahr
+ let liste=[];
+ if($('punkte').checked){const z=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>imFenster(d,j,10));gezeigt=z.filter(d=>!d.kurz);auswahlAus=z.filter(d=>d.kurz);liste=z}
  else{gezeigt=[];auswahlAus=[]}
- reihe=punkte.slice().sort((a,b)=>a.jahr-b.jahr);
- globe.pointsData(punkte);
+ reihe=liste.slice().sort((a,b)=>a.jahr-b.jahr);
+ setzePunkte(liste);
  bildFertig=grenzen(offen?offen.jahr:j);tafel();dichte();
 }
 function waehleLand(iso){

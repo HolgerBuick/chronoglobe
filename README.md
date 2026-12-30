@@ -45,7 +45,7 @@ Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 ## Oberfläche
 
-Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit Bereichsschalter, einem Auswahlfeld und darunter dem Inhalt; die Zeitleiste über bzw. unter dem Globus; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Baukasten und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
+Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit Bereichsschalter, einem Auswahlfeld und darunter dem Inhalt; die Zeitleiste über bzw. unter dem Globus; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Baukasten und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Ereignisse stehen als Marken auf einer eigenen Fläche über dem Globus: Was zu dicht läge, wird gebündelt (Anzahl, Ring in den Anteilen der Kategorien); Antippen eines Bündels listet alles darunter an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
 
 ## Länderdaten
 
