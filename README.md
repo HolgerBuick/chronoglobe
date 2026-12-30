@@ -55,7 +55,9 @@ Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine 
 
 ## Zeitabschnitt und Zeitreise
 
-Der Zeitabschnitt (± Jahre um das gewählte Jahr) steht als Band am Jahresregler; die zwei Griffe ändern ihn bis auf ein einzelnes Jahr. „Auto“ (Voreinstellung) wird zur Gegenwart hin schmaler (`autoFenster`). Die Zeitreise geht Jahr für Jahr (alle 0,8 s), nur bei breitem Abschnitt in größeren Schritten.
+Der Knopf am Jahresregler ist das letzte Jahr; der Zeitabschnitt reicht von dort in die Vergangenheit und liegt als farbiges Stück mit einem Griff auf dem Regler, bis hinab zu einem einzelnen Jahr. Daneben Zahlenfeld und Liste: „Auto“ (Voreinstellung, zur Gegenwart hin kürzer, `autoAbschnitt`), feste Längen, alle Zeiten; Ziehen oder Eingeben schaltet auf „Eigene“. Die Zeitreise geht Jahr für Jahr (alle 0,8 s), nur bei langem Abschnitt in größeren Schritten.
+
+Während der Globus gedreht oder gezoomt wird, wird nichts neu gemalt (`kugelBewegt`); Grenzen und Nahbild kommen nach, sobald er ruht.
 
 ## Länderdaten
 
