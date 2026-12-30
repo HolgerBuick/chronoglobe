@@ -538,15 +538,11 @@ function lade(k,a){
   artName[ade]=[ade,aen];daten.push({kurz:true,q,kat:k,jahr,lat,lon,n,de,en:en||de,wde:wde===1?de:wde||'',wen:wen===1?en||de:wen||'',xde,xen,art:[ade,aen],person,fakt,
    bau:!person&&(['staedte','kunst','glaube','wissen','klang'].includes(k)||GEGRUENDET.test(ade))})}
 }
-// Eingebettet erst auf Wunsch (Ebenen → Alle Einträge): dort zählen die eigenen Ereignisse, und das Handy bleibt flott
-if(DRIN)$('mehr').checked=false,geladen=true;
 const ladeAlle=()=>Promise.all([...Object.keys(KATS).map(k=>hole(`punkte/${k}.json`).then(a=>{lade(k,a);neu()},()=>{})),
  hole('punkte/ucdp.json').then(a=>lade('macht',a),()=>{}),
  hole('punkte/noaa.json').then(a=>{lade('natur',a.neu);return a.zu},()=>({}))]).then(r=>{
  const zu=r.pop();for(const d of daten)if(zu[d.q])d.fakt=zu[d.q];geladen=true});
-// …oder wenn eine andere Ansicht auf einen dieser Einträge zeigt (ausLink); dann kommen sie, ohne dass die Karte voll wird
-let ladeJetzt=()=>{};
-const laedt=DRIN?new Promise(ja=>{ladeJetzt=()=>{ladeJetzt=()=>{};ja(ladeAlle())};$('mehr').addEventListener('change',()=>ladeJetzt())}):ladeAlle();
+const laedt=ladeAlle();
 let geladenIst=false;laedt.then(()=>geladenIst=true);
 // Lebensende, Nobelpreis, Welterbe, Bild (zusatz.py); kommt nach den Punkten, damit die Karte nicht wartet
 let zusatz={};laedt.then(()=>hole('punkte/zusatz.json')).then(z=>{zusatz=z;if(kat!='alle'&&modus!='karten')neu();if(offen){fuelleFakten(offen);wikipedia(offen);verwandt(offen)}},()=>{});
@@ -555,9 +551,8 @@ const commons=(datei,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${
 // Zeitabschnitt: so viele Jahre vor und nach dem gewählten Jahr. Er richtet sich allein danach, wie lange das her ist.
 const halb=j=>j>=1900?2:j>=1800?5:j>=1500?10:j>=500?25:j>=-500?50:100;
 const imFenster=(d,j,r)=>Math.abs(d.jahr-j)<=r;
-// Wie kräftig ein Eintrag erscheint: genau im Jahr voll, sonst blasser, je weiter weg
-let mitte={j:1700,r:10};
-const kraft=d=>d.jahr==mitte.j?1:Math.max(.3,.7-.4*Math.abs(d.jahr-mitte.j)/mitte.r);
+// Das gewählte Jahr: Was genau hineingehört, liegt obenauf
+let mitte={j:1700};
 // Höchstens so viele Punkte, gerecht auf die Kategorien verteilt
 function auswahl(liste,max){
  if(liste.length<=max)return liste;
@@ -780,7 +775,7 @@ function ort(lat,lon,v){
 function scheibe(g,x,y,r,farbe){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=farbe;g.fill()}
 function zeichen(g,kat,x,y,gr){g.save();g.translate(x-gr/2,y-gr/2);g.scale(gr/24,gr/24);g.strokeStyle='#fff';g.lineWidth=2.1;g.lineCap=g.lineJoin='round';g.stroke(BILDZEICHEN[kat]);g.restore()}
 function marke(g,m){
- const {x,y,r,b}=m, hoch=ueber===b;g.save();g.globalAlpha=m.nah*(hoch?1:m.kraft);
+ const {x,y,r,b}=m, hoch=ueber===b;g.save();g.globalAlpha=m.nah;
  const R=hoch?r+2:r;
  g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=7;g.shadowOffsetY=2;scheibe(g,x,y,R,'#fff');g.shadowColor='transparent';
  if(b.alle.length==1){scheibe(g,x,y,R-1.8,KATS[b.d.kat][1]);zeichen(g,b.d.kat,x,y,R*1.25)}
@@ -812,9 +807,9 @@ function zeichneMarken(){
  const g=fl.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
  zeichneLinien(g);
  gezeichnet=[];
- for(const b of buendel){const s=ort(b.d.lat,b.d.lon);if(!s)continue;const r=groesseVon(b)*(.75+.25*s.nah);if(s.x<-r||s.y<-r||s.x>w+r||s.y>h+r)continue;gezeichnet.push({b,r,...s,kraft:Math.max(...b.alle.map(kraft))})}
- // Blasses zuerst, dann am Rand, vorn zuletzt: Was genau ins Jahr gehört und vorn liegt, ist oben
- gezeichnet.sort((a,b)=>a.kraft-b.kraft||a.nah-b.nah||b.r-a.r);
+ for(const b of buendel){const s=ort(b.d.lat,b.d.lon);if(!s)continue;const r=groesseVon(b)*(.75+.25*s.nah);if(s.x<-r||s.y<-r||s.x>w+r||s.y>h+r)continue;gezeichnet.push({b,r,...s,genau:b.alle.some(d=>d.jahr==mitte.j)})}
+ // Andere Jahre zuerst, dann am Rand, vorn zuletzt: Was genau ins Jahr gehört und vorn liegt, ist oben
+ gezeichnet.sort((a,b)=>a.genau-b.genau||a.nah-b.nah||b.r-a.r);
  for(const m of gezeichnet)if(!(offen&&m.b.alle.length==1&&m.b.d===offen))marke(g,m);
  const belegt=gezeichnet.map(m=>({x:m.x-m.r,y:m.y-m.r,w:2*m.r,h:2*m.r}));
  const s=offen&&ort(offen.lat,offen.lon);
@@ -872,6 +867,8 @@ function waehle(p){
 // Am schmalen Bildschirm ist die Liste zugeklappt und geht von unten auf; am breiten steht sie immer da
 const klappe=auf=>{document.body.classList.toggle('auf',auf);$('auf').setAttribute('aria-expanded',auf);ruecke()};
 const listeOeffnen=()=>{klappe(true);markiere()}, listeSchliessen=()=>klappe(false);
+// Wer ein Fenster schließt, hebt damit auch die Gebietswahl auf: Es bleibt keine unsichtbare Einschränkung zurück
+const gebietFrei=()=>{if(land){land=null;neu()}}, zumachen=()=>{schliessen();gebietFrei()};
 // Antippen selbst auswerten, auf das „click“ des Browsers hin: die Bibliothek nimmt am Handy manchmal eine veraltete Stelle,
 // und ein Fenster, das sie schon beim Loslassen öffnet, bekäme denselben Fingertipp gleich noch einmal ab
 function angetippt(x,y,finger){
@@ -886,14 +883,14 @@ function angetippt(x,y,finger){
   const p=gebietBei(o.lat,o.lng);if(p)return modus=='karten'?waehleLand(p.properties.iso):waehle(p);
  }
  // Nichts getroffen: offene Fenster zu, sonst die Gebietswahl aufheben
- if(!document.querySelector('aside').hidden)schliessen();else if(!$('stapel').hidden)stapelZu();else if(modus=='karten'){if(kland)waehleLand(kland)}else if(schmal()&&document.body.classList.contains('auf'))listeSchliessen();else if(land)waehle(null);
+ if(!document.querySelector('aside').hidden)zumachen();else if(!$('stapel').hidden)stapelZu();else if(modus=='karten'){if(kland)waehleLand(kland)}else if(schmal()&&document.body.classList.contains('auf')){listeSchliessen();gebietFrei()}else if(land)waehle(null);
 }
 {let ab=null,finger=false;const g=$('globe');
  g.addEventListener('pointerdown',e=>{finger=e.pointerType!='mouse';ab=e.isPrimary&&!e.button?[e.clientX,e.clientY]:null},true);
  g.addEventListener('click',e=>{const c=g.querySelector('canvas');if(e.target!==c||!ab||Math.hypot(e.clientX-ab[0],e.clientY-ab[1])>8)return;ab=null;
   const r=c.getBoundingClientRect();angetippt(e.clientX-r.left,e.clientY-r.top,finger)},true);
 }
-$('auf').onclick=()=>klappe(!document.body.classList.contains('auf'));
+$('auf').onclick=()=>{const auf=!document.body.classList.contains('auf');klappe(auf);if(!auf)gebietFrei()};
 // Name beim Überfahren mit der Maus; Marken und Feldzüge haben Vorrang
 {let x,y,bald=false;
  const marken=(b,f=null)=>{if(b===ueber&&f===ueberLinie)return;ueber=b;ueberLinie=f;neuZeichnen=true;$('globe').classList.toggle('zeigt',!!(b||f))};
@@ -1032,7 +1029,7 @@ function markiere(){for(const b of $('inhalt').children){const da=!!b.ding&&(b.d
 function blaettern(s){if(!offen||!reihe.length)return;const i=reihe.indexOf(offen);let k;if(i>=0)k=i+s;else{const n=reihe.findIndex(d=>d.jahr>offen.jahr);k=s>0?(n<0?0:n):(n<0?reihe.length:n)-1}const d=reihe[(k+reihe.length)%reihe.length];zeige(d);melde(d)}
 $('davor').onclick=()=>blaettern(-1);$('danach').onclick=()=>blaettern(1);
 function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;if(zug){zug=null;a.classList.remove('zug')}neuZeichnen=true;ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epocheAb(j)}adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
-$('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('aside').hidden)stapelZu();schliessen();listeSchliessen();$('menue').hidden=$('ebenen').hidden=true}});
+$('zu').onclick=zumachen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('aside').hidden)stapelZu();schliessen();listeSchliessen();gebietFrei();$('menue').hidden=$('ebenen').hidden=true}});
 const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 // Unter dem gewählten Jahr steht, wie weit der Abschnitt reicht
 const epocheAb=j=>`${epoche(j)} · ±${halb(j)} ${t('jahre')}`;
@@ -1065,7 +1062,7 @@ const artName={};
 function neu(){
  stapelZu();
  if(modus=='karten')return neuKarte();
- const j=jahrVon(+$('zeit').value)||1, f=halb(j);mitte={j,r:f};
+ const j=jahrVon(+$('zeit').value)||1, f=halb(j);mitte={j};
  const quelle=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>!land||land.drin(d));
  const zeit=quelle.filter(d=>imFenster(d,j,f)), zahl={alle:zeit.length};
  for(const d of zeit)zahl[d.kat]=(zahl[d.kat]||0)+1;
@@ -1136,7 +1133,7 @@ function zeigeModus(){
 }
 $('kartenWahl').onchange=()=>setzeKarte($('kartenWahl').value);
 function neuKarte(){
- const j=jetztJahr();mitte={j,r:5};
+ const j=jetztJahr();mitte={j};
  if(!offen){$('jahr').textContent=fmt(j);$('epoche').textContent=epocheAb(j)}
  // Ereignisse nur auf Wunsch: die rund um das Jahr
  let liste=[];
@@ -1268,7 +1265,7 @@ let lauf, reise=0, bildFertig;
 const ZEICHEN={play:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'};
 const abspielKnopf=()=>{const k=lauf?'pause':'play';$('play').innerHTML=ZEICHEN[k];$('play').title=t(k);$('play').setAttribute('aria-label',t(k))};
 function stopp(){if(lauf)male();clearTimeout(lauf);lauf=null;abspielKnopf()}
-function setzeJahr(j,s=1){j=Math.max(STUETZ[0][1],Math.min(STUETZ[STUETZ.length-1][1],j))||(s<0?-1:1);stopp();if(offen||zug)schliessen();$('zeit').value=reglerVon(j);neu();dichte()}
+function setzeJahr(j,s=1){j=Math.max(STUETZ[0][1],Math.min(STUETZ[STUETZ.length-1][1],j))||(s<0?-1:1);stopp();if(offen||zug)zumachen();$('zeit').value=reglerVon(j);neu();dichte()}
 for(const [id,s] of [['zurueck',-1],['vor',1]]){const b=$(id);let warte;
  const schritt=(n=1)=>setzeJahr((jahrVon(+$('zeit').value)||1)+s*n,s), ende=()=>{clearTimeout(warte);if(bewegtBis)ruht()};
  b.onpointerdown=e=>{if(e.button)return;ende();schritt();let z=0;const weiter=()=>{bewegt();schritt(++z>15?10:1);warte=setTimeout(weiter,140)};warte=setTimeout(weiter,450)};
@@ -1285,7 +1282,7 @@ $('play').onclick=()=>{if(lauf)return stopp();if(jetztJahr()>=STUETZ[STUETZ.leng
  const dies=++reise, weiter=async()=>{
   const ab=performance.now(), j=jetztJahr(), ende=STUETZ[STUETZ.length-1][1], k=modus=='karten'?j+1:j+halb(j)+1;
   const n=Math.min(ende,modus=='karten'?k:k+halb(k));
-  $('zeit').value=reglerVon(n);if(offen||zug)schliessen();neu();
+  $('zeit').value=reglerVon(n);if(offen||zug)zumachen();neu();
   const d=modus!='karten'&&gezeigt.slice().sort((a,b)=>Math.abs(a.jahr-n)-Math.abs(b.jahr-n))[0];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);
   await bildFertig;await new Promise(ja=>requestAnimationFrame(()=>requestAnimationFrame(ja)));
   if(!lauf||dies!==reise)return;
@@ -1293,7 +1290,7 @@ $('play').onclick=()=>{if(lauf)return stopp();if(jetztJahr()>=STUETZ[STUETZ.leng
   lauf=setTimeout(weiter,Math.max(0,TAKT-(performance.now()-ab)));
  };
  lauf=setTimeout(weiter,450);abspielKnopf()};
-$('zeit').oninput=()=>{bewegt();stopp();if(offen||zug)schliessen();neu()};
+$('zeit').oninput=()=>{bewegt();stopp();if(offen||zug)zumachen();neu()};
 $('zeit').onchange=ruht;
 $('reiche').onchange=()=>grenzen(offen?offen.jahr:jahrVon(+$('zeit').value));
 $('wege').onchange=()=>{neu();if(offen)grenzen(offen.jahr)};
@@ -1322,7 +1319,7 @@ function finde(text,wieviele){
  const schon=new Set(),aus=[];for(const x of a){const k=feld(x.d,'name').toLowerCase()+'|'+x.d.jahr;if(schon.has(k))continue;schon.add(k);aus.push(x);if(aus.length>=wieviele)break}
  return aus;
 }
-// Lupe oben (menue.js); im Baukasten fragt dessen Suchfeld dasselbe. Dort kommen die Einträge aus Wikidata erst mit der ersten Suche
+// Lupe oben (menue.js); im Baukasten fragt dessen Suchfeld dasselbe.
 // Auch die Weltkarten: unter ihrem Namen in beiden Sprachen
 function findeKarten(text){
  const q=hbWort(text);if(q.p.length<3)return [];
@@ -1330,7 +1327,7 @@ function findeKarten(text){
 }
 window.hbSuche=text=>{const l=finde(text,40).map(({d,guete,auch})=>({name:feld(d,'name'),text:fmt(d.jahr),id:kennung(d),guete,auch,tu:()=>{springe(d);melde(d)}}));
  for(const k of findeKarten(text).reverse()){const i=l.findIndex(x=>x.guete>=k.guete);l.splice(i<0?l.length:i,0,k)}
- if(text.trim().length>1){ladeJetzt();l.laedt=!geladenIst}return l};
+ if(text.trim().length>1)l.laedt=!geladenIst;return l};
 window.hbSuche.alles=true;
 // Alle festen Beschriftungen in der gewählten Sprache
 function beschrifte(){
@@ -1357,7 +1354,7 @@ addEventListener('aussehen',()=>globe.backgroundColor(weltGrund()));
 addEventListener('pointerdown',e=>{for(const [fenster,knopf] of [['menue','appAuf'],['ebenen','ebenenAuf']])if(!e.target.closest(`#${fenster},#${knopf}`)){$(fenster).hidden=true;$(knopf).setAttribute('aria-expanded',false)}});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 // Direktlinks wie …/#fall-der-berliner-mauer oder …/#q131969
-async function ausLink(){const h=location.hash.slice(1);if(!h)return schliessen();if(h.startsWith('karte-'))return setzeKarte(h.slice(6));if(/^(q|eq|vo|ts|uc)\d+$/.test(h)&&!geladenIst){if(DRIN)sage(t('laedt'));ladeJetzt();await laedt;if(location.hash.slice(1)!==h)return;if(DRIN)sage('')}
+async function ausLink(){const h=location.hash.slice(1);if(!h)return schliessen();if(h.startsWith('karte-'))return setzeKarte(h.slice(6));if(/^(q|eq|vo|ts|uc)\d+$/.test(h)&&!geladenIst){if(DRIN)sage(t('laedt'));await laedt;if(location.hash.slice(1)!==h)return;if(DRIN)sage('')}
  const d=DATEN.find(d=>d.id===h)||DATEN.find(d=>slug(d.name)===h||(d.q||'').toLowerCase()===h)||daten.find(d=>d.q.toLowerCase()===h);if(d){springe(d)}}
 // Zufälliger Eintrag, ausgewählt oder sehr bekannt
 function zufall(){const a=DATEN.concat(daten).filter(d=>d!==offen&&(!d.kurz||d.n>=100));land=null;const d=a[Math.floor(Math.random()*a.length)];springe(d);melde(d)}
