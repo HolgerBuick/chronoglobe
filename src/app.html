@@ -118,6 +118,10 @@ aside h2{margin:8px 0 0;font-size:21px;line-height:1.25;text-wrap:balance}
 #tipp{position:fixed;z-index:4;pointer-events:none;max-width:260px;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.78);color:#eee;font-size:12px}#tipp[hidden]{display:none}
 /* Der Knopf in den Baukasten sieht in allen Apps gleich aus (dort VERTRAG.md, „Gemeinsame Bedienung“) */
 .bk-knopf { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none; } .bk-knopf[hidden] { display:none; }
+/* Zoomknöpfe: für Maus und Tastatur; am Handy zoomt man mit zwei Fingern */
+#zoomer{position:fixed;z-index:6;right:12px;bottom:calc(var(--fuss) + 4px);display:flex;flex-direction:column;overflow:hidden;border-radius:10px}
+#zoomer button{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:0;background:none}#zoomer button:hover{background:var(--knopf)}#zoomer button+button{border-top:1px solid var(--rand)}
+@media(max-width:899px),(max-height:480px),(hover:none){#zoomer{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Schmal (Handy, Hochformat): Seitenleiste und Zeitleiste bilden ein Blatt am unteren Rand */
@@ -184,6 +188,7 @@ aside{top:auto;left:0;right:0;width:auto;bottom:var(--fuss);max-height:min(58dvh
 <aside data-hb-zurueck="#zu" hidden><div class="kopf"><button id="davor" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="danach" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button id="teilenEreignis" data-t="teilen"></button><button id="mehrInfo" aria-expanded="false"></button><button id="zu" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure id="buehne"><img id="bild" alt="" hidden><figcaption><div id="info"></div><h2 id="titel"></h2></figcaption></figure><p id="text"></p><p id="suchLink"></p><a id="lernen" class="knopf" hidden target="_blank" rel="noopener" data-t="lernen"></a><div id="fakten"></div><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
 <div id="stapel" data-hb-zurueck="#stapelZu" hidden><div id="stapelKopf"><h2 id="stapelTitel"></h2><button id="stapelNah"></button><button id="stapelZu" class="iknopf">✕</button></div><div id="stapelFilter"></div><div id="stapelInhalt"></div></div>
 <div id="hinweis" role="status"></div>
+<div id="zoomer" class="glas"><button id="naeher"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="weiter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="ganzeErde"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17-3-3-3-14 0-17"/></svg></button></div>
 <footer class="glas">
 <div class="z"><button id="zurueck" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="play" class="iknopf"></button><button id="vor" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 <div id="leiste"><canvas id="dichte"></canvas><input type="range" id="zeit" min="0" max="1000" step="any"><div class="skala" id="skala"></div></div>
@@ -350,7 +355,7 @@ function wege(j){
  const e=ebene(), c=e.slice(4);
  // Bei einer Religion zeigen die Linien ihre Ausbreitung statt der Feldzüge; sie bleiben länger sichtbar
  const w=!$('wege').checked?[]:e.startsWith('rel')?RELIGIONEN.wege.filter(f=>(!c||f.r==c)&&j>=f.von&&j<=f.bis+(c?300:50)).map(f=>f.farbe?f:Object.assign(f,{farbe:RELIGION[f.r][0]})):modus=='karten'?[]:feldzuege(j), k=w.map(f=>f.de).join()+L;
- if(k!==feld_alt){feld_alt=k;globe.pathsData(w)}
+ if(k!==feld_alt){feld_alt=k;linien=w;ueberLinie=null;neuZeichnen=true}
 }
 function zeigeReligion(e,j){
  const c=e.slice(4), [titel,balken,unten,oben]=$('legende').children;
@@ -458,22 +463,89 @@ const zeitraum=f=>fmt(f.von)+(f.bis!=f.von?' – '+fmt(f.bis):'');
 const grad=(a,b,c,d)=>Math.hypot(a-c,((b-d+540)%360-180)*Math.cos((a+c)*Math.PI/360));
 // Punkte entlang einer Route, höchstens ein Grad auseinander
 const route=f=>f.fein||(f.fein=f.weg.flatMap(([a,b],i)=>{const n=f.weg[i+1];if(!n)return[[a,b]];const d=(n[1]-b+540)%360-180, k=Math.max(1,Math.ceil(Math.max(Math.abs(n[0]-a),Math.abs(d))));return Array.from({length:k},(_,s)=>[a+(n[0]-a)*s/k,b+d*s/k])}));
-// Linien sind zum genauen Treffen zu klein, deshalb zählt der Abstand auf dem Bildschirm
-function linieBei(o,x,y,grenze){
- let beste=null,min=grenze;
- for(const f of globe.pathsData()){let vor=null;
-  for(const [a,b] of route(f)){
-   if(grad(a,b,o.lat,o.lng)>25){vor=null;continue}
-   const q=globe.getScreenCoords(a,b,.008);
-   if(vor){const dx=q.x-vor.x,dy=q.y-vor.y,l=dx*dx+dy*dy,u=l?Math.max(0,Math.min(1,((x-vor.x)*dx+(y-vor.y)*dy)/l)):0,d=Math.hypot(vor.x+u*dx-x,vor.y+u*dy-y);if(d<min){min=d;beste=f}}
-   vor=q}
+// ---------- Feldzüge und Wege der Ausbreitung ----------
+// Gezeichnet auf der Fläche der Marken: weich geschwungen, dunkel gefasst, zum Ziel hin breiter, mit Pfeilspitze.
+let linien=[], zugAb=0;
+// Gedeckte Kartenfarben anstelle der grellen aus den Daten
+const TON={'#ffd24a':'#e8b04b','#ff7ad9':'#d37fb4','#4fd1ff':'#55b4d9','#ff5a36':'#e0674a','#9fd8ff':'#9dc3e6','#6ff29a':'#6cc08b','#ffa630':'#e8914a','#c9a2ff':'#a993dd','#fff48a':'#d9cc78','#ffffff':'#e4e8ef'};
+const ton2=f=>TON[f.farbe]||f.farbe;
+// Weiche Kurve durch die Wegpunkte (Catmull-Rom auf der Kugel), alle halbe Grad ein Punkt
+function schwung(f){
+ if(f.schwung)return f.schwung;
+ const R=Math.PI/180, P=f.weg.map(([a,b])=>[Math.cos(a*R)*Math.cos(b*R),Math.cos(a*R)*Math.sin(b*R),Math.sin(a*R)])
+  .filter((v,i,l)=>!i||Math.hypot(v[0]-l[i-1][0],v[1]-l[i-1][1],v[2]-l[i-1][2])>1e-4);
+ const aus=[], grad2=v=>{const l=Math.hypot(...v);return[Math.asin(v[2]/l)/R,Math.atan2(v[1],v[0])/R]};
+ const ab=(x,y)=>Math.max(1e-4,Math.sqrt(Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]))), misch=(x,y,a,b,t)=>x.map((v,i)=>((b-t)*v+(t-a)*y[i])/(b-a));
+ for(let i=0;i<P.length-1;i++){
+  const p1=P[i], p2=P[i+1], p0=P[i-1]||p1.map((v,k)=>2*v-p2[k]), p3=P[i+2]||p2.map((v,k)=>2*v-p1[k]);
+  const t1=ab(p0,p1), t2=t1+ab(p1,p2), t3=t2+ab(p2,p3);
+  const n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1],p2[2]-p1[2])/R*2));
+  for(let k=0;k<n;k++){const t=t1+(t2-t1)*k/n, a1=misch(p0,p1,0,t1,t), a2=misch(p1,p2,t1,t2,t), a3=misch(p2,p3,t2,t3,t);
+   aus.push(grad2(misch(misch(a1,a2,0,t2,t),misch(a2,a3,t1,t3,t),t1,t2,t)))}
  }
+ aus.push(f.weg[f.weg.length-1]);
+ return f.schwung=aus;
+}
+// Die sichtbaren Stücke einer Linie auf dem Bildschirm; u: Anteil des Wegs (0 Anfang, 1 Ziel)
+function stuecke(f){
+ const k=schwung(f), aus=[];let jetzt=null;
+ k.forEach(([a,b],i)=>{const s=ort(a,b);if(!s){jetzt=null;return}if(!jetzt)aus.push(jetzt=[]);s.u=i/(k.length-1);jetzt.push(s)});
+ return aus;
+}
+function spitze(g,p,q,gr){
+ const w=Math.atan2(q.y-p.y,q.x-p.x);g.save();g.translate(q.x,q.y);g.rotate(w);
+ g.beginPath();g.moveTo(gr*.75,0);g.lineTo(-gr*.75,-gr*.68);g.lineTo(-gr*.35,0);g.lineTo(-gr*.75,gr*.68);g.closePath();g.restore();
+}
+// Ein Band, das zum Ziel hin breiter wird: als Kette kurzer Striche mit runden Enden
+function band(g,teil,breit,farbe,plus){
+ g.strokeStyle=farbe;g.lineCap='round';g.lineJoin='round';
+ const n=10, len=teil.length-1;
+ for(let i=0;i<n&&len>0;i++){const von=Math.floor(len*i/n), bis=Math.floor(len*(i+1)/n);if(bis<=von)continue;
+  g.lineWidth=breit*(.45+.55*teil[bis].u)+plus;g.beginPath();g.moveTo(teil[von].x,teil[von].y);for(let k=von+1;k<=bis;k++)g.lineTo(teil[k].x,teil[k].y);g.stroke()}
+}
+function zeichneLinien(g){
+ if(!linien.length)return;
+ const anteil=zug&&zugAb?Math.min(1,(performance.now()-zugAb)/1100):1, weich=1-(1-anteil)**3;
+ const nah=Math.max(.8,Math.min(1.25,1.3/Math.sqrt(Math.max(.2,globe.pointOfView().altitude))));
+ // Gewähltes und Überfahrenes zuletzt, also oben
+ const rang=f=>f===zug?2:f===ueberLinie?1:0;
+ for(const f of linien.slice().sort((a,b)=>rang(a)-rang(b))){
+  const vorn=rang(f), breit=(vorn==2?5:vorn?4.4:3.4)*nah, farbe=ton2(f);
+  g.save();g.globalAlpha=zug&&f!==zug?.32:1;
+  for(const alle of stuecke(f)){
+   const teil=f===zug&&weich<1?alle.filter(p=>p.u<=weich):alle;if(teil.length<2)continue;
+   g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=vorn==2?9:5;g.shadowOffsetY=2;
+   band(g,teil,breit,'rgba(8,12,22,.72)',2.6);g.shadowColor='transparent';
+   band(g,teil,breit,farbe,0);
+   // Winkel entlang des Wegs zeigen die Richtung, auch wo das Ziel unter Marken liegt
+   let rest=50;for(let k=1;k<teil.length-1;k++){const v=teil[k-1],n=teil[k];rest+=Math.hypot(n.x-v.x,n.y-v.y);if(rest<(vorn?70:110))continue;rest=0;
+    g.save();g.translate(n.x,n.y);g.rotate(Math.atan2(n.y-v.y,n.x-v.x));const r=breit*(.45+.55*n.u)*.62;g.beginPath();g.moveTo(-r*.6,-r);g.lineTo(r*.6,0);g.lineTo(-r*.6,r);g.strokeStyle='rgba(8,12,22,.8)';g.lineWidth=1.5;g.stroke();g.restore()}
+   const q=teil[teil.length-1];let i=teil.length-2;while(i>0&&Math.hypot(q.x-teil[i].x,q.y-teil[i].y)<8)i--;
+   const p=teil[i], gr=breit*2.3;
+   // Spitze am Ziel; an Stücken, die am Rand der Kugel enden, keine
+   if(q.u>.999||f===zug&&weich<1){spitze(g,p,q,gr);g.lineWidth=2.4;g.strokeStyle='rgba(8,12,22,.72)';g.stroke();g.fillStyle=farbe;g.fill()}
+  }
+  // Anfang, und beim gewählten Feldzug alle Stationen
+  f.weg.forEach(([a,b],i)=>{if(i&&f!==zug||i==f.weg.length-1||i/(f.weg.length-1)>weich)return;const s=ort(a,b);if(!s)return;
+   scheibe(g,s.x,s.y,i?3.6:breit+1.4,'rgba(8,12,22,.85)');scheibe(g,s.x,s.y,i?2.2:breit,i?'#fff':farbe);if(!i)scheibe(g,s.x,s.y,breit*.4,'#fff')});
+  g.restore();
+ }
+}
+// Name an der Mitte des gewählten oder überfahrenen Wegs, sonst nah herangezoomt an allen, wo Platz ist
+function linienNamen(g,belegt){
+ for(const f of linien){const vorn=f===zug;if(!vorn&&(zug||globe.pointOfView().altitude>1.1))continue;
+  const k=schwung(f), [a,b]=k[Math.floor(k.length*.5)], s=ort(a,b);if(s&&s.nah>.5)schild(g,f[L],s.x,s.y+8,belegt,vorn)}
+}
+// Linien sind schmal, deshalb zählt der Abstand auf dem Bildschirm
+function linieBei(x,y,grenze){
+ let beste=null,min=grenze;
+ for(const f of linien)for(const teil of stuecke(f))for(let i=1;i<teil.length;i++){
+  const v=teil[i-1],q=teil[i],dx=q.x-v.x,dy=q.y-v.y,l=dx*dx+dy*dy,u=l?Math.max(0,Math.min(1,((x-v.x)*dx+(y-v.y)*dy)/l)):0,d=Math.hypot(v.x+u*dx-x,v.y+u*dy-y);if(d<min){min=d;beste=f}}
  return beste;
 }
+let ueberLinie=null;
 const weltGrund=()=>getComputedStyle(document.documentElement).getPropertyValue('--grund').trim()||'#060a13';
-const globe=new Globe($('globe')).width($('globe').clientWidth).height($('globe').clientHeight).globeImageUrl(BILD).backgroundColor(weltGrund()).atmosphereColor('#6fa8ff').atmosphereAltitude(.18)
- .pathPoints('weg').pathColor(f=>f.farbe).pathStroke(f=>f===zug?4:2).pathPointAlt(.008).pathDashLength(.04).pathDashGap(.015).pathDashAnimateTime(30000).pathTransitionDuration(0)
- .pathLabel(f=>`<b>${f[L]}</b><br>${fmt(f.von)}${f.bis!=f.von?' – '+fmt(f.bis):''}`);
+const globe=new Globe($('globe')).width($('globe').clientWidth).height($('globe').clientHeight).globeImageUrl(BILD).backgroundColor(weltGrund()).atmosphereColor('#6fa8ff').atmosphereAltitude(.18);
 globe.onZoom(({altitude})=>{const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;male()}});
 // Sobald das Erdbild steht, übernimmt die bemalte Fläche
 globe.onGlobeReady(async()=>{
@@ -483,6 +555,46 @@ globe.onGlobeReady(async()=>{
  m.map=scharf.textur;m.needsUpdate=true;alt.dispose();
 });
 globe.pointOfView({lat:40,lng:20,altitude:2});
+// ---------- Zoomen ----------
+// Mausrad und Trackpad selbst auswerten: Die Bibliothek bremst, je näher man kommt. Hier zählt jede Raste gleich viel,
+// die Fahrt ist weich, und die Stelle unter dem Zeiger bleibt unter dem Zeiger.
+const HOEHE=[.05,4];
+let zoomZiel=null, zoomAnker=null, zoomZeit=0;
+function zoomSchritt(jetzt){
+ if(zoomZiel===null)return;
+ const v=globe.pointOfView(), t=1-Math.exp(-Math.min(64,jetzt-zoomZeit)/60);zoomZeit=jetzt;
+ let h=v.altitude*Math.pow(zoomZiel/v.altitude,t);
+ const fertig=Math.abs(Math.log(h/zoomZiel))<.004;if(fertig)h=zoomZiel;
+ const c=globe.camera(), setze=w=>{globe.pointOfView(w);c.lookAt(0,0,0);c.updateMatrixWorld()};
+ const w={lat:v.lat,lng:v.lng,altitude:h};setze(w);
+ // Am Rand der Kugel würde das Nachführen ausschlagen; dort zoomt es zur Mitte
+ const a=zoomAnker;
+ if(a&&grad(a.lat,a.lng,v.lat,v.lng)<55)for(let i=0;i<3;i++){
+  const o=globe.toGlobeCoords(a.x,a.y);if(!o)break;
+  w.lat=Math.max(-85,Math.min(85,w.lat+a.lat-o.lat));w.lng+=((a.lng-o.lng+540)%360)-180;setze(w)}
+ if(fertig)zoomZiel=null;else requestAnimationFrame(zoomSchritt);
+}
+function zoomen(faktor,x,y){
+ const v=globe.pointOfView(), laeuft=zoomZiel!==null;
+ zoomZiel=Math.max(HOEHE[0],Math.min(HOEHE[1],(zoomZiel??v.altitude)*faktor));
+ const o=x===undefined?null:globe.toGlobeCoords(x,y);zoomAnker=o?{x,y,lat:o.lat,lng:o.lng}:null;
+ halt=null;
+ if(!laeuft){zoomZeit=performance.now();requestAnimationFrame(zoomSchritt)}
+}
+$('globe').addEventListener('wheel',e=>{
+ e.preventDefault();e.stopPropagation();
+ const r=$('globe').querySelector('canvas').getBoundingClientRect();
+ // Zeilen und Seiten in Bildpunkte; die Zwei-Finger-Geste am Trackpad (mit Strg) liefert viel kleinere Werte
+ let d=e.deltaY*(e.deltaMode==1?33:e.deltaMode==2?r.height:1)*(e.ctrlKey?6:1);
+ zoomen(Math.exp(Math.max(-300,Math.min(300,d))*.0032),e.clientX-r.left,e.clientY-r.top);
+},{capture:true,passive:false});
+$('globe').addEventListener('pointerdown',()=>zoomZiel=null,true);
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
+ if(e.key=='+'||e.key=='=')zoomen(1/1.5);else if(e.key=='-')zoomen(1.5)});
+$('naeher').onclick=()=>zoomen(1/1.6);$('weiter').onclick=()=>zoomen(1.6);
+$('ganzeErde').onclick=()=>{zoomZiel=null;globe.pointOfView({lat:globe.pointOfView().lat*.3,lng:globe.pointOfView().lng,altitude:schmal()?3.2:2},700)};
+for(const [i,de,en] of [['naeher','Vergrößern (+)','Zoom in (+)'],['weiter','Verkleinern (−)','Zoom out (−)'],['ganzeErde','Ganze Erde','Whole globe']]){
+ const x=L=='en'?en:de;$(i).title=x;$(i).setAttribute('aria-label',x)}
 // ---------- Marken ----------
 // Was auf dem Bildschirm zu dicht läge, wird zu einer Marke mit Anzahl gebündelt. Gebündelt wird auf der Kugel (je Zoomstufe),
 // damit beim Drehen nichts springt; gezeichnet wird auf eine eigene Fläche über dem Globus.
@@ -559,6 +671,7 @@ function zeichneMarken(){
  const w=globe.width(), h=globe.height(), dpr=Math.min(2,devicePixelRatio||1);
  if(fl.width!=Math.round(w*dpr)||fl.height!=Math.round(h*dpr)){fl.width=Math.round(w*dpr);fl.height=Math.round(h*dpr)}
  const g=fl.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ zeichneLinien(g);
  gezeichnet=[];
  for(const b of buendel){const s=ort(b.d.lat,b.d.lon);if(!s)continue;const r=groesseVon(b)*(.75+.25*s.nah);if(s.x<-r||s.y<-r||s.x>w+r||s.y>h+r)continue;gezeichnet.push({b,r,...s})}
  // Am Rand zuerst, vorn zuletzt: Vorderes liegt oben
@@ -567,6 +680,7 @@ function zeichneMarken(){
  const belegt=gezeichnet.map(m=>({x:m.x-m.r,y:m.y-m.r,w:2*m.r,h:2*m.r}));
  const s=offen&&ort(offen.lat,offen.lon);
  if(s){nadel(g,offen,s.x,s.y);schild(g,feld(offen,'name'),s.x,s.y+8,belegt,true)}
+ linienNamen(g,belegt);
  // Namen nah herangezoomt, wo Platz ist
  if(globe.pointOfView().altitude<.9)for(const m of gezeichnet.slice().reverse())if(m.b.alle.length==1&&m.b.d!==offen&&m.nah>.8)schild(g,feld(m.b.d,'name'),m.x,m.y+m.r+3,belegt);
 }
@@ -576,6 +690,7 @@ function zeichneMarken(){
  const c=globe.camera(), jetzt=c.matrixWorld.elements.join()+c.projectionMatrix.elements.join()+globe.width()+'x'+globe.height()+(offen?offen.id||offen.q:'')+L;
  const z=zoomStufe();
  if(z!==stufe){stufe=z;buendeln();neuZeichnen=true}
+ if(zug&&zugAb){neuZeichnen=true;if(performance.now()-zugAb>1100)zugAb=0}
  if(neuZeichnen||jetzt!==stand){stand=jetzt;neuZeichnen=false;zeichneMarken()}
 })();
 // Die Marke unter dem Zeiger; die oberste gewinnt, rand: wie weit daneben noch zählt
@@ -627,7 +742,7 @@ function angetippt(x,y,finger){
   halt={x,y};
   const nimm=m=>{if(m.alle.length>1)return stapelZeigen(m);stapelZu();zeige(m.d,true);melde(m.d)};
   let m=markeBei(x,y,finger?6:2);if(m)return nimm(m);
-  const f=linieBei(o,x,y,finger?20:9);if(f){stapelZu();return zeigeZug(f)}
+  const f=linieBei(x,y,finger?20:9);if(f){stapelZu();return zeigeZug(f)}
   if(m=markeBei(x,y,finger?14:4))return nimm(m);
   const p=gebietBei(o.lat,o.lng);if(p)return modus=='karten'?waehleLand(p.properties.iso):waehle(p);
  }
@@ -641,13 +756,13 @@ function angetippt(x,y,finger){
 }
 $('auf').onclick=()=>klappe(!document.body.classList.contains('auf'));
 // Name beim Überfahren mit der Maus; Marken und Feldzüge haben Vorrang
-{let weg=false,x,y,bald=false;
- globe.onPathHover(d=>{weg=!!d;if(d&&!ueber)$('tipp').hidden=true});
- const marken=b=>b!==ueber&&(ueber=b,neuZeichnen=true,$('globe').classList.toggle('zeigt',!!b));
- const zeigen=()=>{bald=false;const el=$('tipp'), b=markeBei(x,y,2);marken(b);
+{let x,y,bald=false;
+ const marken=(b,f=null)=>{if(b===ueber&&f===ueberLinie)return;ueber=b;ueberLinie=f;neuZeichnen=true;$('globe').classList.toggle('zeigt',!!(b||f))};
+ const zeigen=()=>{bald=false;const el=$('tipp'), b=markeBei(x,y,2), f=b?null:linieBei(x,y,8);marken(b,f);
   let html=null;
   if(b){const n=b.alle.length;html=b.alle.slice(0,n>4?3:4).map(d=>`<b>${sicher(feld(d,'name'))}</b> · ${fmt(d.jahr)}`).join('<br>')+(n>4?`<br>+ ${(n-3).toLocaleString(L)} ${L=='de'?'weitere':'more'}`:'')}
-  else{const o=!weg&&gemalt.tipp&&globe.toGlobeCoords(x,y), p=o&&gebietBei(o.lat,o.lng);if(p)html=gemalt.tipp(p)}
+  else if(f)html=`<b>${sicher(f[L])}</b><br>${zeitraum(f)}`;
+  else{const o=gemalt.tipp&&globe.toGlobeCoords(x,y), p=o&&gebietBei(o.lat,o.lng);if(p)html=gemalt.tipp(p)}
   el.hidden=html===null;if(el.hidden)return;el.innerHTML=html;const g=$('globe').getBoundingClientRect();el.style.left=Math.min(g.left+x+14,innerWidth-el.offsetWidth-4)+'px';el.style.top=g.top+y+16+'px'};
  $('globe').addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons){$('tipp').hidden=true;marken(null);return}
   const r=$('globe').querySelector('canvas').getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(!bald){bald=true;requestAnimationFrame(zeigen)}});
@@ -680,7 +795,7 @@ function eintrag(d,klick){
  b.innerHTML=`<i></i><b>${fmt(d.jahr)}</b><span>${sicher(feld(d,'name'))}</span>`;b.onclick=klick;b.ding=d;return b;
 }
 function zugEintrag(f){
- const b=document.createElement('button');b.className='eintrag zug';b.style.setProperty('--f',f.farbe);
+ const b=document.createElement('button');b.className='eintrag zug';b.style.setProperty('--f',ton2(f));
  b.innerHTML=`<i></i><b>${fmt(f.von)}</b><span>${sicher(f[L])}</span>`;
  b.onclick=()=>{setzeJahr(f.von);const [lat,lng]=f.weg[f.weg.length>>1], breit=Math.max(...f.weg.map(p=>Math.hypot(p[0]-lat,(p[1]-lng)*Math.cos(lat*Math.PI/180))));
   globe.pointOfView({lat,lng,altitude:Math.min(2.2,Math.max(.6,breit/28))*(schmal()?1.8:1)},900);zeigeZug(f)};
@@ -741,7 +856,7 @@ $('mehrInfo').onclick=()=>{const a=document.querySelector('aside');ganz(!a.class
 function zeigeZug(f){
  stopp(); const war=offen; offen=null; zug=f; $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen();
  if(war){adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
- const a=document.querySelector('aside');a.style.setProperty('--f',f.farbe);a.classList.add('zug');
+ const a=document.querySelector('aside');a.style.setProperty('--f',ton2(f));a.classList.add('zug');
  $('titel').textContent=f[L];$('info').innerHTML=[zeitraum(f),t(f.r?'ausbreitung':'feldzug'),f.r&&relName(f.r)].filter(Boolean).map(x=>`<span>${sicher(x)}</span>`).join('');
  for(const i of ['text','fakten','auszug','cc'])$(i).textContent='';
  bildWeg();$('lernen').hidden=true;
@@ -755,11 +870,11 @@ function zeigeZug(f){
   for(const [k,l] of [['stationen',stationen],['unterwegs',unterwegs]]){
    if(!l.length)continue;const h=document.createElement('h3');h.textContent=t(k);const g=document.createElement('div');g.className='karten';g.append(...l.map(kachel));$('mehrDazu').append(h,g)}
  }
- globe.pathStroke(x=>x===zug?4:2);neuZeichnen=true;
+ zugAb=matchMedia('(prefers-reduced-motion:reduce)').matches?0:performance.now();neuZeichnen=true;
  a.hidden=false;ganz(false);a.scrollTop=0;ruecke();markiere();
 }
 function zeige(d,hier){
- if(zug){zug=null;globe.pathStroke(()=>2);document.querySelector('aside').classList.remove('zug')}
+ if(zug){zug=null;document.querySelector('aside').classList.remove('zug');neuZeichnen=true}
  stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen(); if(!hier)globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
  document.querySelector('aside').style.setProperty('--f',KATS[d.kat][1]);$('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
  $('jahr').textContent=fmt(d.jahr);$('epoche').textContent=epoche(d.jahr);
@@ -776,7 +891,7 @@ let reihe=[];
 function markiere(){for(const b of $('inhalt').children){const da=!!b.ding&&(b.ding===offen||b.ding===zug);b.setAttribute('aria-current',da);if(da&&b.checkVisibility())b.scrollIntoView({block:'center'})}}
 function blaettern(s){if(!offen||!reihe.length)return;const i=reihe.indexOf(offen);let k;if(i>=0)k=i+s;else{const n=reihe.findIndex(d=>d.jahr>offen.jahr);k=s>0?(n<0?0:n):(n<0?reihe.length:n)-1}const d=reihe[(k+reihe.length)%reihe.length];zeige(d);melde(d)}
 $('davor').onclick=()=>blaettern(-1);$('danach').onclick=()=>blaettern(1);
-function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;if(zug){zug=null;a.classList.remove('zug');globe.pathStroke(()=>2)}neuZeichnen=true;ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
+function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;if(zug){zug=null;a.classList.remove('zug')}neuZeichnen=true;ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
 $('zu').onclick=schliessen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('aside').hidden)stapelZu();schliessen();listeSchliessen();$('menue').hidden=$('ebenen').hidden=true}});
 const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 // Zweite Reihe: Arten der gewählten Kategorie, dazu Nobelpreis und Welterbe
@@ -860,7 +975,7 @@ async function setzeKarte(id,jahr){
 function zuEreignissen(){
  if(modus!='karten')return;
  const j=jetztJahr(), zurueck=jahrVorher&&jahrVorher.auf===j?jahrVorher.j:j;
- stopp();schliessen();modus='ereignisse';STUETZ=ZEITSTRAHL;$('zeit').value=reglerVon(zurueck);markiert=null;karte=null;globe.pathStroke(()=>2);
+ stopp();schliessen();modus='ereignisse';STUETZ=ZEITSTRAHL;$('zeit').value=reglerVon(zurueck);markiert=null;karte=null;neuZeichnen=true;
  skalaBauen();zeigeModus();adresse();neu();dichte();masse();ruecke();
 }
 // Punkte: bei den Ereignissen an, in den Länderdaten aus, beides unter „Ebenen“ umschaltbar
