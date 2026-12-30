@@ -145,6 +145,15 @@ aside{top:auto;left:0;right:0;width:auto;bottom:var(--fuss);max-height:min(58dvh
 @media(max-width:439px){.z{justify-content:flex-start}#fenster{position:static;margin-left:auto;max-width:none}}
 @media(max-width:359px){header{left:8px;right:6px;gap:4px}nav{gap:4px}}
 @media(max-width:899px){h1.hb-name{text-shadow:0 1px 3px var(--grund),0 0 8px var(--grund)}}
+/* Schmal und allein geöffnet: Name und Knöpfe haben oben ihre eigene Leiste, die Weltkugel beginnt darunter (im Baukasten stehen Name und Suche schon darüber) */
+@media(max-width:899px) and (min-height:481px){
+body:not(.drin) header{top:0;left:0;right:0;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--tafel);border-bottom:1px solid var(--rand);box-shadow:0 6px 18px #0004}
+body:not(.drin) h1.hb-name{text-shadow:none;padding-left:4px;pointer-events:auto}
+body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
+body:not(.drin) #marke{top:calc(69px + env(safe-area-inset-top))}
+body:not(.drin) #jahrWahl{top:calc(111px + env(safe-area-inset-top))}
+}
+@media(max-width:359px){body:not(.drin) header{padding-left:8px;padding-right:6px}}
 /* In einer anderen Seite mit wenig Höhe: Globus, Zeitleiste und eine Zeile zum Ereignis */
 @media(max-height:480px){.drin{--links:0px}.drin :is(header>nav>*:not(#appAuf),#klima,#stand,#legende,#seite,#ebenen,#fenster,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
 .drin #marke{padding:2px 8px 4px}.drin header{top:6px;right:6px;justify-content:flex-end}.drin #marke{left:10px;top:6px}.drin #jahr{font-size:24px}.drin #epoche{font-size:12px}
@@ -880,7 +889,8 @@ function ruecke(){
   else{const seit=q.left>g.width/2?q.left-24-x:q.right+24-x;halt.x+=seit;globe.globeOffset([ox+seit,oy])}
   return;
  }
- globe.globeOffset(schmal()?[0,-(f+(auf?a.offsetHeight:$('seite').offsetHeight)-60)/2]:[0,-f/2]);
+ const oben=$('globe').offsetTop?0:60;   // was die Knöpfe oben von der Kugel verdecken (nichts, wenn sie ihre eigene Leiste haben)
+ globe.globeOffset(schmal()?[0,-(f+(auf?a.offsetHeight:$('seite').offsetHeight)-oben)/2]:[0,-f/2]);
 }
 const groesse=()=>globe.width($('globe').clientWidth).height($('globe').clientHeight);
 addEventListener('resize',()=>{groesse();masse();dichte();ruecke()});
