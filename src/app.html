@@ -202,7 +202,8 @@ aside{top:auto;left:0;right:0;width:auto;bottom:var(--fuss);max-height:min(58dvh
 <script>
 const DATEN=/*DATEN*/, LAENDER=/*LAENDER*/, FELDZUEGE=/*FELDZUEGE*/, REICHE_DE=/*REICHE*/, RELIGIONEN=/*RELIGIONEN*/, BILD="/*BILD*/";
 // Zeitleiste nicht linear: [Reglerposition, Jahr]
-const ZEITSTRAHL=[[0,-3000],[130,-500],[260,1],[380,1000],[500,1500],[680,1800],[820,1900],[1000,2025]];
+const HEUTE=new Date().getFullYear();
+const ZEITSTRAHL=[[0,-3000],[130,-500],[260,1],[380,1000],[500,1500],[680,1800],[820,1900],[1000,HEUTE]];
 // In den Weltkarten reicht der Regler nur über die Jahre, für die es Daten gibt
 let STUETZ=ZEITSTRAHL;
 const interp=(v,a,b)=>{for(let i=1;i<STUETZ.length;i++){const p=STUETZ[i-1],q=STUETZ[i];if(v<=q[a]||i==STUETZ.length-1)return p[b]+(v-p[a])/(q[a]-p[a])*(q[b]-p[b])}};
@@ -1210,8 +1211,8 @@ function dichte(){
   return;
  }
  const k=[kat,art,N,daten.length].join();
- if(saeulen.k!==k){const n=new Array(N).fill(0);for(const d of DATEN.concat(daten))if((kat=='alle'||d.kat==kat)&&(!art||passt(d))&&d.jahr>=-3000&&d.jahr<=2025)n[Math.min(N-1,Math.floor(reglerVon(d.jahr)/1000*N))]++;saeulen={k,n}}
- const {n}=saeulen,max=Math.max(...n,1),j=jahrVon(+$('zeit').value),f=+$('fenster').value,von=reglerVon(Math.max(-3000,j-f))/1000*N,bis=reglerVon(Math.min(2025,j+f))/1000*N;
+ if(saeulen.k!==k){const n=new Array(N).fill(0);for(const d of DATEN.concat(daten))if((kat=='alle'||d.kat==kat)&&(!art||passt(d))&&d.jahr>=-3000&&d.jahr<=HEUTE)n[Math.min(N-1,Math.floor(reglerVon(d.jahr)/1000*N))]++;saeulen={k,n}}
+ const {n}=saeulen,max=Math.max(...n,1),j=jahrVon(+$('zeit').value),f=+$('fenster').value,von=reglerVon(Math.max(-3000,j-f))/1000*N,bis=reglerVon(Math.min(HEUTE,j+f))/1000*N;
  g.fillStyle='#ffffff14';g.fillRect(von*w/N,0,(bis-von)*w/N,h);g.fillStyle=kat=='alle'?'#7fa2ee':KATS[kat][1];
  n.forEach((v,i)=>{if(v){const y=Math.max(2,Math.sqrt(v/max)*h);g.globalAlpha=i+1>=von&&i<=bis?1:.4;g.fillRect(i*w/N,h-y,w/N-devicePixelRatio,y)}});
 }
