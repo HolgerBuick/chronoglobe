@@ -83,6 +83,12 @@ footer{position:fixed;z-index:6;left:calc(var(--links) + 12px);right:12px;bottom
 #dichte{display:block;width:100%;height:28px}#zeit{display:block;width:100%;accent-color:var(--akzent);margin:0;height:22px}
 .skala{position:relative;height:16px;font-size:11px;color:var(--leise)}.skala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 #play{background:var(--akzent);border-color:var(--akzent);color:var(--auf-akzent);width:40px;border-radius:50%;min-height:40px}#play .ic{fill:currentColor;stroke:none}
+#regler{position:relative}#abschnitt{position:absolute;inset:0;pointer-events:none}
+#abschnitt i{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--akzent);opacity:.4}
+#abschnitt .griff{position:absolute;top:0;width:20px;height:22px;min-height:0;margin-left:-10px;padding:0;border:0;background:none;pointer-events:auto;touch-action:none;cursor:ew-resize}
+#abschnitt .griff::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:16px;border-radius:3px;background:var(--text);box-shadow:0 0 0 1.5px var(--tafel)}
+#abschnitt output{position:absolute;bottom:100%;transform:translateX(-50%);white-space:nowrap;padding:0 7px;border-radius:8px;background:var(--knopf);border:1px solid var(--rand);font-size:11px;line-height:16px;font-variant-numeric:tabular-nums;color:var(--text)}
+body.weltkarten #abschnitt{display:none}
 #fenster{width:9.5em;flex:none}body.weltkarten #fenster{visibility:hidden}
 
 /* Eintrag im Einzelnen: liegt dort, wo die Liste steht */
@@ -151,7 +157,7 @@ body:not(.drin) #jahrWahl{top:calc(111px + env(safe-area-inset-top))}
 }
 @media(max-width:359px){body:not(.drin) header{padding-left:8px;padding-right:6px}}
 /* In einer anderen Seite mit wenig Höhe: Globus, Zeitleiste und eine Zeile zum Ereignis */
-@media(max-height:480px){.drin{--links:0px}.drin :is(header>nav>*:not(#appAuf),#klima,#stand,#legende,#seite,#ebenen,#fenster,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
+@media(max-height:480px){.drin{--links:0px}.drin :is(header>nav>*:not(#appAuf),#klima,#stand,#legende,#seite,#ebenen,#fenster,#abschnitt,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
 .drin #marke{padding:2px 8px 4px}.drin header{top:6px;right:6px;justify-content:flex-end}.drin #marke{left:10px;top:6px}.drin #jahr{font-size:24px}.drin #epoche{font-size:12px}
 .drin footer{left:6px;right:6px;bottom:6px;padding:4px 8px;border-radius:12px}.drin .z{flex-wrap:nowrap}.drin #leiste{order:0;flex:1}.drin #play{min-height:34px;width:34px}
 .drin #stapel{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-height:calc(100% - 12px);border:1px solid var(--rand);border-radius:12px}
@@ -200,8 +206,8 @@ body:not(.drin) #jahrWahl{top:calc(111px + env(safe-area-inset-top))}
 <div id="zoomer" class="glas"><button id="naeher"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="weiter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="ganzeErde"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17-3-3-3-14 0-17"/></svg></button></div>
 <footer class="glas">
 <div class="z"><button id="zurueck" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="play" class="iknopf"></button><button id="vor" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-<div id="leiste"><canvas id="dichte"></canvas><input type="range" id="zeit" min="0" max="1000" step="any"><div class="skala" id="skala"></div></div>
-<select id="fenster"><option value="10">10</option><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="1000">1000</option><option value="9999"></option></select></div>
+<div id="leiste"><canvas id="dichte"></canvas><div id="regler"><input type="range" id="zeit" min="0" max="1000" step="any"><div id="abschnitt"><i></i><button type="button" class="griff" data-s="-1" role="slider"></button><button type="button" class="griff" data-s="1" role="slider"></button><output></output></div></div><div class="skala" id="skala"></div></div>
+<select id="fenster"><option value="auto" selected>Auto</option><option value="0">0</option><option value="10">10</option><option value="50">50</option><option value="100">100</option><option value="250">250</option><option value="1000">1000</option><option value="9999"></option></select></div>
 </footer>
 <script>/*LIB*/</script>
 <script>
@@ -225,14 +231,14 @@ let L=new URLSearchParams(location.search).get('lang')||merk||(navigator.languag
 const fmt=j=>j<0?`${-j} ${L=='de'?'v. Chr.':'BC'}`:`${j}`;
 const reich=n=>L=='de'?REICHE_DE[n]||n:n;
 const TEXTE={
-de:{appKurz:'App & Teilen',mEreignisse:'Ereignisse',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf ein Land für Verlauf und alle Zahlen.',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
+de:{auto:'Auto',einJahr:'1 Jahr',jahr:'Jahr',nur:'nur',abschnitt:'Zeitabschnitt',appKurz:'App & Teilen',mEreignisse:'Ereignisse',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf ein Land für Verlauf und alle Zahlen.',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
 quellen:'Erdbild in der Nähe: NASA GIBS (Blue Marble, Black Marble). Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
 zufall:'Zufälliges Ereignis',punkte:'Ereignisse als Punkte',alles:'Alle Kategorien',liste:'Liste',laedt:'Daten werden geladen …',ursachen:'Ursachen',folgen:'Folgen',lernen:'In der Lern-App üben',kasten:'Im Baukasten öffnen',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',feldzug:'Feldzug',ausbreitung:'Ausbreitung',stationen:'Stationen',unterwegs:'Unterwegs zur selben Zeit',wikiSuchen:'Auf Wikipedia suchen',liste:'Liste',geburten:'Kinder pro Frau',schuljahre:'Schuljahre (Durchschnitt)',groesse:'Körpergröße (Männer)',gMensch:'Menschen',gGesund:'Gesundheit',gBildung:'Bildung',gWirtschaft:'Wirtschaft & Energie',gKonflikt:'Konflikte',gReligion:'Religionen',rel:'Religionen',rel_c:'Christentum',rel_i:'Islam',rel_h:'Hinduismus',rel_b:'Buddhismus',rel_j:'Judentum',rel_s:'Sikhismus',rel_k:'Chinesische Religionen',rel_z:'Zoroastrismus',rel_n:'Shintō',auch:'auch',mehrheit:'vorherrschend',verbreitet:'bedeutende Minderheit',relHinweis:'Grobe Näherung nach heutigen Ländern',relQuelle:'von Hand gesetzt, grobe Näherung nach heutigen Ländern',leben:'Lebensdaten',alter:'Alter',jahreAlt:'Jahre',gestorben:'Gestorben in',nobel:'Nobelpreis',welterbe:'Welterbe',erbeSeit:'UNESCO-Welterbe seit',erbe:'UNESCO-Welterbe',ja:'ja',bildVon:'Bild: Wikimedia Commons (Urheber und Lizenz)',alleArten:'Alle Arten',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'Zeitreise starten',pause:'Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'Alle Einträge aus Wikidata',reiche:'Historische Reiche',wege:'Feldzüge und Ausbreitung',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
 ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',mehrInfo:'Mehr',wenigerInfo:'Weniger',zu:'Schließen',zeitleiste:'Zeitleiste',jahrWaehlen:'Jahr eingeben',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
 nacht:'Nachtlichter (heute, NASA)',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 },
-en:{appKurz:'App & Share',mEreignisse:'Events',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap a country for its history and all figures.',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
+en:{auto:'Auto',einJahr:'1 year',jahr:'year',nur:'only',abschnitt:'Time span',appKurz:'App & Share',mEreignisse:'Events',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap a country for its history and all figures.',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
 quellen:'Close-up imagery: NASA GIBS (Blue Marble, Black Marble). Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
 zufall:'Random event',punkte:'Events as dots',alles:'All categories',liste:'List',laedt:'Loading data …',ursachen:'Causes',folgen:'Consequences',lernen:'Practise in the learning app',kasten:'Open in Baukasten',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',feldzug:'Campaign',ausbreitung:'Spread',stationen:'Stages',unterwegs:'Along the way at the time',wikiSuchen:'Search on Wikipedia',liste:'List',geburten:'Children per woman',schuljahre:'Years of schooling (average)',groesse:'Body height (men)',gMensch:'People',gGesund:'Health',gBildung:'Education',gWirtschaft:'Economy & energy',gKonflikt:'Conflicts',gReligion:'Religions',rel:'Religions',rel_c:'Christianity',rel_i:'Islam',rel_h:'Hinduism',rel_b:'Buddhism',rel_j:'Judaism',rel_s:'Sikhism',rel_k:'Chinese religions',rel_z:'Zoroastrianism',rel_n:'Shinto',auch:'also',mehrheit:'predominant',verbreitet:'significant minority',relHinweis:'Rough approximation by present-day countries',relQuelle:'set by hand, rough approximation by present-day countries',leben:'Lifetime',alter:'Age',jahreAlt:'years',gestorben:'Died in',nobel:'Nobel Prize',welterbe:'World Heritage',erbeSeit:'UNESCO World Heritage since',erbe:'UNESCO World Heritage',ja:'yes',bildVon:'Image: Wikimedia Commons (author and licence)',alleArten:'All types',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'Start time travel',pause:'Pause',jahre:'years',alleZeiten:'all times',mehr:'All entries from Wikidata',reiche:'Historical realms',wege:'Campaigns and spread',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
 ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',mehrInfo:'More',wenigerInfo:'Less',zu:'Close',zeitleiste:'Timeline',jahrWaehlen:'Enter a year',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
@@ -255,7 +261,7 @@ const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return
 const hole=u=>fetch(u).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
 // Grenzen und Länderfarben werden ins Erdbild gemalt: als 3D-Flächen auf der Kugel brauchte jedes Jahr Sekunden
 const B=4096, H=2048, flaechenbild=t=>{const c=document.createElement('canvas');c.width=B/t;c.height=H/t;const g=c.getContext('2d');g.scale(1/t,1/t);return{c,g,textur:null}};
-// Scharf im Stillstand, halb so fein während Zeitreise, Schieben und gedrückten Pfeilen
+// Scharf im Stillstand und in der Zeitreise, halb so fein beim Schieben und bei gedrückten Pfeilen
 const scharf=flaechenbild(1), grob=flaechenbild(2);
 let bewegtBis=0, ruhe;
 function bewegt(){bewegtBis=performance.now()+400;clearTimeout(ruhe);ruhe=setTimeout(male,420)}
@@ -307,20 +313,34 @@ function nasaBild(ebene,w,o,x,s,bw,bh){
  e.bild.src=url;
  if(nasa.size>16)nasa.delete(nasa.keys().next().value);
 }
+// Sichtbarer Ausschnitt der Kugel in Grad, aus Stichproben über den Bildschirm
+function sichtKasten(v){
+ const W=globe.width(), H=globe.height(), N=16;let s=v.lat,n=v.lat,w=0,o=0,rand=false;
+ for(let i=0;i<=N;i++)for(let k=0;k<=N;k++){const p=globe.toGlobeCoords(i/N*W,k/N*H);if(!p){rand=true;continue}
+  const d=((p.lng-v.lng+540)%360)-180;s=Math.min(s,p.lat);n=Math.max(n,p.lat);w=Math.min(w,d);o=Math.max(o,d)}
+ // Am Rand der Kugel ändern sich die Grade schnell; steht ein Pol im Bild, gehört der ganze Umfang dazu
+ const zu=rand?10:1, pol=[90,-90].some(a=>{const h=Math.acos(1/(1+v.altitude))*180/Math.PI;if(Math.abs(a-v.lat)>h)return false;const q=globe.getScreenCoords(a,0);return q.x>=0&&q.x<=W&&q.y>=0&&q.y<=H});
+ s=Math.max(-85,s-zu);n=Math.min(85,n+zu);
+ if(pol||o-w>330){w=-180;o=180}else{w-=zu;o+=zu}
+ return{s,n,w:v.lng+w,o:v.lng+o};
+}
 function nahMalen(){
  nahTimer=0;if(!nahNetz||!nahGrund)return;
  const {v,ppd,rho}=blickfeld();
- if(rho>24){nahNetz.visible=false;nahStand=null;return}
- const bewegt_=!!lauf||performance.now()<bewegtBis, alt=nahStand;
- const drin=alt&&alt.nr===nahNr&&Math.abs(Math.log(ppd/alt.ppd))<.3&&v.lat-rho>=alt.s&&v.lat+rho<=alt.n&&
-  Math.abs(((v.lng-(alt.w+alt.o)/2+540)%360)-180)+rho/Math.cos(v.lat*Math.PI/180)<=(alt.o-alt.w)/2;
+ // Nah: feines Stück mit NASA-Bild. Mittlerer Abstand: sobald das Erdbild (11 Bildpunkte je Grad) sichtbar vergrößert würde
+ const nah=rho<=24;let dpr=Math.min(2,devicePixelRatio||1);
+ if(!nah&&ppd*dpr<17){nahNetz.visible=false;nahStand=null;return}
+ const bewegt_=performance.now()<bewegtBis, alt=nahStand, k_=sichtKasten(v);
+ const mitte=alt&&(alt.w+alt.o)/2, versatz=alt?((k_.w+k_.o)/2-mitte+540)%360-180:0;
+ const drin=alt&&alt.nr===nahNr&&alt.nah===nah&&Math.abs(Math.log(ppd/alt.ppd))<.3&&k_.s>=alt.s&&k_.n<=alt.n&&
+  (alt.o-alt.w>=360||Math.abs(versatz)+(k_.o-k_.w)/2<=(alt.o-alt.w)/2);
  if(drin){nahNetz.visible=true;return}
- const halb=Math.max(.5,rho*1.2), raster=2**Math.ceil(Math.log2(halb/8)), ab=x=>Math.floor(x/raster)*raster, auf=x=>Math.ceil(x/raster)*raster;
- const s=Math.max(-85,ab(v.lat-halb)), n=Math.min(85,auf(v.lat+halb)), breit=halb/Math.max(.15,Math.cos(Math.max(Math.abs(s),Math.abs(n))*Math.PI/180));
- const w=ab(v.lng-breit), o=auf(v.lng+breit), dl=o-w, dh=n-s;
- let dpr=Math.min(2,devicePixelRatio||1);
- let W=dl*Math.cos(v.lat*Math.PI/180)*ppd*dpr, Hh=dh*ppd*dpr;
- const kappe=Math.min(1,(bewegt_?1536:3072)/Math.max(W,Hh));W=Math.round(W*kappe);Hh=Math.round(Hh*kappe);dpr*=kappe;
+ const rf=(k_.n-k_.s)*.08, rl=(k_.o-k_.w)*.08, raster=2**Math.ceil(Math.log2(Math.max(.5,(k_.n-k_.s)/2)/8)), ab=x=>Math.floor(x/raster)*raster, auf=x=>Math.ceil(x/raster)*raster;
+ const s=Math.max(-85,ab(k_.s-rf)), n=Math.min(85,auf(k_.n+rf));
+ let w=ab(k_.w-rl), o=auf(k_.o+rl);if(o-w>=360){w=-180;o=180}
+ const dl=o-w, dh=n-s;
+ let W=dl*Math.max(.3,Math.cos(v.lat*Math.PI/180))*ppd*dpr, Hh=dh*ppd*dpr;
+ const kappe=Math.min(1,(bewegt_?2048:nah||schmal()?3072:4096)/Math.max(W,Hh));W=Math.round(W*kappe);Hh=Math.round(Hh*kappe);dpr*=kappe;
  const c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d');g.imageSmoothingQuality='high';
  // Ein Bild mit Grenzen w, s, o, n an seine Stelle legen (auch über die Datumsgrenze)
  const lege=(bild,bw,bs,bo,bn)=>{for(const k of [-360,0,360]){
@@ -329,8 +349,8 @@ function nahMalen(){
   g.drawImage(bild,(l-k-bw)*fx,(bn-ob)*fy,(r-l)*fx,(ob-u)*fy,(l-w)/dl*W,(n-ob)/dh*Hh,(r-l)/dl*W+.5,(ob-u)/dh*Hh+.5)}};
  lege(nahGrund.bild,-180,-90,180,90);
  const ebene=nahGrund.nacht?'VIIRS_Black_Marble':'BlueMarble_ShadedRelief_Bathymetry';
- for(const e of [...nasa.values()].filter(e=>e.da&&e.ebene===ebene).sort((a,b)=>a.fein-b.fein))lege(e.bild,e.w,e.s,e.o,e.n);
- if(!bewegt_)for(const k of [-360,0,360]){const l=Math.max(w,k-180), r=Math.min(o,k+180);if(r<=l)continue;
+ if(nah)for(const e of [...nasa.values()].filter(e=>e.da&&e.ebene===ebene).sort((a,b)=>a.fein-b.fein))lege(e.bild,e.w,e.s,e.o,e.n);
+ if(nah&&!bewegt_&&!lauf)for(const k of [-360,0,360]){const l=Math.max(w,k-180), r=Math.min(o,k+180);if(r<=l)continue;
   nasaBild(ebene,l-k,n,r-k,s,Math.max(1,Math.round(Math.min((r-l)/dl*W,(r-l)*240))),Math.max(1,Math.round(Math.min(Hh,dh*240))))}
  // Grenzen und Flächen in der Feinheit dieses Ausschnitts
  let liste=gemalt.f;
@@ -346,9 +366,9 @@ function nahMalen(){
  for(const p of liste)for(const q of stuecke_(p)){if(gemalt.fuellung){g.fillStyle=gemalt.fuellung(p);g.fill(q,'evenodd')}g.stroke(q)}
  if(marke_){g.lineWidth=2.6*dpr;g.strokeStyle='#fff';for(const q of stuecke_(marke_))g.stroke(q)}
  const textur=new nahNetz.textur(c);textur.colorSpace=nahNetz.farbraum;textur.anisotropy=nahNetz.aniso;textur.needsUpdate=true;
- const form=new nahNetz.form(100.01,96,96,(w+180)*Math.PI/180,dl*Math.PI/180,(90-n)*Math.PI/180,dh*Math.PI/180);
+ const form=new nahNetz.form(100.01,Math.min(360,Math.max(96,Math.ceil(dl))),Math.min(180,Math.max(96,Math.ceil(dh))),(w+180)*Math.PI/180,dl*Math.PI/180,(90-n)*Math.PI/180,dh*Math.PI/180);
  nahNetz.geometry.dispose();nahNetz.geometry=form;nahNetz.material.map?.dispose();nahNetz.material.map=textur;nahNetz.material.needsUpdate=true;
- nahNetz.visible=true;nahStand={w,s,o,n,ppd,nr:nahNr};
+ nahNetz.visible=true;nahStand={w,s,o,n,ppd,nah,nr:nahNr};
 }
 // Höchstens alle 120 ms
 function nahPlanen(){nahTimer=nahTimer||setTimeout(nahMalen,120)}
@@ -366,7 +386,7 @@ const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(async()=>{
  try{
   const bild=await erdbild($('nacht').checked&&modus!='karten'?'ebenen/nacht.jpg':BILD).catch(()=>erdbild(BILD));
   malt=null;
-  const ziel=lauf||performance.now()<bewegtBis?grob:scharf, stift=ziel.g;
+  const ziel=performance.now()<bewegtBis?grob:scharf, stift=ziel.g;
   stift.drawImage(bild,0,0,B,H);
   stift.lineWidth=Math.max(1,2.6*zoom);stift.lineJoin='round';stift.strokeStyle=gemalt.rand;
   for(const p of gemalt.f){const w=pfad(p);if(gemalt.fuellung){stift.fillStyle=gemalt.fuellung(p);stift.fill(w,'evenodd')}stift.stroke(w)}
@@ -530,6 +550,9 @@ let geladenIst=false;laedt.then(()=>geladenIst=true);
 let zusatz={};laedt.then(()=>hole('punkte/zusatz.json')).then(z=>{zusatz=z;if(kat!='alle'&&modus!='karten')neu();if(offen){fuelleFakten(offen);wikipedia(offen);verwandt(offen)}},()=>{});
 const plus=d=>d.q&&zusatz[d.q]||{};
 const commons=(datei,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(datei)}?width=${w}`;
+// Zeitabschnitt: ± so viele Jahre um das gewählte Jahr (0 = nur dieses, 9999 = alle). „Auto“ wird zur Gegenwart hin schmaler
+const autoFenster=j=>j>=1900?2:j>=1800?5:j>=1500?10:j>=500?25:j>=-500?50:100;
+const fensterF=j=>$('fenster').value=='auto'?autoFenster(j):+$('fenster').value;
 const imFenster=(d,j,f)=>f==9999||Math.abs(d.jahr-j)<=f;
 // Höchstens so viele Punkte, gerecht auf die Kategorien verteilt
 function auswahl(liste,max){
@@ -1024,7 +1047,7 @@ const artName={};
 function neu(){
  stapelZu();
  if(modus=='karten')return neuKarte();
- const j=jahrVon(+$('zeit').value)||1, f=+$('fenster').value;
+ const j=jahrVon(+$('zeit').value)||1, f=fensterF(j);
  const quelle=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>!land||land.drin(d));
  const zeit=quelle.filter(d=>imFenster(d,j,f)), zahl={alle:zeit.length};
  for(const d of zeit)zahl[d.kat]=(zahl[d.kat]||0)+1;
@@ -1208,6 +1231,7 @@ $('zahlen').onclick=()=>setzeKarte(dabei(karteId)?karteId:'geburten');
 // Balken über der Zeitleiste: wo gibt es wie viel; das gewählte Zeitfenster leuchtet
 let saeulen={};
 function dichte(){
+ abschnitt();
  const c=$('dichte'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio,g=c.getContext('2d'),N=Math.max(1,Math.round(c.clientWidth/5));
  // In einer Weltkarte: wie viele Länder je Jahr einen Wert haben
  if(modus=='karten'){
@@ -1218,15 +1242,47 @@ function dichte(){
  }
  const k=[kat,art,N,daten.length].join();
  if(saeulen.k!==k){const n=new Array(N).fill(0);for(const d of DATEN.concat(daten))if((kat=='alle'||d.kat==kat)&&(!art||passt(d))&&d.jahr>=-3000&&d.jahr<=HEUTE)n[Math.min(N-1,Math.floor(reglerVon(d.jahr)/1000*N))]++;saeulen={k,n}}
- const {n}=saeulen,max=Math.max(...n,1),j=jahrVon(+$('zeit').value),f=+$('fenster').value,von=reglerVon(Math.max(-3000,j-f))/1000*N,bis=reglerVon(Math.min(HEUTE,j+f))/1000*N;
+ const {n}=saeulen,max=Math.max(...n,1),j=jahrVon(+$('zeit').value),f=fensterF(j),von=reglerVon(Math.max(-3000,j-f-.5))/1000*N,bis=reglerVon(Math.min(HEUTE,j+f+.5))/1000*N;
  g.fillStyle='#ffffff14';g.fillRect(von*w/N,0,(bis-von)*w/N,h);g.fillStyle=kat=='alle'?'#7fa2ee':KATS[kat][1];
  n.forEach((v,i)=>{if(v){const y=Math.max(2,Math.sqrt(v/max)*h);g.globalAlpha=i+1>=von&&i<=bis?1:.4;g.fillRect(i*w/N,h-y,w/N-devicePixelRatio,y)}});
 }
+// Griffe links und rechts vom Jahresregler: ziehen ändert den Zeitabschnitt, darüber steht, welche Jahre er umfasst
+const STUFEN=[0,1,2,3,5,7,10,15,20,25,35,50,75,100,150,250,500,1000,9999];
+const fensterName=v=>v=='auto'?t('auto'):v=='9999'?t('alleZeiten'):v=='0'?t('einJahr'):`± ${v} ${v=='1'?t('jahr'):t('jahre')}`;
+let gezogen=null;
+function abschnitt(){
+ const b=$('abschnitt'), w=b.clientWidth;if(!w||modus=='karten')return;
+ const j=jetztJahr(), f=fensterF(j), von=Math.max(-3000,j-f), bis=Math.min(HEUTE,j+f);
+ // Mitte des Reglerknopfs: er läuft von 8 px bis Breite − 8 px
+ const x=r=>8+r/1000*(w-16), m=x(+$('zeit').value), l=x(reglerVon(von-.5<-3000?-3000:von-.5)), r=x(reglerVon(Math.min(HEUTE,bis+.5)));
+ const [band,gl,gr,aus]=b.children;
+ band.style.left=l+'px';band.style.width=Math.max(0,r-l)+'px';
+ for(const [g,s,kante] of [[gl,-1,l],[gr,1,r]]){
+  let p=s<0?Math.min(kante,m-18):Math.max(kante,m+18);p=Math.max(2,Math.min(w-2,p));
+  if(gezogen&&gezogen.s==s)p=Math.max(2,Math.min(w-2,gezogen.px));
+  g.style.left=p+'px';g.hidden=!gezogen&&(p-m)*s<14;
+  g.setAttribute('aria-valuetext',fensterName(String(f)));
+ }
+ aus.textContent=f==9999?t('alleZeiten'):f==0?`${t('nur')} ${fmt(j)}`:`${fmt(von)} – ${fmt(bis)}`;
+ const hb=aus.offsetWidth/2;aus.style.left=Math.max(hb,Math.min(w-hb,m))+'px';
+}
+function setzeAbschnitt(i){
+ const f=String(STUFEN[Math.max(0,Math.min(STUFEN.length-1,i))]), s=$('fenster');
+ if(![...s.options].some(o=>o.value==f)){s.querySelector('[data-frei]')?.remove();const o=new Option(fensterName(f),f);o.dataset.frei=1;s.add(o,[...s.options].find(x=>+x.value>+f)||null)}
+ if(s.value!=f){s.value=f;if(offen||zug)schliessen();neu()}else abschnitt();
+}
+const griffStufe=()=>{const f=fensterF(jetztJahr());return STUFEN.reduce((a,v,i)=>Math.abs(v-f)<Math.abs(STUFEN[a]-f)?i:a,0)};
+for(const g of document.querySelectorAll('.griff')){const s=+g.dataset.s;
+ g.onpointerdown=e=>{if(e.button)return;e.preventDefault();stopp();g.setPointerCapture(e.pointerId);gezogen={s,x:e.clientX,px:parseFloat(g.style.left),start:parseFloat(g.style.left),i:griffStufe()}};
+ g.onpointermove=e=>{if(!gezogen)return;const d=e.clientX-gezogen.x;gezogen.px=gezogen.start+d;bewegt();setzeAbschnitt(gezogen.i+Math.round(s*d/9))};
+ g.onpointerup=g.onpointercancel=()=>{if(!gezogen)return;gezogen=null;ruht();abschnitt()};
+ g.onkeydown=e=>{const d={ArrowLeft:-s,ArrowRight:s,ArrowUp:1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();setzeAbschnitt(griffStufe()+d)};
+}
+new ResizeObserver(()=>dichte()).observe($('regler'));
 let lauf, reise=0, bildFertig;
 const ZEICHEN={play:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'};
 const abspielKnopf=()=>{const k=lauf?'pause':'play';$('play').innerHTML=ZEICHEN[k];$('play').title=t(k);$('play').setAttribute('aria-label',t(k))};
 function stopp(){if(lauf)male();clearTimeout(lauf);lauf=null;abspielKnopf()}
-function gehe(schritt){$('zeit').value=+$('zeit').value+schritt;if(offen||zug)schliessen();neu()}
 function setzeJahr(j,s=1){j=Math.max(STUETZ[0][1],Math.min(STUETZ[STUETZ.length-1][1],j))||(s<0?-1:1);stopp();if(offen||zug)schliessen();$('zeit').value=reglerVon(j);neu();dichte()}
 for(const [id,s] of [['zurueck',-1],['vor',1]]){const b=$(id);let warte;
  const schritt=(n=1)=>setzeJahr((jahrVon(+$('zeit').value)||1)+s*n,s), ende=()=>{clearTimeout(warte);if(bewegtBis)ruht()};
@@ -1238,16 +1294,18 @@ $('vChr').onclick=()=>{$('vChr').setAttribute('aria-pressed',$('vChr').getAttrib
 $('jahrWahl').onsubmit=e=>{e.preventDefault();const n=parseInt($('jahrZahl').value.replace(/\D/g,''),10);if(n)setzeJahr($('vChr').getAttribute('aria-pressed')=='true'?-n:n);jahrZu();$('jahrZahl').blur()};
 $('jahrWahl').onkeydown=e=>{if(e.key=='Escape'){e.stopPropagation();jahrZu()}};
 addEventListener('pointerdown',e=>{if(!e.target.closest('#jahrWahl,#jahr'))jahrZu()});
-$('play').onclick=()=>{if(lauf)return stopp();if(+$('zeit').value>=1000)$('zeit').value=0;
+// Zeitreise: Jahr für Jahr; nur bei breitem Zeitabschnitt (ferne Zeiten) entsprechend größere Schritte
+const TAKT=800;
+$('play').onclick=()=>{if(lauf)return stopp();if(jetztJahr()>=STUETZ[STUETZ.length-1][1])$('zeit').value=0;
  const dies=++reise, weiter=async()=>{
-  const ab=performance.now();
-  // In einer Weltkarte in ganzen Jahren, etwa 60 Schritte vom Anfang bis zum Ende
-  if(modus=='karten'&&STUETZ!==ZEITSTRAHL){const a=STUETZ[0][1],b=STUETZ[1][1];$('zeit').value=reglerVon(Math.min(b,jetztJahr()+Math.max(1,Math.round((b-a)/60))));neu()}else gehe(3);
+  const ab=performance.now(), j=jetztJahr(), ende=STUETZ[STUETZ.length-1][1], f=modus=='karten'?0:fensterF(j);
+  const n=Math.min(ende,j+(f==9999?1:Math.max(1,Math.round(f/12))));
+  $('zeit').value=reglerVon(n);if(offen||zug)schliessen();neu();
   const d=modus!='karten'&&gezeigt[gezeigt.length-1];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);
   await bildFertig;await new Promise(ja=>requestAnimationFrame(()=>requestAnimationFrame(ja)));
   if(!lauf||dies!==reise)return;
-  if(+$('zeit').value>=1000)return stopp();
-  lauf=setTimeout(weiter,Math.max(0,450-(performance.now()-ab)));
+  if(n>=ende)return stopp();
+  lauf=setTimeout(weiter,Math.max(0,TAKT-(performance.now()-ab)));
  };
  lauf=setTimeout(weiter,450);abspielKnopf()};
 $('zeit').oninput=()=>{bewegt();stopp();if(offen||zug)schliessen();neu()};
@@ -1293,7 +1351,7 @@ function beschrifte(){
 
  for(const i of ['zu','ebenenZu']){$(i).setAttribute('aria-label',t('zu'));$(i).title=t('zu')} $('vChr').textContent=L=='de'?'v. Chr.':'BC'; $('jahr').title=$('jahrZahl').ariaLabel=t('jahrWaehlen'); $('zeit').setAttribute('aria-label',t('zeitleiste')); document.querySelector('hb-suche').setAttribute('platz',t('suchen')); abspielKnopf();
  for(const [k,b] of [['davor','davor'],['danach','danach'],['frueher','zurueck'],['spaeter','vor'],['ebenen','ebenenAuf'],['liste','auf']]){$(b).title=t(k);$(b).setAttribute('aria-label',t(k))}
- for(const o of $('fenster').options)o.textContent=o.value=='9999'?t('alleZeiten'):`± ${o.value} ${t('jahre')}`;
+ for(const o of $('fenster').options)o.textContent=fensterName(o.value);for(const g of document.querySelectorAll('.griff'))g.setAttribute('aria-label',t('abschnitt'));
  skalaBauen();zeigeModus();
 }
 $('sprache').onclick=()=>{L=L=='de'?'en':'de';worte=new WeakMap();try{localStorage.setItem('sprache',L)}catch{}

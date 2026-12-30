@@ -53,6 +53,10 @@ Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit Bereichsschalter, einem Auswahlfeld und darunter dem Inhalt; die Zeitleiste über bzw. unter dem Globus; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Baukasten und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Ereignisse stehen als Marken auf einer eigenen Fläche über dem Globus: Was zu dicht läge, wird gebündelt (Anzahl, Ring in den Anteilen der Kategorien); Antippen eines Bündels listet alles darunter an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
 
+## Zeitabschnitt und Zeitreise
+
+Der Zeitabschnitt (± Jahre um das gewählte Jahr) steht als Band am Jahresregler; die zwei Griffe ändern ihn bis auf ein einzelnes Jahr. „Auto“ (Voreinstellung) wird zur Gegenwart hin schmaler (`autoFenster`). Die Zeitreise geht Jahr für Jahr (alle 0,8 s), nur bei breitem Abschnitt in größeren Schritten.
+
 ## Länderdaten
 
 Auswahlfeld mit allen Karten nach Themen, darunter Farbskala, Weltwert, Rangliste und Länderprofil (alle Kennzahlen eines Landes mit Verlauf). Der Regler reicht dann nur über die Jahre mit Daten; die Balken darüber zeigen, für wie viele Länder es je Jahr Werte gibt. Jede Karte hat eine Adresse (`#karte-geburten`, `#karte-rel_i`) und steht auch in der Suche. Neue Karte: Datei in `ebenen/`, dann in `src/app.html` in `THEMEN`, `KARTE_INFO`, `SKALEN` und `TEXTE` eintragen.
