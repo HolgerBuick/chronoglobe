@@ -43,9 +43,13 @@ und die Welttemperatur ([NASA GISTEMP](https://github.com/datasets/global-temp))
 Lebenserwartung, Kindersterblichkeit, Lese- und Schreibfähigkeit, Stadtbevölkerung, Kalorien, Kinder pro Frau, Schuljahre und Körpergröße kommen aus dem Archiv [owid-datasets](https://github.com/owid/owid-datasets) (Gapminder, UN, Clio Infra u. a.).
 Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
-## Weltkarten
+## Oberfläche
 
-Der Umschalter „Ereignisse | Weltkarten“ unten führt zu den Länderkarten: Themen und Karten als Knöpfe, eine Tafel mit Farbskala, Weltwert, Rangliste und Länderprofil (alle Kennzahlen eines Landes mit Verlauf). Der Regler reicht dann nur über die Jahre mit Daten; die Balken darüber zeigen, für wie viele Länder es je Jahr Werte gibt. Jede Karte hat eine Adresse (`#karte-geburten`, `#karte-rel_i`) und steht auch in der Suche. Neue Karte: Datei in `ebenen/`, dann in `src/app.html` in `THEMEN`, `KARTE_INFO`, `SKALEN` und `TEXTE` eintragen.
+Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit Bereichsschalter, einem Auswahlfeld und darunter dem Inhalt; die Zeitleiste über bzw. unter dem Globus; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Baukasten und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
+
+## Länderdaten
+
+Auswahlfeld mit allen Karten nach Themen, darunter Farbskala, Weltwert, Rangliste und Länderprofil (alle Kennzahlen eines Landes mit Verlauf). Der Regler reicht dann nur über die Jahre mit Daten; die Balken darüber zeigen, für wie viele Länder es je Jahr Werte gibt. Jede Karte hat eine Adresse (`#karte-geburten`, `#karte-rel_i`) und steht auch in der Suche. Neue Karte: Datei in `ebenen/`, dann in `src/app.html` in `THEMEN`, `KARTE_INFO`, `SKALEN` und `TEXTE` eintragen.
 
 ## Religionen
 
