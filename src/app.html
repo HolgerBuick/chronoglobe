@@ -30,9 +30,9 @@ header>*{pointer-events:auto}
 .eintrag{display:flex;gap:9px;width:100%;text-align:left;align-items:baseline;background:none;border-color:transparent;border-radius:8px;padding:5px 8px;min-height:0}
 .eintrag i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--f)}.eintrag b{flex:none;font-weight:600;font-size:12px;color:var(--leise);min-width:4.6em}.eintrag span{flex:1}.eintrag em{color:var(--akzent);font-style:normal}
 nav{display:flex;gap:8px}h1.hb-name{margin-bottom:-14px!important}
-#liste{position:fixed;z-index:4;left:14px;top:190px;bottom:var(--fuss,200px);width:300px;overflow:auto;padding:0 6px 6px}
+#liste{display:none;position:fixed;z-index:4;left:14px;top:190px;bottom:var(--fuss,200px);width:300px;overflow:auto;padding:0 6px 6px}
 #listeKopf{position:sticky;top:0;z-index:1;background:var(--tafel);margin:0 -6px 4px;padding:9px 14px;border-bottom:1px solid var(--rand);border-radius:16px 16px 0 0;font-size:12px;color:var(--leise)}
-#listeZu{display:none}#gebiet{display:block;margin-top:6px;min-height:30px;padding:3px 10px;border-radius:99px;color:var(--akzent);font-size:13px}
+body.mitListe #liste{display:block}#listeZu{float:right;margin:-5px -6px 0 8px;min-width:32px;min-height:30px;padding:0;font-size:20px;line-height:1}#gebiet{display:block;margin-top:6px;min-height:30px;padding:3px 10px;border-radius:99px;color:var(--akzent);font-size:13px}
 .eintrag[aria-current=true]{background:var(--wahl);border-color:var(--akzent)}
 #play{background:var(--akzent);border-color:var(--akzent);color:#1a1204;font-weight:600}
 :focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
@@ -61,7 +61,6 @@ footer{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-
 #dichte{display:block;width:100%;height:30px;}#zeit{display:block;width:100%;accent-color:var(--akzent);margin:0;height:22px}
 .skala{position:relative;height:16px;font-size:11px;color:var(--leise)}.skala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 #hinweis{position:fixed;left:50%;bottom:calc(var(--fuss,200px) + 8px);transform:translateX(-50%);background:var(--text);color:#0b1120;border-radius:8px;padding:8px 14px;z-index:10;max-width:90vw}#hinweis:empty{display:none}
-#listeAuf{display:none}
 #katsZeile{display:flex;gap:6px;align-items:flex-start}#kats{flex:1;min-width:0}#katsAlle{display:none;flex:none;min-height:34px;min-width:34px;padding:0;border-radius:99px}
 /* Am Rechner sind alle Knöpfe sichtbar; am Handy wird gewischt oder mit ▾ aufgeklappt */
 @media(min-width:701px){#kats,#arten{flex-wrap:wrap}#arten{max-height:104px;overflow-y:auto;scrollbar-width:thin}}
@@ -69,7 +68,7 @@ footer{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-
 @media(min-width:701px) and (max-height:620px){#liste{top:150px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:1000px){#liste{top:210px}}
-@media(max-width:700px){#listeZu{display:block;float:right;margin:-5px -6px 0 8px;min-width:40px;font-size:20px;line-height:1}#listeAuf{display:inline-block}#liste{display:none;left:8px;right:8px;width:auto;top:146px;z-index:7}body.mitListe #liste{display:block}body.mitListe #legende{display:none}
+@media(max-width:700px){#liste{left:8px;right:8px;width:auto;top:146px;z-index:7}body.mitListe #legende{display:none}
 header{left:10px;right:10px;gap:6px}#jahr{font-size:32px}h1{font-size:11px}.breit{display:none}#klima{display:none}#legende{position:absolute;top:148px;left:0;padding:6px 8px;background:var(--glas);border-radius:8px}.offen #legende,.offen #gruss{display:none}
 aside{top:auto;bottom:calc(var(--fuss,200px) + 4px);right:8px;width:calc(100vw - 16px);max-height:min(56dvh,calc(100% - var(--fuss,200px) - 88px))}#bild{height:200px}.kachel{height:92px}
 footer{left:6px;right:6px;padding:8px 10px 4px}.z{gap:6px;font-size:13px;flex-wrap:wrap;justify-content:space-between}#leiste{order:-1;flex:0 0 100%;padding:0}#zurueck,#vor{min-width:40px;padding:7px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#play,#ebenenAuf{padding-inline:9px}#dichte{height:22px}#fenster{flex:1;min-width:0;padding-inline:8px}}
@@ -419,8 +418,9 @@ function flaeche(g){
 function waehle(p){
  const gleich=!p||land&&land.geo===p.geometry, e=p&&p.properties;
  land=gleich?null:{geo:p.geometry,iso:e.iso,name:()=>e.n?reich(e.n):e[L],drin:flaeche(p.geometry)};
- stopp();schliessen();neu();if(!land)listeSchliessen();verlauf(jahrVon(+$('zeit').value));if(land&&innerWidth<=700){document.body.classList.add('mitListe');$('listeAuf').setAttribute('aria-expanded',true)}
+ stopp();schliessen();neu();if(!land)listeSchliessen();verlauf(jahrVon(+$('zeit').value));if(land)listeOeffnen()
 }
+const listeOeffnen=()=>{document.body.classList.add('mitListe');$('listeAuf').setAttribute('aria-expanded',true);ruecke();markiere()};
 const listeSchliessen=()=>{document.body.classList.remove('mitListe');$('listeAuf').setAttribute('aria-expanded',false)};
 // Antippen selbst auswerten, auf das „click“ des Browsers hin: die Bibliothek nimmt am Handy manchmal eine veraltete Stelle,
 // und ein Fenster, das sie schon beim Loslassen öffnet, bekäme denselben Fingertipp gleich noch einmal ab
@@ -461,14 +461,14 @@ addEventListener('resize',()=>{globe.width(innerWidth).height(innerHeight);masse
 const masse=()=>document.documentElement.style.setProperty('--fuss',document.querySelector('footer').offsetHeight+16+'px');
 function eintrag(d,klick){
  const b=document.createElement('button');b.className='eintrag';b.style.setProperty('--f',KATS[d.kat][1]);
- b.innerHTML=`<i></i><b>${fmt(d.jahr)}</b><span>${sicher(feld(d,'name'))}${d.kurz?'':' <em>★</em>'}</span>`;b.onclick=klick;return b;
+ b.innerHTML=`<i></i><b>${fmt(d.jahr)}</b><span>${sicher(feld(d,'name'))}${d.kurz?'':' <em>★</em>'}</span>`;b.onclick=klick;b.ding=d;return b;
 }
 function zugEintrag(f){
  const b=document.createElement('button');b.className='eintrag zug';b.style.setProperty('--f',f.farbe);
  b.innerHTML=`<i></i><b>${fmt(f.von)}</b><span>⚔ ${sicher(f[L])}</span>`;
  b.onclick=()=>{setzeJahr(f.von);const [lat,lng]=f.weg[f.weg.length>>1], breit=Math.max(...f.weg.map(p=>Math.hypot(p[0]-lat,(p[1]-lng)*Math.cos(lat*Math.PI/180))));
   globe.pointOfView({lat,lng,altitude:Math.min(2.2,Math.max(.6,breit/28))*(innerWidth<=700?1.8:1)},900);zeigeZug(f)};
- return b;
+ b.ding=f;return b;
 }
 function fuelleFakten(d){
  const e=fakten&&d.q&&fakten.get(d.q), b=(e&&e.b||d.b||[]).map(p=>p[L=='de'?0:1]), tote=e&&e.t||d.t, f=d.fakt||{}, a=e&&e.a, aus=[];
@@ -523,7 +523,7 @@ function ganz(an){document.querySelector('aside').classList.toggle('ganz',an);$(
 $('mehrInfo').onclick=()=>{const a=document.querySelector('aside');ganz(!a.classList.contains('ganz'));a.scrollTop=0;ruecke()};
 // Fenster zu einem Feldzug (oder einem Weg der Ausbreitung): was war das, und was geschah unterwegs
 function zeigeZug(f){
- stopp(); const war=offen; offen=null; zug=f; $('gruss').hidden=true; $('menue').hidden=true; $('ebenen').hidden=true; document.body.classList.remove('mitListe');
+ stopp(); const war=offen; offen=null; zug=f; $('gruss').hidden=true; $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen();
  if(war){history.replaceState(null,'',location.pathname+location.search);$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
  const a=document.querySelector('aside');a.style.setProperty('--f',f.farbe);a.classList.add('zug');
  $('titel').textContent=f[L];$('info').innerHTML=[zeitraum(f),t(f.r?'ausbreitung':'feldzug'),f.r&&relName(f.r)].filter(Boolean).map(x=>`<span>${sicher(x)}</span>`).join('');
@@ -544,7 +544,7 @@ function zeigeZug(f){
 }
 function zeige(d){
  if(zug){zug=null;globe.pathStroke(()=>2);document.querySelector('aside').classList.remove('zug')}
- stopp(); grenzen(d.jahr); offen=d; $('gruss').hidden=true; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; $('ebenen').hidden=true; document.body.classList.remove('mitListe'); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
+ stopp(); grenzen(d.jahr); offen=d; $('gruss').hidden=true; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen(); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
  document.querySelector('aside').style.setProperty('--f',KATS[d.kat][1]);$('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
  $('jahr').textContent=fmt(d.jahr);$('epoche').textContent=epoche(d.jahr);
  if(!globe.pointsData().includes(d))globe.pointsData([...globe.pointsData(),d]);
@@ -558,7 +558,7 @@ function zeige(d){
 }
 // Der offene Eintrag in der Liste, und Blättern in ihr
 let reihe=[];
-function markiere(){[...$('inhalt').children].forEach((b,i)=>{const da=reihe[i]===offen;b.setAttribute('aria-current',da);if(da&&innerWidth>700)b.scrollIntoView({block:'nearest'})})}
+function markiere(){for(const b of $('inhalt').children){const da=!!b.ding&&(b.ding===offen||b.ding===zug);b.setAttribute('aria-current',da);if(da)b.scrollIntoView({block:'center'})}}
 function blaettern(s){if(!offen||!reihe.length)return;const i=reihe.indexOf(offen);let k;if(i>=0)k=i+s;else{const n=reihe.findIndex(d=>d.jahr>offen.jahr);k=s>0?(n<0?0:n):(n<0?reihe.length:n)-1}const d=reihe[(k+reihe.length)%reihe.length];zeige(d);melde(d)}
 $('davor').onclick=()=>blaettern(-1);$('danach').onclick=()=>blaettern(1);
 function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;if(zug){zug=null;a.classList.remove('zug');globe.pathStroke(()=>2)}globe.ringsData([]);ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epoche(j)}history.replaceState(null,'',location.pathname+location.search);$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
@@ -604,7 +604,7 @@ function neu(){
  const top=punkte.filter(d=>d.kurz).sort((a,b)=>(b.jahr==j)-(a.jahr==j)||b.n-a.n).slice(0,120);
  reihe=gezeigt.concat(top).sort((a,b)=>a.jahr-b.jahr);
  const zuege=$('wege').checked&&!land&&!art&&(kat=='alle'||kat=='macht')&&!$('ebene').value.startsWith('rel')?feldzuege(j):[];
- $('inhalt').replaceChildren(...zuege.map(zugEintrag),...reihe.map(d=>eintrag(d,()=>{zeige(d);melde(d)})));if(offen)markiere();dichte();
+ $('inhalt').replaceChildren(...zuege.map(zugEintrag),...reihe.map(d=>eintrag(d,()=>{zeige(d);melde(d)})));markiere();dichte();
 }
 // Balken über der Zeitleiste: wo gibt es wie viel; das gewählte Zeitfenster leuchtet
 let saeulen={};
@@ -699,7 +699,7 @@ $('teilenEreignis').onclick=()=>offen&&teile(`${feld(offen,'name')} (${fmt(offen
 const menue=()=>{$('menue').hidden=!$('menue').hidden;if(!$('menue').hidden)$('gruss').hidden=true;$('appAuf').setAttribute('aria-expanded',!$('menue').hidden);if(!$('menue').hidden){schliessen();$('ebenen').hidden=true}};
 $('appAuf').onclick=menue;
 addEventListener('aussehen',()=>globe.backgroundColor(weltGrund()));
-$('listeAuf').onclick=()=>{const a=document.body.classList.toggle('mitListe');$('listeAuf').setAttribute('aria-expanded',a);$('menue').hidden=true;if(a)schliessen()};
+$('listeAuf').onclick=()=>{$('menue').hidden=true;if(document.body.classList.contains('mitListe'))return listeSchliessen();if(innerWidth<=700)schliessen();listeOeffnen()};
 addEventListener('pointerdown',e=>{for(const [fenster,knopf] of [['menue','appAuf'],['ebenen','ebenenAuf']])if(!e.target.closest(`#${fenster},#${knopf}`)){$(fenster).hidden=true;$(knopf).setAttribute('aria-expanded',false)}});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 // Direktlinks wie …/#fall-der-berliner-mauer oder …/#q131969
