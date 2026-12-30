@@ -875,14 +875,14 @@ const fmt=j=>j<0?`${-j} ${L=='de'?'v. Chr.':'BC'}`:`${j}`;
 const reich=n=>L=='de'?REICHE_DE[n]||n:n;
 const TEXTE={
 de:{appKurz:'App & Teilen',mEreignisse:'Ereignisse',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf ein Land für Verlauf und alle Zahlen.',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
-quellen:'Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
+quellen:'Erdbild in der Nähe: NASA GIBS (Blue Marble, Black Marble). Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
 zufall:'Zufälliges Ereignis',punkte:'Ereignisse als Punkte',alles:'Alle Kategorien',liste:'Liste',laedt:'Daten werden geladen …',ursachen:'Ursachen',folgen:'Folgen',lernen:'In der Lern-App üben',kasten:'Im Baukasten öffnen',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',feldzug:'Feldzug',ausbreitung:'Ausbreitung',stationen:'Stationen',unterwegs:'Unterwegs zur selben Zeit',wikiSuchen:'Auf Wikipedia suchen',liste:'Liste',geburten:'Kinder pro Frau',schuljahre:'Schuljahre (Durchschnitt)',groesse:'Körpergröße (Männer)',gMensch:'Menschen',gGesund:'Gesundheit',gBildung:'Bildung',gWirtschaft:'Wirtschaft & Energie',gKonflikt:'Konflikte',gReligion:'Religionen',rel:'Religionen',rel_c:'Christentum',rel_i:'Islam',rel_h:'Hinduismus',rel_b:'Buddhismus',rel_j:'Judentum',rel_s:'Sikhismus',rel_k:'Chinesische Religionen',rel_z:'Zoroastrismus',rel_n:'Shintō',auch:'auch',mehrheit:'vorherrschend',verbreitet:'bedeutende Minderheit',relHinweis:'Grobe Näherung nach heutigen Ländern',relQuelle:'von Hand gesetzt, grobe Näherung nach heutigen Ländern',leben:'Lebensdaten',alter:'Alter',jahreAlt:'Jahre',gestorben:'Gestorben in',nobel:'Nobelpreis',welterbe:'Welterbe',erbeSeit:'UNESCO-Welterbe seit',erbe:'UNESCO-Welterbe',ja:'ja',bildVon:'Bild: Wikimedia Commons (Urheber und Lizenz)',alleArten:'Alle Arten',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'Zeitreise starten',pause:'Pause',jahre:'Jahre',alleZeiten:'alle Zeiten',mehr:'Alle Einträge aus Wikidata',reiche:'Historische Reiche',wege:'Feldzüge und Ausbreitung',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
 ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',mehrInfo:'Mehr',wenigerInfo:'Weniger',zu:'Schließen',zeitleiste:'Zeitleiste',jahrWaehlen:'Jahr eingeben',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
 nacht:'Nachtlichter (heute, NASA)',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 },
 en:{appKurz:'App & Share',mEreignisse:'Events',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap a country for its history and all figures.',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
-quellen:'Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
+quellen:'Close-up imagery: NASA GIBS (Blue Marble, Black Marble). Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
 zufall:'Random event',punkte:'Events as dots',alles:'All categories',liste:'List',laedt:'Loading data …',ursachen:'Causes',folgen:'Consequences',lernen:'Practise in the learning app',kasten:'Open in Baukasten',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',feldzug:'Campaign',ausbreitung:'Spread',stationen:'Stages',unterwegs:'Along the way at the time',wikiSuchen:'Search on Wikipedia',liste:'List',geburten:'Children per woman',schuljahre:'Years of schooling (average)',groesse:'Body height (men)',gMensch:'People',gGesund:'Health',gBildung:'Education',gWirtschaft:'Economy & energy',gKonflikt:'Conflicts',gReligion:'Religions',rel:'Religions',rel_c:'Christianity',rel_i:'Islam',rel_h:'Hinduism',rel_b:'Buddhism',rel_j:'Judaism',rel_s:'Sikhism',rel_k:'Chinese religions',rel_z:'Zoroastrianism',rel_n:'Shinto',auch:'also',mehrheit:'predominant',verbreitet:'significant minority',relHinweis:'Rough approximation by present-day countries',relQuelle:'set by hand, rough approximation by present-day countries',leben:'Lifetime',alter:'Age',jahreAlt:'years',gestorben:'Died in',nobel:'Nobel Prize',welterbe:'World Heritage',erbeSeit:'UNESCO World Heritage since',erbe:'UNESCO World Heritage',ja:'yes',bildVon:'Image: Wikimedia Commons (author and licence)',alleArten:'All types',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'Start time travel',pause:'Pause',jahre:'years',alleZeiten:'all times',mehr:'All entries from Wikidata',reiche:'Historical realms',wege:'Campaigns and spread',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
 ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',mehrInfo:'More',wenigerInfo:'Less',zu:'Close',zeitleiste:'Timeline',jahrWaehlen:'Enter a year',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
 nacht:'Night lights (today, NASA)',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
@@ -911,17 +911,104 @@ function bewegt(){bewegtBis=performance.now()+400;clearTimeout(ruhe);ruhe=setTim
 function ruht(){bewegtBis=0;clearTimeout(ruhe);male()}
 let gemalt={f:LAENDER,fuellung:null,rand:'rgba(255,255,255,.25)',tipp:null}, malt;
 const erdbilder={}, erdbild=u=>erdbilder[u]||(erdbilder[u]=new Promise((ja,nein)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ja(i);i.onerror=nein;i.src=u}));
-// Umriss je Gebiet nur einmal berechnen; über die Datumsgrenze hinweg weiterzeichnen und gegenüber wiederholen
-const pfade=new WeakMap();
+// Umriss je Gebiet nur einmal berechnen; über die Datumsgrenze hinweg weiterzeichnen und gegenüber wiederholen.
+// Die Ecken werden gerundet (höchstens RUND Grad weit), sonst stehen die vereinfachten Grenzen nah als Zacken da.
+const pfade=new WeakMap(), kasten=new WeakMap(), RUND=.3*B/360;
+function rund(w,r){
+ const P=r.filter((p,i)=>{const n=r[(i+1)%r.length];return p[0]!==n[0]||p[1]!==n[1]});if(P.length<3)return;
+ const zu=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]), t=Math.min(.5,RUND/l);return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]};
+ P.forEach((p,i)=>{const a=zu(p,P[(i+P.length-1)%P.length]), c=zu(p,P[(i+1)%P.length]);w[i?'lineTo':'moveTo'](...a);w.quadraticCurveTo(...p,...c)});
+ w.closePath();
+}
 function pfad(p){
  let w=pfade.get(p);if(w)return w;w=new Path2D();
- const g=p.geometry;
+ const g=p.geometry, k=[1e9,1e9,-1e9,-1e9,false];
  for(const poly of g.type=='Polygon'?[g.coordinates]:g.coordinates)for(const ring of poly){
   let vor=ring[0][0],min=vor,max=vor;const r=ring.map(([x,y])=>{while(x-vor>180)x-=360;while(x-vor<-180)x+=360;vor=x;min=Math.min(min,x);max=Math.max(max,x);return[x,y]});
-  for(const v of [0,min<-180?360:null,max>180?-360:null]){if(v===null)continue;
-   r.forEach(([x,y],i)=>w[i?'lineTo':'moveTo']((x+v+180)/360*B,(90-y)/180*H));w.closePath()}
+  for(const v of [0,min<-180?360:null,max>180?-360:null]){if(v===null)continue;if(v)k[4]=true;
+   const q=r.map(([x,y])=>[(x+v+180)/360*B,(90-y)/180*H]);
+   for(const [x,y] of q){k[0]=Math.min(k[0],x);k[1]=Math.min(k[1],y);k[2]=Math.max(k[2],x);k[3]=Math.max(k[3],y)}
+   rund(w,q)}
  }
- pfade.set(p,w);return w;
+ pfade.set(p,w);kasten.set(p,k);return w;
+}
+// ---------- Nahbild ----------
+// Nah heran reicht das Erdbild (rund 10 km je Bildpunkt) nicht. Dann liegt über dem Blickfeld ein eigenes Stück Kugel,
+// in der Auflösung des Bildschirms gemalt: darunter das Erdbild der NASA (bis 500 m je Punkt), darauf scharfe Grenzen.
+// Ohne Netz bleibt das eigene Erdbild, weich vergrößert.
+const NASA='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&FORMAT=image/jpeg&CRS=EPSG:4326';
+let nahNetz=null, nahStand=null, nahTimer=0, nahGrund=null, fein=null, feinLaedt=false, nahNr=0;
+const nasa=new Map();
+function blickfeld(){
+ const v=globe.pointOfView(), c=globe.camera(), d=1+v.altitude, t=Math.tan(c.fov*Math.PI/360);
+ const a=Math.atan(t*Math.hypot(1,c.aspect)), s=d*Math.sin(a), ppd=globe.height()/2/t*Math.PI/180/v.altitude;
+ const [ox,oy]=globe.globeOffset();
+ return {v,ppd,rho:s<1?(Math.asin(s)-a)*180/Math.PI+Math.hypot(ox,oy)/ppd:90};
+}
+// Geladene NASA-Ausschnitte bleiben, die gröberen liegen unter den feineren
+function nasaBild(ebene,w,o,x,s,bw,bh){
+ const url=`${NASA}&LAYERS=${ebene}&BBOX=${s},${w},${o},${x}&WIDTH=${bw}&HEIGHT=${bh}`;
+ if(nasa.has(url))return;
+ const e={ebene,w,s,o:x,n:o,fein:bh/(o-s),bild:new Image()};nasa.set(url,e);
+ e.bild.crossOrigin='anonymous';
+ e.bild.onload=()=>{e.da=true;nahNr++;nahPlanen()};
+ e.bild.onerror=()=>setTimeout(()=>nasa.delete(url),30000);
+ e.bild.src=url;
+ if(nasa.size>16)nasa.delete(nasa.keys().next().value);
+}
+function nahMalen(){
+ nahTimer=0;if(!nahNetz||!nahGrund)return;
+ const {v,ppd,rho}=blickfeld();
+ if(rho>24){nahNetz.visible=false;nahStand=null;return}
+ const bewegt_=!!lauf||performance.now()<bewegtBis, alt=nahStand;
+ const drin=alt&&alt.nr===nahNr&&Math.abs(Math.log(ppd/alt.ppd))<.3&&v.lat-rho>=alt.s&&v.lat+rho<=alt.n&&
+  Math.abs(((v.lng-(alt.w+alt.o)/2+540)%360)-180)+rho/Math.cos(v.lat*Math.PI/180)<=(alt.o-alt.w)/2;
+ if(drin){nahNetz.visible=true;return}
+ const halb=Math.max(.5,rho*1.2), raster=2**Math.ceil(Math.log2(halb/8)), ab=x=>Math.floor(x/raster)*raster, auf=x=>Math.ceil(x/raster)*raster;
+ const s=Math.max(-85,ab(v.lat-halb)), n=Math.min(85,auf(v.lat+halb)), breit=halb/Math.max(.15,Math.cos(Math.max(Math.abs(s),Math.abs(n))*Math.PI/180));
+ const w=ab(v.lng-breit), o=auf(v.lng+breit), dl=o-w, dh=n-s;
+ let dpr=Math.min(2,devicePixelRatio||1);
+ let W=dl*Math.cos(v.lat*Math.PI/180)*ppd*dpr, Hh=dh*ppd*dpr;
+ const kappe=Math.min(1,(bewegt_?1536:3072)/Math.max(W,Hh));W=Math.round(W*kappe);Hh=Math.round(Hh*kappe);dpr*=kappe;
+ const c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d');g.imageSmoothingQuality='high';
+ // Ein Bild mit Grenzen w, s, o, n an seine Stelle legen (auch über die Datumsgrenze)
+ const lege=(bild,bw,bs,bo,bn)=>{for(const k of [-360,0,360]){
+  const l=Math.max(w,bw+k), r=Math.min(o,bo+k), u=Math.max(s,bs), ob=Math.min(n,bn);if(r<=l||ob<=u)continue;
+  const fx=bild.width/(bo-bw), fy=bild.height/(bn-bs);
+  g.drawImage(bild,(l-k-bw)*fx,(bn-ob)*fy,(r-l)*fx,(ob-u)*fy,(l-w)/dl*W,(n-ob)/dh*Hh,(r-l)/dl*W+.5,(ob-u)/dh*Hh+.5)}};
+ lege(nahGrund.bild,-180,-90,180,90);
+ const ebene=nahGrund.nacht?'VIIRS_Black_Marble':'BlueMarble_ShadedRelief_Bathymetry';
+ for(const e of [...nasa.values()].filter(e=>e.da&&e.ebene===ebene).sort((a,b)=>a.fein-b.fein))lege(e.bild,e.w,e.s,e.o,e.n);
+ if(!bewegt_)for(const k of [-360,0,360]){const l=Math.max(w,k-180), r=Math.min(o,k+180);if(r<=l)continue;
+  nasaBild(ebene,l-k,n,r-k,s,Math.max(1,Math.round(Math.min((r-l)/dl*W,(r-l)*240))),Math.max(1,Math.round(Math.min(Hh,dh*240))))}
+ // Grenzen und Flächen in der Feinheit dieses Ausschnitts
+ let liste=gemalt.f;
+ if(liste===LAENDER){
+  if(fein)liste=fein;
+  else if(!feinLaedt){feinLaedt=true;hole('ebenen/laender50.json').then(a=>{fein=a;nahNr++;nahPlanen()},()=>{feinLaedt=false})}
+ }
+ const x0=(w+180)/360*B, x1=(o+180)/360*B, y0=(90-n)/180*H, y1=(90-s)/180*H, mx=W/(x1-x0), my=Hh/(y1-y0);
+ const stuecke_=p=>{const pf=pfad(p), k=kasten.get(p);if(k[3]<y0||k[1]>y1)return[];
+  return (k[4]?[0]:[-B,0,B]).filter(d=>k[2]+d>=x0&&k[0]+d<=x1).map(d=>{const q=new Path2D();q.addPath(pf,new DOMMatrix([mx,0,0,my,(d-x0)*mx,-y0*my]));return q})};
+ const marke_=markiert&&(liste===fein?fein.find(p=>p.properties.iso===markiert.properties.iso):markiert);
+ g.lineJoin='round';g.lineWidth=1.2*dpr;g.strokeStyle=gemalt.rand;
+ for(const p of liste)for(const q of stuecke_(p)){if(gemalt.fuellung){g.fillStyle=gemalt.fuellung(p);g.fill(q,'evenodd')}g.stroke(q)}
+ if(marke_){g.lineWidth=2.6*dpr;g.strokeStyle='#fff';for(const q of stuecke_(marke_))g.stroke(q)}
+ const textur=new nahNetz.textur(c);textur.colorSpace=nahNetz.farbraum;textur.anisotropy=nahNetz.aniso;textur.needsUpdate=true;
+ const form=new nahNetz.form(100.01,96,96,(w+180)*Math.PI/180,dl*Math.PI/180,(90-n)*Math.PI/180,dh*Math.PI/180);
+ nahNetz.geometry.dispose();nahNetz.geometry=form;nahNetz.material.map?.dispose();nahNetz.material.map=textur;nahNetz.material.needsUpdate=true;
+ nahNetz.visible=true;nahStand={w,s,o,n,ppd,nr:nahNr};
+}
+// Höchstens alle 120 ms
+function nahPlanen(){nahTimer=nahTimer||setTimeout(nahMalen,120)}
+function nahBauen(){
+ const m=globe.globeMaterial();let kugel;globe.scene().traverse(o=>{if(o.isMesh&&o.material===m)kugel=o});
+ if(!kugel)return;
+ const stoff=new m.constructor();
+ nahNetz=new kugel.constructor(new kugel.geometry.constructor(100.01,2,2),stoff);
+ Object.assign(nahNetz,{visible:false,renderOrder:1,textur:m.map.constructor,farbraum:m.map.colorSpace,aniso:m.map.anisotropy,form:kugel.geometry.constructor,raycast:()=>{}});
+ nahNetz.rotation.copy(kugel.rotation);kugel.parent.add(nahNetz);
+ nahPlanen();
 }
 // Mehrere Aufrufe vor dem nächsten Bild werden zu einem
 const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(async()=>{
@@ -934,6 +1021,7 @@ const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(async()=>{
   for(const p of gemalt.f){const w=pfad(p);if(gemalt.fuellung){stift.fillStyle=gemalt.fuellung(p);stift.fill(w,'evenodd')}stift.stroke(w)}
   if(markiert){stift.lineWidth=Math.max(3,8*zoom);stift.strokeStyle='#fff';stift.stroke(pfad(markiert))}
   if(ziel.textur){ziel.textur.needsUpdate=true;globe.globeMaterial().map=ziel.textur}
+  nahGrund={bild,nacht:$('nacht').checked&&modus!='karten'};nahNr++;nahPlanen();
  }finally{malt=null;fertig()}
 })));
 // f: Gebiete in Zeichenreihenfolge (große zuerst), tipp: Text beim Überfahren
@@ -1205,15 +1293,17 @@ function linieBei(x,y,grenze){
 let ueberLinie=null;
 const weltGrund=()=>getComputedStyle(document.documentElement).getPropertyValue('--grund').trim()||'#060a13';
 const globe=new Globe($('globe')).width($('globe').clientWidth).height($('globe').clientHeight).globeImageUrl(BILD).backgroundColor(weltGrund()).atmosphereColor('#6fa8ff').atmosphereAltitude(.18);
-globe.onZoom(({altitude})=>{const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;male()}});
+globe.onZoom(({altitude})=>{nahPlanen();const z=Math.round(Math.min(1,Math.max(.2,altitude/2))*10)/10;if(z!==zoom){zoom=z;male()}});
 // Sobald das Erdbild steht, übernimmt die bemalte Fläche
 globe.onGlobeReady(async()=>{
  const m=globe.globeMaterial(), alt=m.map;
  await male();
  for(const z of [scharf,grob]){z.textur=new alt.constructor(z.c);z.textur.colorSpace=alt.colorSpace;z.textur.anisotropy=Math.min(8,globe.renderer().capabilities.getMaxAnisotropy());z.textur.needsUpdate=true}
  m.map=scharf.textur;m.needsUpdate=true;alt.dispose();
+ nahBauen();
 });
 globe.pointOfView({lat:40,lng:20,altitude:2});
+addEventListener('resize',()=>{nahNr++;nahPlanen()});
 // ---------- Zoomen ----------
 // Mausrad und Trackpad selbst auswerten: Die Bibliothek bremst, je näher man kommt. Hier zählt jede Raste gleich viel,
 // die Fahrt ist weich, und die Stelle unter dem Zeiger bleibt unter dem Zeiger.

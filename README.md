@@ -23,6 +23,12 @@ Verwendet: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), Erdtextur a
 [three-globe](https://github.com/vasturiano/three-globe), Ländergrenzen aus
 [world-atlas](https://github.com/topojson/world-atlas) (Natural Earth).
 
+## Scharf auch ganz nah
+Herangezoomt liegt über dem Blickfeld ein eigenes Stück Kugel in Bildschirmauflösung (`src/app.html`, „Nahbild“):
+Grenzen als gerundete Linien, darunter Satellitenbilder von [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/)
+(gemeinfrei, bis 500 m je Punkt), in „Länderdaten“ die feineren Länder aus `ebenen/laender50.json`. Ohne Netz bleibt
+das eigene Erdbild, weich vergrößert. Nichts auf dem Globus darf verpixelt aussehen.
+
 ## Historische Grenzen
 
 `grenzen/` zeigt für jedes Jahr den Stand am 31. Dezember: bis 1699 aus
