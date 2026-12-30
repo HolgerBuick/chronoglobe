@@ -479,6 +479,10 @@ aside{top:auto;left:0;right:0;width:auto;bottom:var(--fuss);max-height:min(58dvh
 #stapel{top:auto;right:0;width:auto;bottom:var(--fuss);max-height:min(50dvh,calc(100dvh - var(--fuss) - 70px));border:0;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px #0005}#stapelKopf{border-top:1px solid var(--rand);border-radius:14px 14px 0 0}
 .offen :is(#seite,#legende){display:none}
 }
+/* Schmale Handys: Die Knöpfe rücken nach links, damit das Zeitfenster daneben Platz hat und nichts verdeckt */
+@media(max-width:439px){.z{justify-content:flex-start}#fenster{position:static;margin-left:auto;max-width:none}}
+@media(max-width:359px){header{left:8px;right:6px;gap:4px}nav{gap:4px}}
+@media(max-width:899px){h1.hb-name{text-shadow:0 1px 3px var(--grund),0 0 8px var(--grund)}}
 /* In einer anderen Seite mit wenig Höhe: Globus, Zeitleiste und eine Zeile zum Ereignis */
 @media(max-height:480px){.drin{--links:0px}.drin :is(header>nav>*:not(#appAuf),#klima,#stand,#legende,#seite,#ebenen,#fenster,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
 .drin #marke{padding:2px 8px 4px}.drin header{top:6px;right:6px;justify-content:flex-end}.drin #marke{left:10px;top:6px}.drin #jahr{font-size:24px}.drin #epoche{font-size:12px}
