@@ -43,6 +43,10 @@ und die Welttemperatur ([NASA GISTEMP](https://github.com/datasets/global-temp))
 Lebenserwartung, Kindersterblichkeit, Lese- und Schreibfähigkeit, Stadtbevölkerung, Kalorien, Kinder pro Frau, Schuljahre und Körpergröße kommen aus dem Archiv [owid-datasets](https://github.com/owid/owid-datasets) (Gapminder, UN, Clio Infra u. a.).
 Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
+## Weltkarten
+
+Der Umschalter „Ereignisse | Weltkarten“ unten führt zu den Länderkarten: Themen und Karten als Knöpfe, eine Tafel mit Farbskala, Weltwert, Rangliste und Länderprofil (alle Kennzahlen eines Landes mit Verlauf). Der Regler reicht dann nur über die Jahre mit Daten; die Balken darüber zeigen, für wie viele Länder es je Jahr Werte gibt. Jede Karte hat eine Adresse (`#karte-geburten`, `#karte-rel_i`) und steht auch in der Suche. Neue Karte: Datei in `ebenen/`, dann in `src/app.html` in `THEMEN`, `KARTE_INFO`, `SKALEN` und `TEXTE` eintragen.
+
 ## Religionen
 
 `src/religionen.json` gibt je heutigem Land an, ab welchem Jahr welche Religion vorherrschte und welche daneben bedeutend war, dazu Wege der Ausbreitung. Alles von Hand gesetzt und nur eine grobe Näherung. `python3 religion.py` ordnet nach jedem Lauf von `wikidata.py` die Einträge der Kategorie Glaube über Wikidata (P140) einer Religion zu (`punkte/religion.json`).
