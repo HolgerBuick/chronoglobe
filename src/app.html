@@ -511,7 +511,9 @@ const listeOeffnen=()=>{klappe(true);markiere()}, listeSchliessen=()=>klappe(fal
 function angetippt(x,y,finger){
  const o=globe.toGlobeCoords(x,y);
  if(o){
-  const {d,abstand}=punktBei(o,x,y), nimm=()=>{zeige(d);melde(d)};
+  // Was man hier antippt, hat man vor sich: Die Kugel bleibt stehen (VERTRAG.md im Baukasten). Nur die anderen Apps rücken es in die Mitte.
+  halt={x,y};
+  const {d,abstand}=punktBei(o,x,y), nimm=()=>{zeige(d,true);melde(d)};
   if(abstand<=(finger?9:6))return nimm();
   const f=linieBei(o,x,y,finger?20:9);if(f)return zeigeZug(f);
   if(abstand<=(finger?15:6))return nimm();
@@ -535,10 +537,23 @@ $('auf').onclick=()=>klappe(!document.body.classList.contains('auf'));
   const r=$('globe').querySelector('canvas').getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(!bald){bald=true;requestAnimationFrame(zeigen)}});
  $('globe').addEventListener('pointerleave',()=>$('tipp').hidden=true);
 }$('gebiet').onclick=()=>waehle(null);
-// Den Globus in die freie Fläche rücken
+// Den Globus in die freie Fläche rücken. Nach einem Tipp auf die Kugel (halt: seine Stelle) bleibt sie,
+// außer das Fenster läge auf der Stelle: dann nur so weit, dass man sie wieder sieht.
+let halt=null;
+addEventListener('pointerdown',e=>{if(!e.target.closest('#globe'))halt=null},true);
+addEventListener('keydown',()=>halt=null,true);
 function ruecke(){
  const a=document.querySelector('aside'), auf=!a.hidden, f=document.querySelector('footer').offsetHeight;
  document.body.classList.toggle('offen',auf);
+ if(halt){
+  if(!auf)return;
+  const g=$('globe').getBoundingClientRect(), q=a.getBoundingClientRect(), x=g.left+halt.x, y=g.top+halt.y;
+  if(x<q.left||x>q.right||y<q.top-20||y>q.bottom)return;
+  const [ox,oy]=globe.globeOffset(), hoch=y-q.top+24;
+  if(schmal()){halt.y-=hoch;globe.globeOffset([ox,oy-hoch])}
+  else{const seit=q.left>g.width/2?q.left-24-x:q.right+24-x;halt.x+=seit;globe.globeOffset([ox+seit,oy])}
+  return;
+ }
  globe.globeOffset(schmal()?[0,-(f+(auf?a.offsetHeight:$('seite').offsetHeight)-60)/2]:[0,-f/2]);
 }
 const groesse=()=>globe.width($('globe').clientWidth).height($('globe').clientHeight);
@@ -627,9 +642,9 @@ function zeigeZug(f){
  globe.pathStroke(x=>x===zug?4:2);globe.ringsData([]);
  a.hidden=false;ganz(false);a.scrollTop=0;ruecke();markiere();
 }
-function zeige(d){
+function zeige(d,hier){
  if(zug){zug=null;globe.pathStroke(()=>2);document.querySelector('aside').classList.remove('zug')}
- stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen(); globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
+ stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen(); if(!hier)globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
  document.querySelector('aside').style.setProperty('--f',KATS[d.kat][1]);$('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
  $('jahr').textContent=fmt(d.jahr);$('epoche').textContent=epoche(d.jahr);
  if(!globe.pointsData().includes(d))globe.pointsData([...globe.pointsData(),d]);
@@ -914,7 +929,7 @@ $('ebenenAuf').onclick=()=>ebenenFenster($('ebenen').hidden);$('ebenenZu').oncli
 // Kategorie wählen; ist im Zeitfenster nichts daraus, alle Zeiten zeigen
 $('katWahl').onchange=()=>{kat=$('katWahl').value;art='';stopp();neu();if(!gezeigt.length&&!auswahlAus.length){$('fenster').value='9999';neu()}dichte()};
 // Suche über alles
-function springe(d){zuEreignissen();if(land&&!land.drin(d))land=null;$('zeit').value=reglerVon(d.jahr);kat='alle';art='';neu();dichte();zeige(d)}
+function springe(d){halt=null;zuEreignissen();if(land&&!land.drin(d))land=null;$('zeit').value=reglerVon(d.jahr);kat='alle';art='';neu();dichte();zeige(d)}
 // Unter welchen Namen etwas zu finden ist, der angezeigte zuerst; die anderen stehen in den Büchern (regal.py)
 const namen=d=>{const n=d.kurz?[d.de,d.en]:[d.name,d.en.name];if(L!='de')n.reverse();return [...new Set([...n,...d.auch||[],...!d.kurz&&d.en.auch||[]])]};
 let worte=new WeakMap();
@@ -950,7 +965,7 @@ function beschrifte(){
 }
 $('sprache').onclick=()=>{L=L=='de'?'en':'de';worte=new WeakMap();try{localStorage.setItem('sprache',L)}catch{}
  const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);
- const d=offen,z=zug;beschrifte();karte=null;neu();if(d)zeige(d);else{if(modus!='karten')grenzen(jahrVon(+$('zeit').value));if(z)zeigeZug(z)}};
+ const d=offen,z=zug;beschrifte();karte=null;neu();if(d)zeige(d,true);else{if(modus!='karten')grenzen(jahrVon(+$('zeit').value));if(z)zeigeZug(z)}};
 $('zeit').value=Math.round(reglerVon(1700));beschrifte();masse();ruecke();neu();laedt.then(()=>{if(modus!='karten')neu();masse();ruecke()});
 // Teilen und Installieren
 let tipp;const sage=t=>{$('hinweis').textContent=t;clearTimeout(tipp);tipp=setTimeout(()=>$('hinweis').textContent='',6000)};
