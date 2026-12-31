@@ -51,7 +51,7 @@ Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 ## Oberfläche
 
-Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit Bereichsschalter, einem Auswahlfeld und darunter dem Inhalt; die Zeitleiste über bzw. unter dem Globus; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Baukasten und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Ereignisse stehen als Marken auf einer eigenen Fläche über dem Globus: Was zu dicht läge, wird gebündelt (Anzahl, Ring in den Anteilen der Kategorien); Antippen eines Bündels listet alles darunter an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
+Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit Bereichsschalter, einem Auswahlfeld und darunter dem Inhalt; die Zeitleiste über bzw. unter dem Globus; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Konsole und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Ereignisse stehen als Marken auf einer eigenen Fläche über dem Globus: Was zu dicht läge, wird gebündelt (Anzahl, Ring in den Anteilen der Kategorien); Antippen eines Bündels listet alles darunter an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
 
 ## Zeitabschnitt und Zeitreise
 
@@ -81,7 +81,7 @@ Neben den ausgewählten Ereignissen (in der App mit ★) zeigt die App rund 68.0
 
 ## Videos und Kennungen
 Hier stehen keine Videos. Sie liegen im Fernseher (`videos.json`, `videos_gefunden.json`), je Eintrag unter seiner Kennung: `buch/id` bei Ereignissen aus dem Regal, sonst `chronoglobe/` und das, was in der Adresse hinter `#` steht (`chronoglobe/pyramiden-von-gizeh`, `chronoglobe/q19024`).
-ChronoGlobe meldet jeden angetippten Eintrag unter dieser Kennung an den Baukasten; der Fernseher zeigt dann das Video dazu. Bei Ereignissen aus `src/ereignisse.csv` entsteht sie aus dem deutschen Namen: Wer ihn ändert, zieht die Kennung im Fernseher nach.
+ChronoGlobe meldet jeden angetippten Eintrag unter dieser Kennung an die Konsole; der Fernseher zeigt dann das Video dazu. Bei Ereignissen aus `src/ereignisse.csv` entsteht sie aus dem deutschen Namen: Wer ihn ändert, zieht die Kennung im Fernseher nach.
 
 ## Naturgewalten und Konflikte
 
@@ -98,4 +98,4 @@ Die verbundenen Ereignisse (Jahr, Ort, Thema, Text, Ursachen und Folgen, deutsch
 Projekt [colab-knowledge-graph](https://github.com/HolgerBuick/colab-knowledge-graph), Ordner `buecher/` (Regeln dort in `README.md`). ChronoGlobe hat keine eigenen Bücher.
 `regal.py` (läuft in `build.py` mit) trägt aus jedem Buch ein, was Jahr und Ort hat. Nach einer Änderung im Regal: dort `python3 buecher/bauen.py`, hier `python3 build.py`.
 Die `id` eines Ereignisses nie ändern: Links und Lernstand hängen daran. Auf dem Globus ist sie über alle Bücher hinweg einmalig.
-Ereignisse ab 1900 tragen ein Feld `radio` (Jahr oder Moment der [Radio-Zeitmaschine](https://github.com/HolgerBuick/radiotimemachine)), damit der Baukasten das passende Radio dazu öffnen kann.
+Ereignisse ab 1900 tragen ein Feld `radio` (Jahr oder Moment der [Radio-Zeitmaschine](https://github.com/HolgerBuick/radiotimemachine)), damit die Konsole das passende Radio dazu öffnen kann.

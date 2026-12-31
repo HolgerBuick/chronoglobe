@@ -18,7 +18,7 @@ for d in daten:
         d.update({k: e[k] for k in ("q", "b", "t", "wde", "wen") if k in e})
 # Ereignisse aus dem gemeinsamen Regal
 regal.eintragen(daten)
-# Jedes Ereignis hat eine feste Kennung: Unter ihr steht es in der Adresse, und unter ihr kennen es Baukasten und Fernseher
+# Jedes Ereignis hat eine feste Kennung: Unter ihr steht es in der Adresse, und unter ihr kennen es Konsole und Fernseher
 def kennung(n):
     n = n.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")): n = n.replace(a, b)
