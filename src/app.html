@@ -45,7 +45,7 @@ h1{margin:0;font-size:16px;font-weight:700}
 #modus button{display:inline-flex;align-items:center;justify-content:center;width:38px;min-height:32px;border:0;border-radius:6px;background:none;padding:0;color:var(--leise)}
 #modus button:hover{color:var(--text)}
 #modus button[aria-selected=true]{background:color-mix(in srgb,var(--akzent) 22%,transparent);color:var(--akzent)}
-.wahlZeile{display:flex;gap:8px}.wahlZeile select{flex:1;min-width:0}
+.wahlZeile{display:flex;gap:8px}#laenderTitel{flex:1;align-self:center;font-weight:600}#laenderTitel[hidden]{display:none}.wahlZeile select{flex:1;min-width:0}
 #unterWahl{display:flex;gap:8px}#unterWahl select{flex:1;min-width:0;font-size:13px}#unterWahl:not(:has(select:not([hidden]))){display:none}
 #auf{display:none}
 #liste,#ktafel{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
@@ -119,9 +119,8 @@ aside h2{margin:8px 0 0;font-size:21px;line-height:1.25;text-wrap:balance}
 #stapelFilter button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 10px;border-radius:15px;font-size:12px}#stapelFilter button[aria-pressed=true]{background:var(--wahl);border-color:var(--akzent)}#stapelFilter i{width:8px;height:8px;border-radius:50%;background:var(--f)}
 #stapelInhalt{flex:1;min-height:0;overflow:auto;padding:6px 8px 10px;scrollbar-width:thin}
 
-/* Fenster oben rechts: Menü und Ebenen */
-#menue,#ebenen{position:fixed;right:10px;top:calc(60px + env(safe-area-inset-top));z-index:9;padding:12px 14px;display:grid;gap:8px;width:min(300px,calc(100vw - 28px));max-height:75vh;overflow:auto;background:var(--tafel)}#menue .knopf{text-align:center}#menue p{margin:0;font-size:12px;color:var(--leise)}
-#ebenen label{display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer}#ebenen input{width:16px;height:16px;accent-color:var(--akzent)}#ebenen label:has(:disabled){opacity:.45;cursor:default}
+/* Fenster oben rechts: Menü */
+#menue{position:fixed;right:10px;top:calc(60px + env(safe-area-inset-top));z-index:9;padding:12px 14px;display:grid;gap:8px;width:min(300px,calc(100vw - 28px));max-height:75vh;overflow:auto;background:var(--tafel)}#menue .knopf{text-align:center}#menue p{margin:0;font-size:12px;color:var(--leise)}
 .aussehen{display:flex;gap:6px}.aussehen button{flex:1;padding:7px 4px}.aussehen button[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:var(--auf-akzent);font-weight:600}
 #hinweis{position:fixed;left:50%;bottom:calc(var(--fuss) + 8px);transform:translateX(-50%);background:var(--text);color:var(--grund);border-radius:8px;padding:8px 14px;z-index:10;max-width:90vw}#hinweis:empty{display:none}
 #tipp{position:fixed;z-index:4;pointer-events:none;max-width:260px;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.78);color:#eee;font-size:12px}#tipp[hidden]{display:none}
@@ -159,7 +158,7 @@ body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
 }
 @media(max-width:359px){body:not(.drin) header{padding-left:8px;padding-right:6px}}
 /* In einer anderen Seite mit wenig Höhe: Globus, Zeitleiste und eine Zeile zum Ereignis */
-@media(max-height:480px){.drin{--links:0px}.drin :is(header>nav>*:not(#appAuf),#seite,#ebenen,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
+@media(max-height:480px){.drin{--links:0px}.drin :is(header>nav>*:not(#appAuf),#seite,#zurueck,#vor,#davor,#danach,#teilenEreignis,.skala,#dichte){display:none!important}
 .drin header{top:6px;right:6px;justify-content:flex-end}.drin #jahr{font-size:17px}
 .drin footer{left:6px;right:6px;bottom:6px;padding:4px 8px;border-radius:12px}.drin .z{flex-wrap:nowrap}.drin #leiste{order:0;flex:1}.drin #play{min-height:34px;width:34px}
 .drin #stapel{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-height:calc(100% - 12px);border:1px solid var(--rand);border-radius:12px}
@@ -172,7 +171,7 @@ body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
 <div id="tipp" hidden></div>
 <section id="seite">
 <div id="seiteKopf">
-<div class="wahlZeile"><div id="modus" role="tablist"><button role="tab" data-modus="ereignisse"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button role="tab" data-modus="karten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg></button></div><select id="katWahl"></select><select id="kartenWahl" hidden></select><button id="auf" class="iknopf" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+<div class="wahlZeile"><div id="modus" role="tablist"><button role="tab" data-modus="ereignisse"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button role="tab" data-modus="laender"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button><button role="tab" data-modus="karten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg></button></div><select id="katWahl"></select><select id="kartenWahl" hidden></select><span id="laenderTitel" hidden></span><button id="auf" class="iknopf" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
 <div id="unterWahl"><select id="religionWahl" hidden></select><select id="artWahl" hidden></select></div>
 </div>
 <div id="liste"><div id="listeKopf"><span id="anzahl" role="status"></span><button id="gebiet" hidden></button><button id="zahlen" hidden></button><div id="relFarben"></div></div><div id="inhalt"></div></div>
@@ -180,16 +179,8 @@ body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
 </section>
 <header>
 <h1 class="hb-name">Chrono-Globe</h1>
-<nav><hb-suche></hb-suche><button class="hb-rund" id="ebenenAuf" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></button><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="In der Console öffnen" title="In der Console öffnen" href="https://holgerbuick.github.io/baukasten/?apps=globus"><svg viewBox="0 0 500 500" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none;fill:none"><rect width="500" height="500" rx="112" fill="#223249"/><g fill="#6f88a8"><rect x="80" y="108" width="92" height="150" rx="18"/><rect x="204" y="108" width="92" height="150" rx="18"/><rect x="328" y="108" width="92" height="150" rx="18"/></g><path d="M126 262V330Q126 376 172 376H328Q374 376 374 330V262M250 262V376M160 184H216M284 184H340" fill="none" style="stroke:#45dcf5;stroke-width:22;stroke-linecap:round"/><circle cx="250" cy="376" r="40" fill="#45dcf5"/><circle cx="250" cy="376" r="15" fill="#0c3a55"/></svg></a><button class="hb-rund hb-mehr" id="appAuf" aria-expanded="false">⋯</button></nav>
+<nav><hb-suche></hb-suche><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="In der Console öffnen" title="In der Console öffnen" href="https://holgerbuick.github.io/baukasten/?apps=globus"><svg viewBox="0 0 500 500" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none;fill:none"><rect width="500" height="500" rx="112" fill="#223249"/><g fill="#6f88a8"><rect x="80" y="108" width="92" height="150" rx="18"/><rect x="204" y="108" width="92" height="150" rx="18"/><rect x="328" y="108" width="92" height="150" rx="18"/></g><path d="M126 262V330Q126 376 172 376H328Q374 376 374 330V262M250 262V376M160 184H216M284 184H340" fill="none" style="stroke:#45dcf5;stroke-width:22;stroke-linecap:round"/><circle cx="250" cy="376" r="40" fill="#45dcf5"/><circle cx="250" cy="376" r="15" fill="#0c3a55"/></svg></a><button class="hb-rund hb-mehr" id="appAuf" aria-expanded="false">⋯</button></nav>
 </header>
-<div id="ebenen" class="glas hb-blatt" data-hb-zurueck="#ebenenZu" hidden>
-<div class="hb-kopf"><b class="hb-titel" data-t="ebenen"></b><button type="button" class="hb-zu" id="ebenenZu">✕</button></div>
-<label><input type="checkbox" id="punkte" checked> <span data-t="punkte"></span></label>
-<label><input type="checkbox" id="mehr" checked> <span data-t="mehr"></span></label>
-<label><input type="checkbox" id="reiche" checked> <span data-t="reiche"></span></label>
-<label><input type="checkbox" id="wege" checked> <span data-t="wege"></span></label>
-<label><input type="checkbox" id="nacht"> <span data-t="nacht"></span></label>
-</div>
 <div id="menue" class="glas hb-blatt" hidden>
 <div class="hb-kopf"><b class="hb-titel">Chrono-Globe</b><button type="button" class="hb-zu" aria-label="Schließen" onclick="menue()">✕</button></div>
 <button id="zufall" class="hb-k" data-t="zufall"></button>
@@ -210,7 +201,7 @@ body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
 </footer>
 <script>/*LIB*/</script>
 <script>
-const DATEN=/*DATEN*/, LAENDER=/*LAENDER*/, FELDZUEGE=/*FELDZUEGE*/, REICHE_DE=/*REICHE*/, RELIGIONEN=/*RELIGIONEN*/, BILD="/*BILD*/";
+const DATEN=/*DATEN*/, LAENDER=/*LAENDER*/, FELDZUEGE=/*FELDZUEGE*/, REICHE_DE=/*REICHE*/, RELIGIONEN=/*RELIGIONEN*/;
 // Zeitleiste nicht linear: [Reglerposition, Jahr]
 const HEUTE=new Date().getFullYear();
 const ZEITSTRAHL=[[0,-3000],[130,-500],[260,1],[380,1000],[500,1500],[680,1800],[820,1900],[1000,HEUTE]];
@@ -230,18 +221,18 @@ let L=new URLSearchParams(location.search).get('lang')||merk||(navigator.languag
 const fmt=j=>j<0?`${-j} ${L=='de'?'v. Chr.':'BC'}`:`${j}`;
 const reich=n=>L=='de'?REICHE_DE[n]||n:n;
 const TEXTE={
-de:{appKurz:'App & Teilen',mEreignisse:'Ereignisse',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf Länder, um ihren Verlauf zu sehen und sie zu vergleichen.',vergleichen:'Vergleichen',statistik:'Statistik',alleWeg:'Alle entfernen',entfernen:'Entfernen',gesamt:'Alles',ab:'ab {j}',stand:'Stand',zuViele:'Höchstens {n} Länder zugleich',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
-quellen:'Erdbild in der Nähe: NASA GIBS (Blue Marble, Black Marble). Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
-zufall:'Zufälliges Ereignis',punkte:'Ereignisse als Punkte',alles:'Alle Kategorien',liste:'Liste',laedt:'Daten werden geladen …',ursachen:'Ursachen',folgen:'Folgen',lernen:'In Flashcards üben',kasten:'In der Console öffnen',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',feldzug:'Feldzug',ausbreitung:'Ausbreitung',stationen:'Stationen',unterwegs:'Unterwegs zur selben Zeit',wikiSuchen:'Auf Wikipedia suchen',liste:'Liste',geburten:'Kinder pro Frau',schuljahre:'Schuljahre (Durchschnitt)',groesse:'Körpergröße (Männer)',gMensch:'Menschen',gGesund:'Gesundheit',gBildung:'Bildung',gWirtschaft:'Wirtschaft & Energie',gKonflikt:'Konflikte',gReligion:'Religionen',rel:'Religionen',rel_c:'Christentum',rel_i:'Islam',rel_h:'Hinduismus',rel_b:'Buddhismus',rel_j:'Judentum',rel_s:'Sikhismus',rel_k:'Chinesische Religionen',rel_z:'Zoroastrismus',rel_n:'Shintō',auch:'auch',mehrheit:'vorherrschend',verbreitet:'bedeutende Minderheit',relHinweis:'Grobe Näherung nach heutigen Ländern',relQuelle:'von Hand gesetzt, grobe Näherung nach heutigen Ländern',leben:'Lebensdaten',alter:'Alter',jahreAlt:'Jahre',gestorben:'Gestorben in',nobel:'Nobelpreis',welterbe:'Welterbe',erbeSeit:'UNESCO-Welterbe seit',erbe:'UNESCO-Welterbe',ja:'ja',bildVon:'Bild: Wikimedia Commons (Urheber und Lizenz)',alleArten:'Alle Arten',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'Zeitreise starten',pause:'Pause',jahre:'Jahre',mehr:'Alle Einträge aus Wikidata',reiche:'Historische Reiche',wege:'Feldzüge und Ausbreitung',ebenen:'Ebenen',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
+de:{appKurz:'App & Teilen',mEreignisse:'Ereignisse',mLaender:'Länder',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf Länder, um ihren Verlauf zu sehen und sie zu vergleichen.',vergleichen:'Vergleichen',statistik:'Statistik',alleWeg:'Alle entfernen',entfernen:'Entfernen',gesamt:'Alles',ab:'ab {j}',stand:'Stand',zuViele:'Höchstens {n} Länder zugleich',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
+quellen:'Küsten und heutige Länder: Natural Earth. Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
+zufall:'Zufälliges Ereignis',alles:'Alle Kategorien',liste:'Liste',laedt:'Daten werden geladen …',ursachen:'Ursachen',folgen:'Folgen',lernen:'In Flashcards üben',kasten:'In der Console öffnen',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',feldzug:'Feldzug',ausbreitung:'Ausbreitung',stationen:'Stationen',unterwegs:'Unterwegs zur selben Zeit',wikiSuchen:'Auf Wikipedia suchen',liste:'Liste',geburten:'Kinder pro Frau',schuljahre:'Schuljahre (Durchschnitt)',groesse:'Körpergröße (Männer)',gMensch:'Menschen',gGesund:'Gesundheit',gBildung:'Bildung',gWirtschaft:'Wirtschaft & Energie',gKonflikt:'Konflikte',gReligion:'Religionen',rel:'Religionen',rel_c:'Christentum',rel_i:'Islam',rel_h:'Hinduismus',rel_b:'Buddhismus',rel_j:'Judentum',rel_s:'Sikhismus',rel_k:'Chinesische Religionen',rel_z:'Zoroastrismus',rel_n:'Shintō',auch:'auch',mehrheit:'vorherrschend',verbreitet:'bedeutende Minderheit',relHinweis:'Grobe Näherung nach heutigen Ländern',relQuelle:'von Hand gesetzt, grobe Näherung nach heutigen Ländern',leben:'Lebensdaten',alter:'Alter',jahreAlt:'Jahre',gestorben:'Gestorben in',nobel:'Nobelpreis',welterbe:'Welterbe',erbeSeit:'UNESCO-Welterbe seit',erbe:'UNESCO-Welterbe',ja:'ja',bildVon:'Bild: Wikimedia Commons (Urheber und Lizenz)',alleArten:'Alle Arten',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'Zeitreise starten',pause:'Pause',jahre:'Jahre',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
 ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',mehrInfo:'Mehr',wenigerInfo:'Weniger',zu:'Schließen',zeitleiste:'Zeitleiste',jahrWaehlen:'Jahr eingeben',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
-nacht:'Nachtlichter (heute, NASA)',bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
+bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 },
-en:{appKurz:'App & Share',mEreignisse:'Events',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap countries to see their history and compare them.',vergleichen:'Compare',statistik:'Statistics',alleWeg:'Remove all',entfernen:'Remove',gesamt:'All',ab:'since {j}',stand:'as of',zuViele:'At most {n} countries at once',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
-quellen:'Close-up imagery: NASA GIBS (Blue Marble, Black Marble). Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
-zufall:'Random event',punkte:'Events as dots',alles:'All categories',liste:'List',laedt:'Loading data …',ursachen:'Causes',folgen:'Consequences',lernen:'Practise in Flashcards',kasten:'Open in Console',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',feldzug:'Campaign',ausbreitung:'Spread',stationen:'Stages',unterwegs:'Along the way at the time',wikiSuchen:'Search on Wikipedia',liste:'List',geburten:'Children per woman',schuljahre:'Years of schooling (average)',groesse:'Body height (men)',gMensch:'People',gGesund:'Health',gBildung:'Education',gWirtschaft:'Economy & energy',gKonflikt:'Conflicts',gReligion:'Religions',rel:'Religions',rel_c:'Christianity',rel_i:'Islam',rel_h:'Hinduism',rel_b:'Buddhism',rel_j:'Judaism',rel_s:'Sikhism',rel_k:'Chinese religions',rel_z:'Zoroastrianism',rel_n:'Shinto',auch:'also',mehrheit:'predominant',verbreitet:'significant minority',relHinweis:'Rough approximation by present-day countries',relQuelle:'set by hand, rough approximation by present-day countries',leben:'Lifetime',alter:'Age',jahreAlt:'years',gestorben:'Died in',nobel:'Nobel Prize',welterbe:'World Heritage',erbeSeit:'UNESCO World Heritage since',erbe:'UNESCO World Heritage',ja:'yes',bildVon:'Image: Wikimedia Commons (author and licence)',alleArten:'All types',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'Start time travel',pause:'Pause',jahre:'years',mehr:'All entries from Wikidata',reiche:'Historical realms',wege:'Campaigns and spread',ebenen:'Layers',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
+en:{appKurz:'App & Share',mEreignisse:'Events',mLaender:'Countries',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap countries to see their history and compare them.',vergleichen:'Compare',statistik:'Statistics',alleWeg:'Remove all',entfernen:'Remove',gesamt:'All',ab:'since {j}',stand:'as of',zuViele:'At most {n} countries at once',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
+quellen:'Coastlines and present-day countries: Natural Earth. Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
+zufall:'Random event',alles:'All categories',liste:'List',laedt:'Loading data …',ursachen:'Causes',folgen:'Consequences',lernen:'Practise in Flashcards',kasten:'Open in Console',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',feldzug:'Campaign',ausbreitung:'Spread',stationen:'Stages',unterwegs:'Along the way at the time',wikiSuchen:'Search on Wikipedia',liste:'List',geburten:'Children per woman',schuljahre:'Years of schooling (average)',groesse:'Body height (men)',gMensch:'People',gGesund:'Health',gBildung:'Education',gWirtschaft:'Economy & energy',gKonflikt:'Conflicts',gReligion:'Religions',rel:'Religions',rel_c:'Christianity',rel_i:'Islam',rel_h:'Hinduism',rel_b:'Buddhism',rel_j:'Judaism',rel_s:'Sikhism',rel_k:'Chinese religions',rel_z:'Zoroastrianism',rel_n:'Shinto',auch:'also',mehrheit:'predominant',verbreitet:'significant minority',relHinweis:'Rough approximation by present-day countries',relQuelle:'set by hand, rough approximation by present-day countries',leben:'Lifetime',alter:'Age',jahreAlt:'years',gestorben:'Died in',nobel:'Nobel Prize',welterbe:'World Heritage',erbeSeit:'UNESCO World Heritage since',erbe:'UNESCO World Heritage',ja:'yes',bildVon:'Image: Wikimedia Commons (author and licence)',alleArten:'All types',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'Start time travel',pause:'Pause',jahre:'years',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
 ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',mehrInfo:'More',wenigerInfo:'Less',zu:'Close',zeitleiste:'Timeline',jahrWaehlen:'Enter a year',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
-nacht:'Night lights (today, NASA)',bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
+bevoelkerung:'Population',wirtschaft:'GDP per capita',co2:'CO₂ per capita',strom:'Electricity per capita',klima:'Global temperature',klimaBasis:'vs. 1951–1980',keineDaten:'no data',beteiligte:'Participants',tote:'Deaths (per Wikidata)',wiki:'Read on Wikipedia',
 epochen:['Early civilisations','Antiquity','Middle Ages','Early modern period','Industrial age','20th century','Present day'],
 }};
 const t=k=>TEXTE[L][k];
@@ -258,7 +249,7 @@ let kat='alle', art='', offen=null, gezeigt=[];
 let jahre, karte=null, laden=0; const cache={};
 const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},65%,55%,${a})`};
 const hole=u=>fetch(u).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
-// Grenzen und Länderfarben werden ins Erdbild gemalt: als 3D-Flächen auf der Kugel brauchte jedes Jahr Sekunden
+// Meer, Land, Grenzen und Länderfarben werden in ein eigenes Bild gemalt: als 3D-Flächen auf der Kugel brauchte jedes Jahr Sekunden
 const B=4096, H=2048, flaechenbild=t=>{const c=document.createElement('canvas');c.width=B/t;c.height=H/t;const g=c.getContext('2d');g.scale(1/t,1/t);return{c,g,textur:null}};
 // Scharf im Stillstand, halb so fein während Zeitreise, Schieben und gedrückten Pfeilen
 const scharf=flaechenbild(1), grob=flaechenbild(2);
@@ -266,7 +257,8 @@ let bewegtBis=0, ruhe;
 function bewegt(){bewegtBis=performance.now()+400;clearTimeout(ruhe);ruhe=setTimeout(male,420)}
 function ruht(){bewegtBis=0;clearTimeout(ruhe);male()}
 let gemalt={f:LAENDER,fuellung:null,rand:'rgba(255,255,255,.25)',tipp:null}, malt;
-const erdbilder={}, erdbild=u=>erdbilder[u]||(erdbilder[u]=new Promise((ja,nein)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ja(i);i.onerror=nein;i.src=u}));
+// Ohne Satellitenbild: Das Meer ist eine Farbe, das Land eine zweite; so steht auch dort eine Fläche, wo es kein Reich gab
+const MEER='#152743', LAND='#6a7382';
 // Umriss je Gebiet nur einmal berechnen; über die Datumsgrenze hinweg weiterzeichnen und gegenüber wiederholen.
 // Die Ecken werden gerundet (höchstens RUND Grad weit), sonst stehen die vereinfachten Grenzen nah als Zacken da.
 const pfade=new WeakMap(), kasten=new WeakMap(), RUND=.3*B/360;
@@ -289,28 +281,14 @@ function pfad(p){
  pfade.set(p,w);kasten.set(p,k);return w;
 }
 // ---------- Nahbild ----------
-// Nah heran reicht das Erdbild (rund 10 km je Bildpunkt) nicht. Dann liegt über dem Blickfeld ein eigenes Stück Kugel,
-// in der Auflösung des Bildschirms gemalt: darunter das Erdbild der NASA (bis 500 m je Punkt), darauf scharfe Grenzen.
-// Ohne Netz bleibt das eigene Erdbild, weich vergrößert.
-const NASA='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&FORMAT=image/jpeg&CRS=EPSG:4326';
-let nahNetz=null, nahStand=null, nahTimer=0, nahGrund=null, fein=null, feinLaedt=false, nahNr=0;
-const nasa=new Map();
+// Nah heran reicht das Bild der ganzen Kugel (rund 10 km je Bildpunkt) nicht. Dann liegt über dem Blickfeld ein eigenes
+// Stück Kugel, in der Auflösung des Bildschirms gemalt: Küsten und Grenzen bleiben scharf.
+let nahNetz=null, nahStand=null, nahTimer=0, nahGrund=false, nahNr=0;
 function blickfeld(){
  const v=globe.pointOfView(), c=globe.camera(), d=1+v.altitude, t=Math.tan(c.fov*Math.PI/360);
  const a=Math.atan(t*Math.hypot(1,c.aspect)), s=d*Math.sin(a), ppd=globe.height()/2/t*Math.PI/180/v.altitude;
  const [ox,oy]=globe.globeOffset();
  return {v,ppd,rho:s<1?(Math.asin(s)-a)*180/Math.PI+Math.hypot(ox,oy)/ppd:90};
-}
-// Geladene NASA-Ausschnitte bleiben, die gröberen liegen unter den feineren
-function nasaBild(ebene,w,o,x,s,bw,bh){
- const url=`${NASA}&LAYERS=${ebene}&BBOX=${s},${w},${o},${x}&WIDTH=${bw}&HEIGHT=${bh}`;
- if(nasa.has(url))return;
- const e={ebene,w,s,o:x,n:o,fein:bh/(o-s),bild:new Image()};nasa.set(url,e);
- e.bild.crossOrigin='anonymous';
- e.bild.onload=()=>{e.da=true;nahNr++;nahPlanen()};
- e.bild.onerror=()=>setTimeout(()=>nasa.delete(url),30000);
- e.bild.src=url;
- if(nasa.size>16)nasa.delete(nasa.keys().next().value);
 }
 // Sichtbarer Ausschnitt der Kugel in Grad, aus Stichproben über den Bildschirm
 function sichtKasten(v){
@@ -331,7 +309,7 @@ function nahMalen(){
  nahTimer=0;if(!nahNetz||!nahGrund)return;
  if(kugelBewegt()&&!lauf)return nachziehen();
  const {v,ppd,rho}=blickfeld();
- // Nah: feines Stück mit NASA-Bild. Mittlerer Abstand: sobald das Erdbild (11 Bildpunkte je Grad) sichtbar vergrößert würde
+ // Nah: feines Stück. Mittlerer Abstand: sobald das Kugelbild (11 Bildpunkte je Grad) sichtbar vergrößert würde
  const nah=rho<=24;let dpr=Math.min(2,devicePixelRatio||1);
  if(!nah&&ppd*dpr<17){nahNetz.visible=false;nahStand=null;return}
  const bewegt_=performance.now()<bewegtBis, alt=nahStand, k_=sichtKasten(v);
@@ -346,27 +324,17 @@ function nahMalen(){
  let W=dl*Math.max(.3,Math.cos(v.lat*Math.PI/180))*ppd*dpr, Hh=dh*ppd*dpr;
  const kappe=Math.min(1,(bewegt_||lauf?2048:nah||schmal()?3072:4096)/Math.max(W,Hh));W=Math.round(W*kappe);Hh=Math.round(Hh*kappe);dpr*=kappe;
  const c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d');g.imageSmoothingQuality='high';
- // Ein Bild mit Grenzen w, s, o, n an seine Stelle legen (auch über die Datumsgrenze)
- const lege=(bild,bw,bs,bo,bn)=>{for(const k of [-360,0,360]){
-  const l=Math.max(w,bw+k), r=Math.min(o,bo+k), u=Math.max(s,bs), ob=Math.min(n,bn);if(r<=l||ob<=u)continue;
-  const fx=bild.width/(bo-bw), fy=bild.height/(bn-bs);
-  g.drawImage(bild,(l-k-bw)*fx,(bn-ob)*fy,(r-l)*fx,(ob-u)*fy,(l-w)/dl*W,(n-ob)/dh*Hh,(r-l)/dl*W+.5,(ob-u)/dh*Hh+.5)}};
- lege(nahGrund.bild,-180,-90,180,90);
- const ebene=nahGrund.nacht?'VIIRS_Black_Marble':'BlueMarble_ShadedRelief_Bathymetry';
- if(nah)for(const e of [...nasa.values()].filter(e=>e.da&&e.ebene===ebene).sort((a,b)=>a.fein-b.fein))lege(e.bild,e.w,e.s,e.o,e.n);
- if(nah&&!bewegt_&&!lauf)for(const k of [-360,0,360]){const l=Math.max(w,k-180), r=Math.min(o,k+180);if(r<=l)continue;
-  nasaBild(ebene,l-k,n,r-k,s,Math.max(1,Math.round(Math.min((r-l)/dl*W,(r-l)*240))),Math.max(1,Math.round(Math.min(Hh,dh*240))))}
- // Grenzen und Flächen in der Feinheit dieses Ausschnitts
- let liste=gemalt.f;
- if(liste===LAENDER){
-  if(fein)liste=fein;
-  else if(!feinLaedt){feinLaedt=true;hole('ebenen/laender50.json').then(a=>{fein=a;nahNr++;nahPlanen()},()=>{feinLaedt=false})}
- }
+ // Land, Grenzen und Flächen in der Feinheit dieses Ausschnitts
  const x0=(w+180)/360*B, x1=(o+180)/360*B, y0=(90-n)/180*H, y1=(90-s)/180*H, mx=W/(x1-x0), my=Hh/(y1-y0);
  const stuecke_=p=>{const pf=pfad(p), k=kasten.get(p);if(k[3]<y0||k[1]>y1)return[];
   return (k[4]?[0]:[-B,0,B]).filter(d=>k[2]+d>=x0&&k[0]+d<=x1).map(d=>{const q=new Path2D();q.addPath(pf,new DOMMatrix([mx,0,0,my,(d-x0)*mx,-y0*my]));return q})};
- g.lineJoin='round';g.lineWidth=1.2*dpr;g.strokeStyle=gemalt.rand;
- for(const p of liste)for(const q of stuecke_(p)){if(gemalt.fuellung){g.fillStyle=gemalt.fuellung(p);g.fill(q,'evenodd')}g.stroke(q)}
+ g.lineJoin='round';
+ // Erst das Land; darauf nur, was auf Land liegt (so enden die vereinfachten Reiche an der Küste); zuletzt das Meer darunter
+ g.fillStyle=g.strokeStyle=LAND;g.lineWidth=dpr;
+ for(const p of LAENDER)for(const q of stuecke_(p)){g.fill(q,'evenodd');g.stroke(q)}
+ g.globalCompositeOperation='source-atop';g.lineWidth=1.2*dpr;g.strokeStyle=gemalt.rand;
+ for(const p of gemalt.f)for(const q of stuecke_(p)){if(gemalt.fuellung){g.fillStyle=gemalt.fuellung(p);g.fill(q,'evenodd')}g.stroke(q)}
+ g.globalCompositeOperation='destination-over';g.fillStyle=MEER;g.fillRect(0,0,W,Hh);
  const textur=new nahNetz.textur(c);textur.colorSpace=nahNetz.farbraum;textur.anisotropy=nahNetz.aniso;textur.needsUpdate=true;
  const form=new nahNetz.form(100.01,Math.min(360,Math.max(96,Math.ceil(dl))),Math.min(180,Math.max(96,Math.ceil(dh))),(w+180)*Math.PI/180,dl*Math.PI/180,(90-n)*Math.PI/180,dh*Math.PI/180);
  nahNetz.geometry.dispose();nahNetz.geometry=form;nahNetz.material.map?.dispose();nahNetz.material.map=textur;nahNetz.material.needsUpdate=true;
@@ -383,17 +351,26 @@ function nahBauen(){
  nahNetz.rotation.copy(kugel.rotation);kugel.parent.add(nahNetz);
  nahPlanen();
 }
+// Das Land wird je Bildgröße nur einmal gemalt
+function landbild(ziel){
+ if(ziel.land)return ziel.land;
+ const c=document.createElement('canvas');c.width=ziel.c.width;c.height=ziel.c.height;const g=c.getContext('2d');g.scale(c.width/B,c.height/H);
+ g.fillStyle=g.strokeStyle=LAND;g.lineWidth=2;g.lineJoin='round';
+ for(const p of LAENDER){const w=pfad(p);g.fill(w,'evenodd');g.stroke(w)}
+ return ziel.land=c;
+}
 // Mehrere Aufrufe vor dem nächsten Bild werden zu einem
-const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(async()=>{
+const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(()=>{
  try{
-  const bild=await erdbild($('nacht').checked&&modus!='karten'?'ebenen/nacht.jpg':BILD).catch(()=>erdbild(BILD));
-  malt=null;
   const ziel=lauf||performance.now()<bewegtBis?grob:scharf, stift=ziel.g;
-  stift.drawImage(bild,0,0,B,H);
+  stift.clearRect(0,0,B,H);stift.drawImage(landbild(ziel),0,0,B,H);
+  stift.globalCompositeOperation='source-atop';
   stift.lineWidth=Math.max(1,2.6*zoom);stift.lineJoin='round';stift.strokeStyle=gemalt.rand;
   for(const p of gemalt.f){const w=pfad(p);if(gemalt.fuellung){stift.fillStyle=gemalt.fuellung(p);stift.fill(w,'evenodd')}stift.stroke(w)}
+  stift.globalCompositeOperation='destination-over';stift.fillStyle=MEER;stift.fillRect(0,0,B,H);
+  stift.globalCompositeOperation='source-over';
   if(ziel.textur){ziel.textur.needsUpdate=true;globe.globeMaterial().map=ziel.textur}
-  nahGrund={bild,nacht:$('nacht').checked&&modus!='karten'};nahNr++;nahPlanen();
+  nahGrund=true;nahNr++;nahPlanen();
  }finally{malt=null;fertig()}
 })));
 // f: Gebiete in Zeichenreihenfolge (große zuerst), tipp: Text beim Überfahren
@@ -481,7 +458,7 @@ let feld_alt;
 function wege(j){
  const e=ebene(), c=e.slice(4);
  // Bei einer Religion zeigen die Linien ihre Ausbreitung statt der Feldzüge; sie bleiben länger sichtbar
- const w=!$('wege').checked?[]:e.startsWith('rel')?RELIGIONEN.wege.filter(f=>(!c||f.r==c)&&j>=f.von&&j<=f.bis+(c?300:50)).map(f=>f.farbe?f:Object.assign(f,{farbe:RELIGION[f.r][0]})):modus=='karten'?[]:feldzuege(j), k=w.map(f=>f.de).join()+L;
+ const w=e.startsWith('rel')?RELIGIONEN.wege.filter(f=>(!c||f.r==c)&&j>=f.von&&j<=f.bis+(c?300:50)).map(f=>f.farbe?f:Object.assign(f,{farbe:RELIGION[f.r][0]})):modus!='ereignisse'?[]:feldzuege(j), k=w.map(f=>f.de).join()+L;
  if(k!==feld_alt){feld_alt=k;linien=w;ueberLinie=null;neuZeichnen=true}
 }
 function zeigeReligion(e,j){
@@ -511,23 +488,55 @@ async function grenzen(j){
     p=>{const r=wertVon(e,p.properties.iso,j);return `<b>${p.properties[L]}</b><br>${r?`${zahl(r[1])}${s[2]} (${r[0]})`:t('keineDaten')}`});
    return malt;
   }
-  if(!$('reiche').checked)throw 0;
   jahre=jahre||await hole('grenzen/abschnitte.json');
   const ab=jahre.filter(x=>x<=j).pop()??jahre[0];
   const alle=cache[ab]||(cache[ab]=await hole(`grenzen/ab${ab}.json`));
   if(nr!==laden)return;
   $('stand').textContent=`${t('grenzen')}: ${fmt(j)}`;
   const f=alle.filter(p=>p.properties.v<=j&&j<=p.properties.b), stand=`${ab}:${f.map(p=>alle.indexOf(p))}`;
+  setzeGebiete(f,stand+L);
   if(karte===stand)return malt; karte=stand;
   const titel=p=>L=='de'&&p.d||reich(p.n);
   // Große Gebiete zuerst, damit kleine darauf sichtbar bleiben
-  return karteZeigen(f.sort((a,b)=>b.properties.a-a.properties.a),p=>farbe(p.properties.s,.38),'rgba(255,255,255,.45)',
+  return karteZeigen(f.sort((a,b)=>b.properties.a-a.properties.a),p=>farbe(p.properties.s,.6),'rgba(255,255,255,.55)',
    p=>`<b>${sicher(titel(p.properties))}</b>${p.properties.s!==p.properties.n?`<br>${sicher(reich(p.properties.s))}`:''}`);
  }catch(e){
   // abgeschaltet, ohne Netz oder als lokale Datei: heutige Grenzen
-  if(nr!==laden)return; karte=null; $('stand').textContent=$('reiche').checked?`${t('grenzen')}: ${t('heute')}`:'';
-  return karteZeigen(LAENDER,null,'rgba(255,255,255,.3)',null);
+  if(nr!==laden)return; karte=null; $('stand').textContent=`${t('grenzen')}: ${t('heute')}`;
+  setzeGebiete(LAENDER,'heute'+L);
+  return karteZeigen(LAENDER,null,'rgba(255,255,255,.4)',null);
  }
+}
+// ---------- Länder ----------
+// Nur die Länder und Reiche des Jahres mit ihren Namen. Gebiete gleichen Namens stehen einmal da, am größten Stück.
+let gebiete=[], gebieteStand='', gewaehltesLand=null;
+const gebietName=p=>{const e=p.properties;return e.n?L=='de'&&e.d||reich(e.n):e[L]};
+function setzeGebiete(f,stand){
+ if(modus!='laender'||stand===gebieteStand&&$('inhalt').firstElementChild?.gebiet)return;
+ gebieteStand=stand;const nach=new Map();
+ for(const p of f){const n=gebietName(p), a=p.properties.a??kastenGrad(p), da=nach.get(n);if(!da||a>da.a)nach.set(n,{n,p,a})}
+ gebiete=[...nach.values()].sort((x,y)=>y.a-x.a);neuZeichnen=true;
+ $('laenderTitel').textContent=`${t('mLaender')} (${gebiete.length.toLocaleString(L)})`;
+ $('inhalt').replaceChildren(...gebiete.slice().sort((x,y)=>x.n.localeCompare(y.n,L)).map(o=>{
+  const b=document.createElement('button');b.className='eintrag';b.style.setProperty('--f',farbe(o.p.properties.s||o.n,1));
+  b.innerHTML=`<i></i><span>${sicher(o.n)}</span>`;b.gebiet=o.n;b.setAttribute('aria-current',o.n===gewaehltesLand);b.onclick=()=>zeigeGebiet(o);return b}));
+}
+// Ungefähre Fläche in Quadratgrad für die heutigen Länder, die keine mitbringen
+function kastenGrad(p){const q=platz(p);return q.r*q.r*FORM*4}
+function waehleGebiet(n){
+ gewaehltesLand=gewaehltesLand===n?null:n;neuZeichnen=true;
+ for(const b of $('inhalt').children){const da=b.gebiet===gewaehltesLand;b.setAttribute('aria-current',da);if(da&&b.checkVisibility())b.scrollIntoView({block:'center'})}
+}
+// Aus der Liste: hinfahren, so nah, dass der Name in das Land passt
+function zeigeGebiet(o){
+ gewaehltesLand=null;waehleGebiet(o.n);const q=platz(o.p);if(schmal())listeSchliessen();
+ globe.pointOfView({lat:q.lat,lng:q.lon,altitude:Math.max(HOEHE[0],Math.min(2,q.r/25/gradJePixel(1),Math.sqrt(o.a)/25+.05))},900);
+}
+function neuLaender(){
+ const j=jetztJahr();mitte={j};
+ $('jahr').textContent=fmt(j);$('epoche').textContent=epocheAb(j);
+ gezeigt=[];auswahlAus=[];reihe=[];setzePunkte([]);
+ bildFertig=grenzen(j);
 }
 // Daten von Wikidata, je Kategorie eine Datei (bekannteste zuerst)
 let daten=[], fakten=null;
@@ -669,7 +678,9 @@ function linieBei(x,y,grenze){
 }
 let ueberLinie=null;
 const weltGrund=()=>getComputedStyle(document.documentElement).getPropertyValue('--grund').trim()||'#060a13';
-const globe=new Globe($('globe')).width($('globe').clientWidth).height($('globe').clientHeight).globeImageUrl(BILD).backgroundColor(weltGrund()).atmosphereColor('#6fa8ff').atmosphereAltitude(.18);
+// Die Bibliothek braucht zum Start ein Bild; es ist nur Meer, gleich darauf übernimmt die bemalte Fläche
+const startbild=(()=>{const c=document.createElement('canvas');c.width=4;c.height=2;const g=c.getContext('2d');g.fillStyle=MEER;g.fillRect(0,0,4,2);return c.toDataURL()})();
+const globe=new Globe($('globe')).width($('globe').clientWidth).height($('globe').clientHeight).globeImageUrl(startbild).backgroundColor(weltGrund()).atmosphereColor('#6fa8ff').atmosphereAltitude(.18);
 // Solange der Globus gedreht oder gezoomt wird, wird nichts neu gemalt: Er bleibt so grob, wie er ist, und läuft flüssig.
 // Erst wenn er ruht, kommen Linienbreite und Nahbild nach
 let finger=new Set(), kugelBis=0, kugelRuhe=0;
@@ -683,7 +694,7 @@ globe.onZoom(()=>{kugelBis=performance.now()+250;nachziehen()});
 $('globe').addEventListener('pointerdown',e=>finger.add(e.pointerId),true);
 for(const e of ['pointerup','pointercancel'])addEventListener(e,x=>{if(finger.delete(x.pointerId))nachziehen()},true);
 addEventListener('blur',()=>finger.clear());
-// Sobald das Erdbild steht, übernimmt die bemalte Fläche
+// Sobald die Kugel steht, übernimmt die bemalte Fläche
 globe.onGlobeReady(async()=>{
  const m=globe.globeMaterial(), alt=m.map;
  await male();
@@ -824,10 +835,9 @@ function raeumlich(p){
 function zeichneWahl(g){
  if(modus!='karten'||!kwahl.length)return;
  const c=globe.camera(), o=c.position, v=o.clone(), w=globe.width(), h=globe.height(), stil=getComputedStyle(document.documentElement);
- const quelle=fein&&globe.pointOfView().altitude<.9?fein:LAENDER;
  g.save();g.lineJoin=g.lineCap='round';
  for(const iso of kwahl){
-  const p=quelle.find(p=>p.properties.iso===iso)||LAENDER.find(p=>p.properties.iso===iso);if(!p)continue;
+  const p=LAENDER.find(p=>p.properties.iso===iso);if(!p)continue;
   const weg=new Path2D();
   for(const q of raeumlich(p)){let an=false;
    for(let i=0;i<q.length;i+=3){
@@ -862,14 +872,12 @@ function platz(p){
  for(const d of [1/18,1/90]){const dx=(o-w)*d, dy=(n-s)*d;suche(beste.lon-dx,beste.lon+dx,beste.lat-dy,beste.lat+dy,8)}
  plaetze.set(p,beste);return beste;
 }
-// Alle Länder mit Zahlen: die groben, dazu die kleinen, die es nur in den feinen gibt
-let zahlLaender=null, zahlFein=null;
+// Alle Länder mit Zahlen
 function zeichneZahlen(g){
  if(modus!='karten'||!dabei(karteId)||!cache[karteId])return;
- if(!zahlLaender||zahlFein!==fein){zahlFein=fein;const da=new Set(LAENDER.map(p=>p.properties.iso));zahlLaender=LAENDER.concat((fein||[]).filter(p=>p.properties.iso&&!da.has(p.properties.iso)))}
  const j=offen?offen.jahr:jetztJahr(), s=SKALEN[karteId], jeGrad=1/gradJePixel(Math.max(.02,globe.pointOfView().altitude)), o=globe.camera().position, l=Math.hypot(o.x,o.y,o.z), w=globe.width(), h=globe.height();
  const liste=[];
- for(const p of zahlLaender){
+ for(const p of LAENDER){
   const iso=p.properties.iso, r=iso&&wertVon(karteId,iso,j);if(!r)continue;
   const q=platz(p), c=globe.getCoords(q.lat,q.lon);
   // wie schräg man auf die Stelle schaut: 1 genau von oben, 0 am Rand
@@ -893,12 +901,47 @@ function zeichneZahlen(g){
  }
  g.restore();
 }
+// Namen der Länder: jeder, der in sein Land passt (notfalls in zwei Zeilen); für die kleinen muss man heranzoomen
+function zeichneNamen(g){
+ if(modus!='laender'||!gebiete.length)return;
+ const jeGrad=1/gradJePixel(Math.max(.02,globe.pointOfView().altitude)), o=globe.camera().position, w=globe.width(), h=globe.height(), belegt=[];
+ const wahl=gebiete.find(x=>x.n===gewaehltesLand);
+ if(wahl){
+  const c=globe.camera(), v=o.clone(), weg=new Path2D();
+  for(const q of raeumlich(wahl.p)){let an=false;
+   for(let i=0;i<q.length;i+=3){if(q[i]*o.x+q[i+1]*o.y+q[i+2]*o.z<=1e4){an=false;continue}
+    v.set(q[i],q[i+1],q[i+2]).project(c);weg[an?'lineTo':'moveTo']((v.x+1)/2*w,(1-v.y)/2*h);an=true}}
+  g.save();g.lineJoin=g.lineCap='round';for(const [breit,f] of [[5,'#fff'],[2,'#101829']]){g.lineWidth=breit;g.strokeStyle=f;g.stroke(weg)}g.restore();
+ }
+ g.save();g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='600 12px system-ui,-apple-system,"Segoe UI",sans-serif';
+ for(const e of wahl?[wahl,...gebiete.filter(x=>x!==wahl)]:gebiete){
+  const immer=e===wahl;if(!immer&&Math.sqrt(e.a)*jeGrad<14)continue;
+  const q=platz(e.p), c=globe.getCoords(q.lat,q.lon), l=Math.hypot(c.x,c.y,c.z);
+  const schraeg=((o.x-c.x)*c.x+(o.y-c.y)*c.y+(o.z-c.z)*c.z)/(l*Math.hypot(o.x-c.x,o.y-c.y,o.z-c.z));
+  if(schraeg<.3)continue;
+  const m=globe.getScreenCoords(q.lat,q.lon,.004);if(m.x<0||m.y<0||m.x>w||m.y>h)continue;
+  const hoch=q.r*jeGrad*schraeg, platzBreit=hoch*FORM*2.4;
+  let zeilen=[e.n], breit=g.measureText(e.n).width;
+  if(breit>platzBreit&&/[ -]/.test(e.n)){
+   // an der Stelle trennen, die der Mitte am nächsten ist
+   const i=[...e.n.matchAll(/[ -]/g)].map(x=>x.index+1).sort((a,b)=>Math.abs(a-e.n.length/2)-Math.abs(b-e.n.length/2))[0];
+   const zwei=[e.n.slice(0,i).trim(),e.n.slice(i)], b2=Math.max(...zwei.map(z=>g.measureText(z).width));
+   if(b2<breit){zeilen=zwei;breit=b2}}
+  if(!immer&&(breit>platzBreit||hoch<(zeilen.length>1?9:5)))continue;
+  const hh=zeilen.length*14, k={x:m.x-breit/2-3,y:m.y-hh/2,w:breit+6,h:hh};
+  if(!immer&&belegt.some(a=>k.x<a.x+a.w&&a.x<k.x+k.w&&k.y<a.y+a.h&&a.y<k.y+k.h))continue;
+  belegt.push(k);
+  zeilen.forEach((z,i)=>{const y=m.y+(i-(zeilen.length-1)/2)*14;g.lineWidth=3;g.strokeStyle='rgba(7,11,20,.8)';g.strokeText(z,m.x,y);g.fillStyle='#fff';g.fillText(z,m.x,y)});
+ }
+ g.restore();
+}
 function zeichneMarken(){
  const w=globe.width(), h=globe.height(), dpr=Math.min(2,devicePixelRatio||1);
  if(fl.width!=Math.round(w*dpr)||fl.height!=Math.round(h*dpr)){fl.width=Math.round(w*dpr);fl.height=Math.round(h*dpr)}
  const g=fl.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
  zeichneWahl(g);
  zeichneZahlen(g);
+ zeichneNamen(g);
  zeichneLinien(g);
  gezeichnet=[];
  for(const b of buendel){const s=ort(b.d.lat,b.d.lon);if(!s)continue;const r=groesseVon(b)*(.75+.25*s.nah);if(s.x<-r||s.y<-r||s.x>w+r||s.y>h+r)continue;gezeichnet.push({b,r,...s,genau:b.alle.some(d=>d.jahr==mitte.j)})}
@@ -984,7 +1027,7 @@ function angetippt(x,y,finger){
   let m=markeBei(x,y,finger?6:2);if(m)return nimm(m);
   const f=linieBei(x,y,finger?20:9);if(f){stapelZu();return zeigeZug(f)}
   if(m=markeBei(x,y,finger?14:4))return nimm(m);
-  const p=gebietBei(o.lat,o.lng);if(p)return modus=='karten'?waehleLand(p.properties.iso):waehle(p);
+  const p=gebietBei(o.lat,o.lng);if(p)return modus=='karten'?waehleLand(p.properties.iso):modus=='laender'?waehleGebiet(gebietName(p)):waehle(p);
  }
  // Nichts getroffen: offene Fenster zu, sonst die Gebietswahl aufheben
  if(!document.querySelector('aside').hidden)zumachen();else if(!$('stapel').hidden)stapelZu();else if(modus=='karten'){if(schmal())listeSchliessen()}else if(schmal()&&document.body.classList.contains('auf')){listeSchliessen();gebietFrei()}else if(land)waehle(null);
@@ -1095,7 +1138,7 @@ function ganz(an){document.querySelector('aside').classList.toggle('ganz',an);$(
 $('mehrInfo').onclick=()=>{const a=document.querySelector('aside');ganz(!a.classList.contains('ganz'));a.scrollTop=0;ruecke()};
 // Fenster zu einem Feldzug (oder einem Weg der Ausbreitung): was war das, und was geschah unterwegs
 function zeigeZug(f){
- stopp(); const war=offen; offen=null; zug=f; $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen();
+ stopp(); const war=offen; offen=null; zug=f; $('menue').hidden=true; listeSchliessen();
  if(war){adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
  const a=document.querySelector('aside');a.style.setProperty('--f',ton2(f));a.classList.add('zug');
  $('titel').textContent=f[L];$('info').innerHTML=[zeitraum(f),t(f.r?'ausbreitung':'feldzug'),f.r&&relName(f.r)].filter(Boolean).map(x=>`<span>${sicher(x)}</span>`).join('');
@@ -1116,7 +1159,7 @@ function zeigeZug(f){
 }
 function zeige(d,hier){
  if(zug){zug=null;document.querySelector('aside').classList.remove('zug');neuZeichnen=true}
- stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; $('ebenen').hidden=true; listeSchliessen(); if(!hier)globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
+ stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; listeSchliessen(); if(!hier)globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
  document.querySelector('aside').style.setProperty('--f',KATS[d.kat][1]);$('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
  $('jahr').textContent=fmt(d.jahr);$('epoche').textContent=epoche(d.jahr);
  neuZeichnen=true;fuelleFakten(d);wikipedia(d);verwandt(d);markiere();
@@ -1133,7 +1176,7 @@ function markiere(){for(const b of $('inhalt').children){const da=!!b.ding&&(b.d
 function blaettern(s){if(!offen||!reihe.length)return;const i=reihe.indexOf(offen);let k;if(i>=0)k=i+s;else{const n=reihe.findIndex(d=>d.jahr>offen.jahr);k=s>0?(n<0?0:n):(n<0?reihe.length:n)-1}const d=reihe[(k+reihe.length)%reihe.length];zeige(d);melde(d)}
 $('davor').onclick=()=>blaettern(-1);$('danach').onclick=()=>blaettern(1);
 function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;if(zug){zug=null;a.classList.remove('zug')}neuZeichnen=true;ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epocheAb(j)}adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
-$('zu').onclick=zumachen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('aside').hidden)stapelZu();schliessen();listeSchliessen();gebietFrei();$('menue').hidden=$('ebenen').hidden=true}});
+$('zu').onclick=zumachen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('aside').hidden)stapelZu();schliessen();listeSchliessen();gebietFrei();$('menue').hidden=true}});
 const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 // Unter dem gewählten Jahr steht, wie weit der Abschnitt reicht
 const epocheAb=j=>`${epoche(j)} · ±${halb(j)} ${t('jahre')}`;
@@ -1166,9 +1209,10 @@ const artName={};
 function neu(){
  stapelZu();
  if(modus=='karten')return neuKarte();
+ if(modus=='laender')return neuLaender();
  const j=jahrVon(+$('zeit').value)||1, f=halb(j);mitte={j};
  // Erst nach Zeit, dann nach Gebiet: So muss nur ein Bruchteil der Einträge geprüft werden
- const zeit=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>imFenster(d,j,f)&&(!land||land.drin(d))), zahl={alle:zeit.length};
+ const zeit=DATEN.concat(daten).filter(d=>imFenster(d,j,f)&&(!land||land.drin(d))), zahl={alle:zeit.length};
  for(const d of zeit)zahl[d.kat]=(zahl[d.kat]||0)+1;
  fuelle($('katWahl'),[['alle',t('alles'),zahl.alle],...Object.entries(KATS).map(([k,[,farbe]])=>[k,katName(k),zahl[k]||0,farbe])],kat);
  if(rel&&kat!='glaube')rel='';
@@ -1176,7 +1220,9 @@ function neu(){
  const s=art?inKat.filter(passt):inKat;
  gezeigt=s.filter(d=>!d.kurz);
  auswahlAus=s.filter(d=>d.kurz);
- const aufGlobus=$('punkte').checked?s:[];
+ // In „Alle Kategorien“ kommen auf den Globus nur bekannte Einträge, Geburtsorte erst recht: Sonst steht nah herangezoomt
+ // jeder Name mit Ort da. In der einzelnen Kategorie, im gewählten Gebiet und in der Suche bleibt alles.
+ const aufGlobus=kat=='alle'&&!land?s.filter(d=>!d.kurz||d.n>=(d.person?50:10)):s;
  if(!offen){$('jahr').textContent=fmt(j);$('epoche').textContent=epocheAb(j)}
  $('gebiet').hidden=!land;if(land){$('gebiet').textContent=`${land.name()} ×`;$('gebiet').title=t('aufheben')}
  $('zahlen').hidden=!land?.iso;if(land?.iso)$('zahlen').textContent=`${t('zahlenZu')} ${landName(land.iso)}`;
@@ -1186,13 +1232,13 @@ function neu(){
  // Liste: eigene Ereignisse und die bekanntesten Einträge, nach Jahr
  const top=punkteWahl(j).filter(d=>d.kurz).sort((a,b)=>(b.jahr==j)-(a.jahr==j)||b.n-a.n).slice(0,120);
  reihe=gezeigt.concat(top).sort((a,b)=>a.jahr-b.jahr);
- const zuege=$('wege').checked&&!land&&!art&&(kat=='alle'||kat=='macht')&&!rel?feldzuege(j):[];
+ const zuege=!land&&!art&&(kat=='alle'||kat=='macht')&&!rel?feldzuege(j):[];
  $('inhalt').replaceChildren(...zuege.map(zugEintrag),...reihe.map(d=>{const b=eintrag(d,()=>{zeige(d);melde(d)});b.classList.toggle('genau',d.jahr==j);return b}));markiere();dichte();
 }
 // ---------- Weltkarten ----------
 let kRichtung=-1, kAlle=false, jahrVorher=null;
 const jetztJahr=()=>jahrVon(+$('zeit').value)||1;
-function adresse(){history.replaceState(null,'',location.pathname+location.search+(modus=='karten'?'#karte-'+karteId:''))}
+function adresse(){history.replaceState(null,'',location.pathname+location.search+(modus=='karten'?'#karte-'+karteId:modus=='laender'?'#laender':''))}
 // Den Regler auf die Jahre der Karte stellen; liegt das Jahr außerhalb oder gibt es dort kaum Werte, ins beste Jahr springen
 async function stelleKarte(j){
  const id=karteId;let von=ZEITSTRAHL,neuJ=j;
@@ -1207,29 +1253,28 @@ async function stelleKarte(j){
 async function setzeKarte(id,jahr){
  if(!ALLE_KARTEN.includes(id))return;
  const war=modus, j=jahr??jetztJahr();
- if(war!='karten'){stopp();schliessen();listeSchliessen();if(land){if(land.iso)nimmLand(land.iso);land=null}rel='';jahrVorher={j};$('ebenen').hidden=true}
+ if(war!='karten'){stopp();schliessen();listeSchliessen();if(land){if(land.iso)nimmLand(land.iso);land=null}rel='';gewaehltesLand=null;jahrVorher={j}}
  else stopp();
  modus='karten';karteId=id;kAlle=false;zeigeModus();adresse();
  // Springt die Karte selbst in ein anderes Jahr, zählt das nicht als Wahl (zuEreignissen)
  const unberuehrt=jahrVorher&&(jahrVorher.auf===undefined||jahrVorher.auf===j);
  if(await stelleKarte(j)){if(unberuehrt)jahrVorher.auf=jetztJahr();neu();masse();ruecke()}
 }
-// Zurück zu den Ereignissen; hat nur die Karte das Jahr verstellt, gilt wieder das vorige
-function zuEreignissen(){
- if(modus!='karten')return;
- const j=jetztJahr(), zurueck=jahrVorher&&jahrVorher.auf===j?jahrVorher.j:j;
- stopp();schliessen();modus='ereignisse';STUETZ=ZEITSTRAHL;$('zeit').value=reglerVon(zurueck);karte=null;neuZeichnen=true;
+// Zurück zu den Ereignissen oder zu den Ländern; hat nur die Weltkarte das Jahr verstellt, gilt wieder das vorige
+function verlasse(ziel){
+ if(modus==ziel)return;
+ const j=jetztJahr(), zurueck=modus=='karten'&&jahrVorher&&jahrVorher.auf===j?jahrVorher.j:j;
+ stopp();schliessen();listeSchliessen();land=null;rel='';gewaehltesLand=null;modus=ziel;STUETZ=ZEITSTRAHL;$('zeit').value=reglerVon(zurueck);karte=null;neuZeichnen=true;
  skalaBauen();zeigeModus();adresse();neu();dichte();masse();ruecke();
 }
-// Punkte: bei den Ereignissen an, in den Länderdaten aus, beides unter „Ebenen“ umschaltbar
-const punkteAn={ereignisse:true,karten:false};
+const zuEreignissen=()=>verlasse('ereignisse');
 function zeigeModus(){
  stapelZu();
- const k=modus=='karten';document.body.classList.toggle('weltkarten',k);
- $('katWahl').hidden=$('liste').hidden=k;$('kartenWahl').hidden=$('ktafel').hidden=!k;
- if(k)$('artWahl').hidden=$('religionWahl').hidden=true;
+ const k=modus=='karten', e=modus=='ereignisse';document.body.classList.toggle('weltkarten',k);
+ $('liste').hidden=k;$('kartenWahl').hidden=$('ktafel').hidden=!k;$('katWahl').hidden=!e;$('laenderTitel').hidden=modus!='laender';
+ if(!e)$('artWahl').hidden=$('religionWahl').hidden=true;
+ if(modus=='laender'){$('gebiet').hidden=$('zahlen').hidden=true;$('relFarben').innerHTML=$('anzahl').textContent=''}
  for(const b of $('modus').children)b.setAttribute('aria-selected',b.dataset.modus==modus);
- $('punkte').checked=punkteAn[modus];$('reiche').disabled=$('nacht').disabled=k;
  const s=$('kartenWahl');
  s.replaceChildren(...THEMEN.map(([gr,liste])=>{const g=document.createElement('optgroup');g.label=t(gr);
   g.append(...liste.map(id=>option([id,id=='rel'?t('alleRel'):kartenName(id),undefined,id.startsWith('rel_')?RELIGION[id.slice(4)][0]:undefined])));return g}));
@@ -1239,12 +1284,7 @@ $('kartenWahl').onchange=()=>setzeKarte($('kartenWahl').value);
 function neuKarte(){
  const j=jetztJahr();mitte={j};
  if(!offen){$('jahr').textContent=fmt(j);$('epoche').textContent=epocheAb(j)}
- // Ereignisse nur auf Wunsch: die rund um das Jahr
- let liste=[];
- if($('punkte').checked){const z=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>imFenster(d,j,5));gezeigt=z.filter(d=>!d.kurz);auswahlAus=z.filter(d=>d.kurz);liste=z}
- else{gezeigt=[];auswahlAus=[]}
- reihe=liste.slice().sort((a,b)=>a.jahr-b.jahr);
- setzePunkte(liste);
+ gezeigt=[];auswahlAus=[];reihe=[];setzePunkte([]);
  bildFertig=grenzen(offen?offen.jahr:j);tafel();dichte();
 }
 // Antippen wählt ein Land dazu oder wieder ab. Die Tafel klappt dabei nicht auf, sie läge über den Ländern
@@ -1409,14 +1449,14 @@ $('kWahl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.weg)return waehleLand(b.dataset.weg);
  if('leer' in b.dataset){kwahl=[];return wahlZeigen()}
  klappe(true);$('ktafel').scrollTop=0;grafikMalen()};
-for(const b of $('modus').children)b.onclick=()=>b.dataset.modus=='karten'?setzeKarte(karteId):zuEreignissen();
+for(const b of $('modus').children)b.onclick=()=>b.dataset.modus=='karten'?setzeKarte(karteId):verlasse(b.dataset.modus);
 new ResizeObserver(()=>ruecke()).observe($('seite'));
-$('punkte').onchange=()=>{punkteAn[modus]=$('punkte').checked;if(!$('punkte').checked)schliessen();neu()};
 $('zahlen').onclick=()=>setzeKarte(dabei(karteId)?karteId:'geburten');
 // Balken über der Zeitleiste: wo gibt es wie viel; das gewählte Zeitfenster leuchtet
 let saeulen={};
 function dichte(){
  const c=$('dichte'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio,g=c.getContext('2d'),N=Math.max(1,Math.round(c.clientWidth/5));
+ if(modus=='laender')return;
  // In einer Weltkarte: wie viele Länder je Jahr einen Wert haben
  if(modus=='karten'){
   if(!dabei(karteId)||!cache[karteId])return;
@@ -1453,7 +1493,7 @@ $('play').onclick=()=>{if(lauf)return stopp();if(jetztJahr()>=STUETZ[STUETZ.leng
   const ab=performance.now(), j=jetztJahr(), ende=STUETZ[STUETZ.length-1][1], k=modus=='karten'?j+1:j+halb(j)+1;
   const n=Math.min(ende,modus=='karten'?k:k+halb(k));
   $('zeit').value=reglerVon(n);if(offen||zug)zumachen();neu();
-  const d=modus!='karten'&&gezeigt.slice().sort((a,b)=>Math.abs(a.jahr-n)-Math.abs(b.jahr-n))[0];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);
+  const d=modus=='ereignisse'&&gezeigt.slice().sort((a,b)=>Math.abs(a.jahr-n)-Math.abs(b.jahr-n))[0];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);
   await bildFertig;await new Promise(ja=>requestAnimationFrame(()=>requestAnimationFrame(ja)));
   if(!lauf||dies!==reise)return;
   if(n>=ende)return stopp();
@@ -1462,16 +1502,10 @@ $('play').onclick=()=>{if(lauf)return stopp();if(jetztJahr()>=STUETZ[STUETZ.leng
  lauf=setTimeout(weiter,450);abspielKnopf()};
 $('zeit').oninput=()=>{bewegt();stopp();if(offen||zug)zumachen();neu()};
 $('zeit').onchange=ruht;
-$('reiche').onchange=()=>grenzen(offen?offen.jahr:jahrVon(+$('zeit').value));
-$('wege').onchange=()=>{neu();if(offen)grenzen(offen.jahr)};
 hole('punkte/religion.json').then(r=>{relEintrag=r;neu()},()=>{});
-$('nacht').onchange=male;
-$('mehr').onchange=neu;
-const ebenenFenster=auf=>{$('ebenen').hidden=!auf;$('ebenenAuf').setAttribute('aria-expanded',auf);if(auf)$('menue').hidden=true};
-$('ebenenAuf').onclick=()=>ebenenFenster($('ebenen').hidden);$('ebenenZu').onclick=()=>ebenenFenster(false);
 // Kategorie wählen; ist im Zeitabschnitt nichts daraus, ins nächste Jahr springen, in dem es etwas gibt
 $('katWahl').onchange=()=>{kat=$('katWahl').value;art='';stopp();neu();if(!gezeigt.length&&!auswahlAus.length){const j=jetztJahr(), weit=d=>Math.abs(d.jahr-j);
-  const d=($('mehr').checked?DATEN.concat(daten):DATEN).filter(d=>(kat=='alle'||d.kat==kat)&&(!land||land.drin(d))).sort((a,b)=>weit(a)-weit(b))[0];
+  const d=DATEN.concat(daten).filter(d=>(kat=='alle'||d.kat==kat)&&(!land||land.drin(d))).sort((a,b)=>weit(a)-weit(b))[0];
   if(d){$('zeit').value=reglerVon(d.jahr);neu()}}
  dichte()};
 // Suche über alles
@@ -1504,9 +1538,9 @@ function beschrifte(){
  document.documentElement.lang=L; $('sprache').textContent=L=='de'?'App in English':'App auf Deutsch'; $('sprache').title=L=='de'?'Switch to English':'Auf Deutsch umschalten';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 
- for(const i of ['zu','ebenenZu']){$(i).setAttribute('aria-label',t('zu'));$(i).title=t('zu')} $('vChr').textContent=L=='de'?'v. Chr.':'BC'; $('jahr').title=$('jahrZahl').ariaLabel=t('jahrWaehlen'); $('zeit').setAttribute('aria-label',t('zeitleiste')); document.querySelector('hb-suche').setAttribute('platz',t('suchen')); abspielKnopf();
- for(const [k,b] of [['davor','davor'],['danach','danach'],['frueher','zurueck'],['spaeter','vor'],['ebenen','ebenenAuf'],['liste','auf']]){$(b).title=t(k);$(b).setAttribute('aria-label',t(k))}
- for(const b of $('modus').children){b.title=t(b.dataset.modus=='karten'?'mKarten':'mEreignisse');b.setAttribute('aria-label',b.title)}
+ $('zu').setAttribute('aria-label',t('zu'));$('zu').title=t('zu'); $('vChr').textContent=L=='de'?'v. Chr.':'BC'; $('jahr').title=$('jahrZahl').ariaLabel=t('jahrWaehlen'); $('zeit').setAttribute('aria-label',t('zeitleiste')); document.querySelector('hb-suche').setAttribute('platz',t('suchen')); abspielKnopf();
+ for(const [k,b] of [['davor','davor'],['danach','danach'],['frueher','zurueck'],['spaeter','vor'],['liste','auf']]){$(b).title=t(k);$(b).setAttribute('aria-label',t(k))}
+ for(const b of $('modus').children){b.title=t({ereignisse:'mEreignisse',laender:'mLaender',karten:'mKarten'}[b.dataset.modus]);b.setAttribute('aria-label',b.title)}
  skalaBauen();zeigeModus();
 }
 $('sprache').onclick=()=>{L=L=='de'?'en':'de';worte=new WeakMap();try{localStorage.setItem('sprache',L)}catch{}
@@ -1519,13 +1553,13 @@ const BASIS=location.protocol=='file:'?'https://holgerbuick.github.io/chronoglob
 async function teile(title,url){try{if(navigator.share)await navigator.share({title,url});else{await navigator.clipboard.writeText(url);sage(t('kopiert'))}}catch(e){if(e.name!=='AbortError')sage(url)}}
 addEventListener('hb-teilen',e=>{e.preventDefault();teile('Chrono-Globe',BASIS+'?lang='+L)});
 $('teilenEreignis').onclick=()=>offen&&teile(`${feld(offen,'name')} (${fmt(offen.jahr)})`,BASIS+'?lang='+L+location.hash);
-const menue=()=>{$('menue').hidden=!$('menue').hidden;$('appAuf').setAttribute('aria-expanded',!$('menue').hidden);if(!$('menue').hidden){schliessen();$('ebenen').hidden=true}};
+const menue=()=>{$('menue').hidden=!$('menue').hidden;$('appAuf').setAttribute('aria-expanded',!$('menue').hidden);if(!$('menue').hidden)schliessen()};
 $('appAuf').onclick=menue;
 addEventListener('aussehen',()=>globe.backgroundColor(weltGrund()));
-addEventListener('pointerdown',e=>{for(const [fenster,knopf] of [['menue','appAuf'],['ebenen','ebenenAuf']])if(!e.target.closest(`#${fenster},#${knopf}`)){$(fenster).hidden=true;$(knopf).setAttribute('aria-expanded',false)}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('#menue,#appAuf')){$('menue').hidden=true;$('appAuf').setAttribute('aria-expanded',false)}});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 // Direktlinks wie …/#fall-der-berliner-mauer oder …/#q131969
-async function ausLink(){const h=location.hash.slice(1);if(!h)return schliessen();if(h.startsWith('karte-'))return setzeKarte(h.slice(6));if(/^(q|eq|vo|ts|uc)\d+$/.test(h)&&!geladenIst){if(DRIN)sage(t('laedt'));await laedt;if(location.hash.slice(1)!==h)return;if(DRIN)sage('')}
+async function ausLink(){const h=location.hash.slice(1);if(!h)return schliessen();if(h.startsWith('karte-'))return setzeKarte(h.slice(6));if(h=='laender')return verlasse('laender');if(/^(q|eq|vo|ts|uc)\d+$/.test(h)&&!geladenIst){if(DRIN)sage(t('laedt'));await laedt;if(location.hash.slice(1)!==h)return;if(DRIN)sage('')}
  const d=DATEN.find(d=>d.id===h)||DATEN.find(d=>slug(d.name)===h||(d.q||'').toLowerCase()===h)||daten.find(d=>d.q.toLowerCase()===h);if(d){springe(d)}}
 // Zufälliger Eintrag, ausgewählt oder sehr bekannt
 function zufall(){const a=DATEN.concat(daten).filter(d=>d!==offen&&(!d.kurz||d.n>=100));land=null;const d=a[Math.floor(Math.random()*a.length)];springe(d);melde(d)}

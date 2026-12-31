@@ -9,6 +9,7 @@ Lädt ohne --ohm den neuesten Abzug (rund 1,5 GB); Laufzeit einige Minuten.
 """
 import datetime, io, json, pathlib, re, subprocess, sys, tempfile, urllib.parse, urllib.request, zipfile
 import osmium, shapely
+import zwerge
 from shapely.geometry import mapping, shape
 
 root = pathlib.Path(__file__).resolve().parent; ziel = root/"grenzen"
@@ -228,6 +229,7 @@ def main():
         frueh = [({**p, "b": min(p["b"], OHM_AB - 1)}, g) for p, g in clio if p["v"] < OHM_AB]
         fuell = luecken(clio, ohm); print("Lückenfüller:", len(fuell), flush=True)
     schreibe(frueh + ohm + fuell)
+    zwerge.main()
 
 if __name__ == "__main__":
     main()

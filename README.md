@@ -19,22 +19,21 @@ Live: https://holgerbuick.github.io/chronoglobe/
 
 ## Hinweise
 
-Verwendet: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), Erdtextur aus
-[three-globe](https://github.com/vasturiano/three-globe), Ländergrenzen aus
+Verwendet: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), Küsten und Ländergrenzen aus
 [world-atlas](https://github.com/topojson/world-atlas) (Natural Earth).
 
-## Scharf auch ganz nah
-Herangezoomt liegt über dem Blickfeld ein eigenes Stück Kugel in Bildschirmauflösung (`src/app.html`, „Nahbild“):
-Grenzen als gerundete Linien, darunter Satellitenbilder von [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/)
-(gemeinfrei, bis 500 m je Punkt), in „Länderdaten“ die feineren Länder aus `ebenen/laender50.json`. Ohne Netz bleibt
-das eigene Erdbild, weich vergrößert. Nichts auf dem Globus darf verpixelt aussehen.
+## Die Karte
+Der Globus ist eine gemalte Karte, kein Satellitenbild: Meer, Land, darauf die Reiche des Jahres (oder die Länderfarben).
+Wo es kein Reich gab, bleibt die Landfläche. Küsten und heutige Länder: [world-atlas](https://github.com/topojson/world-atlas)
+1:50 Mio (Natural Earth), fest in `index.html`. Herangezoomt liegt über dem Blickfeld ein eigenes Stück Kugel in
+Bildschirmauflösung (`src/app.html`, „Nahbild“), so bleiben Küsten und Grenzen scharf.
 
 ## Historische Grenzen
 
 `grenzen/` zeigt für jedes Jahr den Stand am 31. Dezember: bis 1699 aus
 [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria) (CC BY 4.0), ab 1700 aus
 [OpenHistoricalMap](https://www.openhistoricalmap.org) (CC0), Lücken dort füllt Cliopatria.
-Die Daten sind vereinfacht. Deutsche Namen kommen aus OpenHistoricalMap, Wikidata und `src/reiche_de.json`.
+Die Daten sind vereinfacht; Kleinststaaten, die dabei wegfallen, ergänzt `zwerge.py` aus Natural Earth 1:10 Mio (Jahre von Hand gesetzt). Deutsche Namen kommen aus OpenHistoricalMap, Wikidata und `src/reiche_de.json`.
 Neu erzeugen: `npm ci && pip install osmium shapely && python3 grenzen.py`.
 
 ## Sprachen
@@ -51,7 +50,7 @@ Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 ## Oberfläche
 
-Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit einer Zeile aus Bereichsschalter (zwei Zeichen) und Auswahlfeld und darunter dem Inhalt; die Zeitleiste unter dem Globus, darin auch das gewählte Jahr (Antippen: Jahr eingeben, dazu Zeitalter, Grenzstand und Welttemperatur) – über der Karte liegt kein Feld; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Konsole und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Ereignisse stehen als Marken auf einer eigenen Fläche über dem Globus: Was zu dicht läge, wird gebündelt (Anzahl, Ring in den Anteilen der Kategorien); Antippen eines Bündels listet alles darunter an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
+Drei Bereiche, **Ereignisse**, **Länder** (nur die Reiche des Jahres mit ihren Namen, soweit sie hineinpassen) und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit einer Zeile aus Bereichsschalter (drei Zeichen) und Auswahlfeld und darunter dem Inhalt; die Zeitleiste unter dem Globus, darin auch das gewählte Jahr (Antippen: Jahr eingeben, dazu Zeitalter, Grenzstand und Welttemperatur) – über der Karte liegt kein Feld; oben rechts Suche, Konsole und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Ereignisse stehen als Marken auf einer eigenen Fläche über dem Globus: Was zu dicht läge, wird gebündelt (Anzahl, Ring in den Anteilen der Kategorien); Antippen eines Bündels listet alles darunter an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
 
 ## Zeitabschnitt und Zeitreise
 
@@ -75,7 +74,7 @@ Neben den ausgewählten Ereignissen (in der App mit ★) zeigt die App rund 68.0
 - `python3 zusatz.py` holt zu den Einträgen Todesjahr und Sterbeort, Nobelpreise, UNESCO-Welterbe und den Namen des Bildes bei Wikimedia Commons nach `punkte/zusatz.json`. Nach jedem Lauf von `wikidata.py` erneut aufrufen; Vorhandenes wird übernommen.
 - `abfrage.py` ist die gemeinsame Abfrage an Wikidata.
 - `python3 schlachten.py` holt Beteiligte und Opferzahlen der Schlachten.
-- Auf dem Globus erscheinen die bekanntesten Einträge des gewählten Zeitraums, gerecht auf die Kategorien verteilt. Die Suche findet alle, auch unter anderen Namen („Mauerfall“). Diese Namen stehen nur in den Büchern (`synonyms.txt` in `colab-knowledge-graph/buecher`), `regal.py` bringt sie beim Bauen mit: Nach einer Änderung dort hier neu bauen.
+- In „Alle Kategorien“ kommen auf den Globus nur Einträge mit mindestens 10 Wikipedia-Sprachen, Geburtsorte erst ab 50; die einzelne Kategorie zeigt alle. Die Liste nimmt die bekanntesten, gerecht auf die Kategorien verteilt. Die Suche findet alle, auch unter anderen Namen („Mauerfall“). Diese Namen stehen nur in den Büchern (`synonyms.txt` in `colab-knowledge-graph/buecher`), `regal.py` bringt sie beim Bauen mit: Nach einer Änderung dort hier neu bauen.
 - Beim Anklicken kommt die Einleitung direkt von Wikipedia und das Bild von Wikimedia Commons (sonst von Wikipedia). Die Bilder haben jeweils eigene Lizenzen; die App verlinkt die Seite mit Urheber und Lizenz.
 - Die Daten sind nicht geprüft: Jahre und Orte können bei Wikidata falsch oder nur ungefähr sein.
 

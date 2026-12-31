@@ -1,5 +1,5 @@
 """Baut index.html. Aufruf: npm ci && python3 build.py"""
-import base64, json, pathlib, re, subprocess, sys, unicodedata
+import json, pathlib, re, subprocess, sys, unicodedata
 import regal
 root = pathlib.Path(__file__).resolve().parent; nm = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else root/"node_modules").resolve()
 daten = []
@@ -26,17 +26,17 @@ def kennung(n):
 for d in daten: d.setdefault("id", kennung(d["name"]))
 if len({d["id"] for d in daten}) != len(daten): sys.exit("Kennung doppelt")
 daten.sort(key=lambda d: d["jahr"])
-js = "const t=require(process.argv[1]+'/topojson-client');const w=require(process.argv[1]+'/world-atlas/countries-110m.json');const c=require(process.argv[1]+'/i18n-iso-countries');c.registerLocale(require(process.argv[1]+'/i18n-iso-countries/langs/de.json'));console.log(JSON.stringify(t.feature(w,w.objects.countries).features.map(f=>{const i=c.numericToAlpha3(f.id);f.properties={en:f.properties.name,de:(i&&c.getName(i,'de'))||f.properties.name,iso:i||null};return f})))"
-laender = subprocess.check_output(["node", "-e", js, str(nm)], text=True).strip()
-# Feinere heutige Länder für die Nahansicht, erst dann geladen
-fein = json.loads(subprocess.check_output(["node", "-e", js.replace("countries-110m", "countries-50m"), str(nm)], text=True))
+js = "const t=require(process.argv[1]+'/topojson-client');const w=require(process.argv[1]+'/world-atlas/countries-50m.json');const c=require(process.argv[1]+'/i18n-iso-countries');c.registerLocale(require(process.argv[1]+'/i18n-iso-countries/langs/de.json'));console.log(JSON.stringify(t.feature(w,w.objects.countries).features.map(f=>{const i=c.numericToAlpha3(f.id);f.properties={en:f.properties.name,de:(i&&c.getName(i,'de'))||f.properties.name,iso:i||null};return f})))"
+# Die heutigen Länder in 1:50 Mio: fein genug auch nah, mit den Kleinststaaten
+laender = json.loads(subprocess.check_output(["node", "-e", js, str(nm)], text=True))
 def gerundet(x): return [gerundet(v) for v in x] if isinstance(x, list) else round(x, 3)
-for f in fein: f["geometry"]["coordinates"] = gerundet(f["geometry"]["coordinates"])
-(root/"ebenen/laender50.json").write_text(json.dumps(fein, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-bild = "data:image/jpeg;base64," + base64.b64encode((nm/"three-globe/example/img/earth-blue-marble.jpg").read_bytes()).decode()
+for f in laender:
+    f["geometry"]["coordinates"] = gerundet(f["geometry"]["coordinates"])
+    if f["properties"]["en"] == "Ashmore and Cartier Is.": f["properties"]["iso"] = None  # trägt sonst Australiens Kürzel
+laender = json.dumps(laender, ensure_ascii=False, separators=(",", ":"))
 lib = (nm/"globe.gl/dist/globe.gl.min.js").read_text().replace("</script", "<\\/script")
 html = (root/"src/app.html").read_text(encoding="utf-8")
-for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", (root/"src/reiche_de.json").read_text(encoding="utf-8")), ("/*RELIGIONEN*/", (root/"src/religionen.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*BILD*/", bild), ("/*LIB*/", lib)):
+for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", (root/"src/reiche_de.json").read_text(encoding="utf-8")), ("/*RELIGIONEN*/", (root/"src/religionen.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*LIB*/", lib)):
     html = html.replace(k, v, 1)
 (root/"index.html").write_text(html, encoding="utf-8")
 print(len(daten), "Ereignisse")
