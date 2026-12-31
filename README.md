@@ -51,7 +51,7 @@ Die Feldzüge in `src/feldzuege.json` sind grobe, von Hand gesetzte Routen.
 
 ## Oberfläche
 
-Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit Bereichsschalter, einem Auswahlfeld und darunter dem Inhalt; die Zeitleiste über bzw. unter dem Globus; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Konsole und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Ereignisse stehen als Marken auf einer eigenen Fläche über dem Globus: Was zu dicht läge, wird gebündelt (Anzahl, Ring in den Anteilen der Kategorien); Antippen eines Bündels listet alles darunter an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
+Zwei Bereiche, **Ereignisse** und **Länderdaten**, mit demselben Gerüst: eine Leiste (am Rechner links, am Handy als Blatt unten) mit Bereichsschalter, einem Auswahlfeld und darunter dem Inhalt; die Zeitleiste unter dem Globus, darin auch das gewählte Jahr (Antippen: Jahr eingeben, dazu Zeitalter, Grenzstand und Welttemperatur) – über der Karte liegt kein Feld; oben rechts Suche, „Ebenen“ (was der Globus zeigt), Konsole und Menü ⋯. Ein angetipptes Ereignis liegt an der Stelle der Liste. Ereignisse stehen als Marken auf einer eigenen Fläche über dem Globus: Was zu dicht läge, wird gebündelt (Anzahl, Ring in den Anteilen der Kategorien); Antippen eines Bündels listet alles darunter an der Stelle der Liste. Neue Funktionen in dieses Gerüst einfügen: keine weiteren Knopfreihen, keine Emojis, Zeichen als Linien-SVG.
 
 ## Zeitabschnitt und Zeitreise
 
@@ -61,7 +61,7 @@ Während der Globus gedreht oder gezoomt wird, wird nichts neu gemalt (`kugelBew
 
 ## Länderdaten
 
-Auswahlfeld mit allen Karten nach Themen, darunter Farbskala, Weltwert, Rangliste und Länderprofil (alle Kennzahlen eines Landes mit Verlauf). Der Regler reicht dann nur über die Jahre mit Daten; die Balken darüber zeigen, für wie viele Länder es je Jahr Werte gibt. Jede Karte hat eine Adresse (`#karte-geburten`, `#karte-rel_i`) und steht auch in der Suche. Neue Karte: Datei in `ebenen/`, dann in `src/app.html` in `THEMEN`, `KARTE_INFO`, `SKALEN` und `TEXTE` eintragen.
+Auswahlfeld mit allen Karten nach Themen, darunter Farbskala, Weltwert und Rangliste. Bis zu acht Länder lassen sich wählen, auf dem Globus oder in der Rangliste; die Tafel klappt dabei nicht auf. Sie stehen mit fester Farbe im Liniendiagramm (Achsen, Werte beim Überfahren, Antippen stellt das Jahr); ein einzelnes Land zeigt dazu alle seine Kennzahlen. Der Regler reicht dann nur über die Jahre mit Daten; die Balken darüber zeigen, für wie viele Länder es je Jahr Werte gibt. Jede Karte hat eine Adresse (`#karte-geburten`, `#karte-rel_i`) und steht auch in der Suche. Neue Karte: Datei in `ebenen/`, dann in `src/app.html` in `THEMEN`, `KARTE_INFO`, `SKALEN` und `TEXTE` eintragen.
 
 ## Religionen
 
