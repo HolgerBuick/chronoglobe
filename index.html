@@ -138,8 +138,9 @@ aside h2{margin:8px 0 0;font-size:21px;line-height:1.25;text-wrap:balance}
 header{left:10px}
 #jahrWahl{left:50%;transform:translateX(-50%)}
 footer{left:0;right:0;bottom:0;padding:4px 10px calc(8px + env(safe-area-inset-bottom));border-width:0;border-radius:0;box-shadow:none;background:var(--tafel)}
-#seite{top:auto;bottom:var(--fuss);right:0;width:auto;max-height:calc(100dvh - var(--fuss) - 120px);padding-top:10px;border:0;border-top:1px solid var(--rand);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px #0005}
-#seiteKopf{padding:0 10px 8px;border:0}#auf{display:inline-flex}body.auf #auf .ic{transform:rotate(180deg)}
+#seite{top:auto;bottom:var(--fuss);right:0;width:auto;max-height:calc(100dvh - var(--fuss) - 120px);flex-direction:column-reverse;padding-top:0;border:0;border-top:1px solid var(--rand);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px #0005}
+/* Bereich und Auswahl stehen unten im Blatt: Was dazukommt oder wegfällt, wächst nach oben, der Schalter bleibt stehen */
+#seiteKopf{display:flex;flex-direction:column-reverse;padding:8px 10px;border:0}#auf{display:inline-flex}body.auf #auf .ic{transform:rotate(180deg)}
 #liste,#ktafel{flex:0 1 auto}body.auf #seite{height:min(70dvh,calc(100dvh - var(--fuss) - 70px));max-height:none}body.auf #liste,body.auf #ktafel{flex:1}
 body:not(.auf) :is(#inhalt,#kKopf,#kInhalt,#kQuelle,#zahlen){display:none}body:not(.auf) #kWahl .los{display:inline-flex}body:not(.auf) #liste,body:not(.auf) #ktafel{overflow:hidden}
 #listeKopf{padding:4px 12px 6px}#ktafel{padding:0 12px 6px}
@@ -565,7 +566,12 @@ let kat='alle', art='', offen=null, gezeigt=[];
 // Historische Grenzen: der letzte Kartenstand, der nicht nach dem gewählten Jahr liegt
 let jahre, karte=null, laden=0; const cache={};
 const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},65%,55%,${a})`};
-const hole=u=>fetch(u).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
+const hole=(u,o)=>fetch(u,o).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
+// Kartendateien nur einmal holen, auch wenn sie während des Ladens mehrmals gebraucht werden
+const unterwegs={}, holeEinmal=u=>unterwegs[u]||(unterwegs[u]=hole(u).catch(e=>{delete unterwegs[u];throw e}));
+// Die großen Eintragsdateien laufen hinterher, höchstens drei zugleich: So wartet kein Umschalten auf sie
+const hinten=(()=>{let frei=3;const warten=[];return async u=>{if(frei)frei--;else await new Promise(r=>warten.push(r));
+ try{return await hole(u,{priority:'low'})}finally{const w=warten.shift();w?w():frei++}}})();
 // Meer, Land, Grenzen und Länderfarben werden in ein eigenes Bild gemalt: als 3D-Flächen auf der Kugel brauchte jedes Jahr Sekunden
 const B=4096, H=2048, flaechenbild=t=>{const c=document.createElement('canvas');c.width=B/t;c.height=H/t;const g=c.getContext('2d');g.scale(1/t,1/t);return{c,g,textur:null}};
 // Scharf im Stillstand, halb so fein während Zeitreise, Schieben und gedrückten Pfeilen
@@ -707,7 +713,7 @@ const RAMPE=[[59,42,107],[43,111,158],[47,174,123],[244,224,77]];
 function ton(v,[a,b,,linear]){const x=Math.min(1,Math.max(0,linear?(v-a)/(b-a):Math.log(v/a)/Math.log(b/a)))*3,i=Math.min(2,Math.floor(x));return `rgba(${RAMPE[i].map((c,k)=>Math.round(c+(RAMPE[i+1][k]-c)*(x-i)))},.82)`}
 let temperatur;
 async function klima(j){
- try{temperatur=temperatur||await hole('ebenen/temperatur.json')}catch{return}
+ try{temperatur=temperatur||await holeEinmal('ebenen/temperatur.json')}catch{return}
  const v=temperatur[j];$('klima').textContent=v===undefined?'':`${t('klima')} ${v>0?'+':''}${(Math.round(v*10)/10+0).toLocaleString(L,{maximumFractionDigits:1})} °C ${t('klimaBasis')}`;
 }
 // Religionen: Farbe, deutsch, englisch
@@ -756,7 +762,7 @@ function deckung(id){
  const jahreMit=Object.keys(n).map(Number).sort((a,b)=>a-b), max=Math.max(...Object.values(n)), von=jahreMit.find(j=>n[j]>=Math.min(20,max));
  return decken[id]={n,max,von,bis:ende,best:jahreMit.filter(j=>n[j]>=.9*max).pop()};
 }
-const holeKarte=async id=>cache[id]||(cache[id]=await hole(`ebenen/${id}.json`));
+const holeKarte=async id=>cache[id]||(cache[id]=await holeEinmal(`ebenen/${id}.json`));
 // Welche Länderfarben gerade gelten: die Weltkarte, sonst die in „Glauben“ gewählte Religion
 const ebene=()=>modus=='karten'?karteId:rel?'rel_'+rel:'';
 const landName=iso=>LAENDER.find(p=>p.properties.iso===iso)?.properties[L]||iso;
@@ -809,9 +815,9 @@ async function grenzen(j){
     p=>{const r=wertVon(e,p.properties.iso,j);return `<b>${p.properties[L]}</b><br>${r?`${zahl(r[1])}${s[2]} (${r[0]})`:t('keineDaten')}`});
    return malt;
   }
-  jahre=jahre||await hole('grenzen/abschnitte.json');
+  jahre=jahre||await holeEinmal('grenzen/abschnitte.json');
   const ab=jahre.filter(x=>x<=j).pop()??jahre[0];
-  const alle=cache[ab]||(cache[ab]=await hole(`grenzen/ab${ab}.json`));
+  const alle=cache[ab]||(cache[ab]=await holeEinmal(`grenzen/ab${ab}.json`));
   if(nr!==laden)return;
   $('stand').textContent=`${t('grenzen')}: ${fmt(j)}`;
   const f=alle.filter(p=>p.properties.v<=j&&j<=p.properties.b), stand=`${ab}:${f.map(p=>alle.indexOf(p))}`;
@@ -872,14 +878,15 @@ function lade(k,a){
   artName[ade]=[ade,aen];daten.push({kurz:true,q,kat:k,jahr,lat,lon,n,de,en:en||de,wde:wde===1?de:wde||'',wen:wen===1?en||de:wen||'',xde,xen,art:[ade,aen],person,fakt,
    bau:!person&&(['staedte','kunst','glaube','wissen','klang'].includes(k)||GEGRUENDET.test(ade))})}
 }
-const ladeAlle=()=>Promise.all([...Object.keys(KATS).map(k=>hole(`punkte/${k}.json`).then(a=>{lade(k,a);neu()},()=>{})),
- hole('punkte/ucdp.json').then(a=>lade('macht',a),()=>{}),
- hole('punkte/noaa.json').then(a=>{lade('natur',a.neu);return a.zu},()=>({}))]).then(r=>{
+const ladeAlle=()=>Promise.all([...Object.keys(KATS).map(k=>hinten(`punkte/${k}.json`).then(a=>{lade(k,a);if(modus=='ereignisse')neu()},()=>{})),
+ hinten('punkte/ucdp.json').then(a=>lade('macht',a),()=>{}),
+ hinten('punkte/noaa.json').then(a=>{lade('natur',a.neu);return a.zu},()=>({}))]).then(r=>{
  const zu=r.pop();for(const d of daten)if(zu[d.q])d.fakt=zu[d.q];geladen=true});
-const laedt=ladeAlle();
+// Erst die Karte, dann die Zahlen der ersten Länderkarte, dann die Einträge
+const laedt=new Promise(r=>setTimeout(r)).then(()=>bildFertig).catch(()=>{}).then(()=>{for(const id of [karteId,'bevoelkerung'])holeKarte(id).catch(()=>{});return ladeAlle()});
 let geladenIst=false;laedt.then(()=>geladenIst=true);
 // Lebensende, Nobelpreis, Welterbe, Bild (zusatz.py); kommt nach den Punkten, damit die Karte nicht wartet
-let zusatz={};laedt.then(()=>hole('punkte/zusatz.json')).then(z=>{zusatz=z;if(kat!='alle'&&modus!='karten')neu();if(offen){fuelleFakten(offen);wikipedia(offen);verwandt(offen)}},()=>{});
+let zusatz={};laedt.then(()=>hinten('punkte/zusatz.json')).then(z=>{zusatz=z;if(kat!='alle'&&modus!='karten')neu();if(offen){fuelleFakten(offen);wikipedia(offen);verwandt(offen)}},()=>{});
 const plus=d=>d.q&&zusatz[d.q]||{};
 const commons=(datei,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(datei)}?width=${w}`;
 // Zeitabschnitt: so viele Jahre vor und nach dem gewählten Jahr. Er richtet sich allein danach, wie lange das her ist.
