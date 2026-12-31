@@ -571,7 +571,7 @@ const B=4096, H=2048, flaechenbild=t=>{const c=document.createElement('canvas');
 // Scharf im Stillstand, halb so fein während Zeitreise, Schieben und gedrückten Pfeilen
 const scharf=flaechenbild(1), grob=flaechenbild(2);
 let bewegtBis=0, ruhe;
-function bewegt(){bewegtBis=performance.now()+400;clearTimeout(ruhe);ruhe=setTimeout(male,420)}
+function bewegt(ms=400){bewegtBis=performance.now()+ms;clearTimeout(ruhe);ruhe=setTimeout(male,ms+20)}
 function ruht(){bewegtBis=0;clearTimeout(ruhe);male()}
 let gemalt={f:LAENDER,fuellung:null,rand:'rgba(255,255,255,.25)',tipp:null}, malt;
 // Ohne Satellitenbild: Das Meer ist eine Farbe, das Land eine zweite; so steht auch dort eine Fläche, wo es kein Reich gab
@@ -680,6 +680,10 @@ function landbild(ziel){
 const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(()=>{
  try{
   const ziel=lauf||performance.now()<bewegtBis?grob:scharf, stift=ziel.g;
+  // Länderwerte ändern sich nicht in jedem Jahr: Steht schon genau dieses Bild auf der Kugel, bleibt es
+  const bild=gemalt.f===LAENDER&&gemalt.fuellung?[zoom,gemalt.rand,...LAENDER.map(gemalt.fuellung)].join():null;
+  if(bild&&bild===ziel.bild&&globe.globeMaterial().map===ziel.textur)return;
+  ziel.bild=bild;
   stift.clearRect(0,0,B,H);stift.drawImage(landbild(ziel),0,0,B,H);
   stift.globalCompositeOperation='source-atop';
   stift.lineWidth=Math.max(1,2.6*zoom);stift.lineJoin='round';stift.strokeStyle=gemalt.rand;
@@ -1016,6 +1020,8 @@ globe.onGlobeReady(async()=>{
  const m=globe.globeMaterial(), alt=m.map;
  await male();
  for(const z of [scharf,grob]){z.textur=new alt.constructor(z.c);z.textur.colorSpace=alt.colorSpace;z.textur.anisotropy=Math.min(8,globe.renderer().capabilities.getMaxAnisotropy());z.textur.needsUpdate=true}
+ // Das grobe Bild wechselt beim Ziehen ständig: ohne verkleinerte Kopien kommt es viel schneller auf die Grafikkarte
+ grob.textur.generateMipmaps=false;grob.textur.minFilter=1006;
  m.map=scharf.textur;m.needsUpdate=true;alt.dispose();
  nahBauen();
 });
@@ -1179,10 +1185,11 @@ function platz(p){
  const kos=Math.max(.15,Math.cos((s+n)/2*Math.PI/180)), schritt=Math.max(n-s,(o-w)*kos)/120||1, rand=[];
  for(const ring of poly)for(let i=0,k=ring.length-1;i<ring.length;k=i++){const [ax,ay]=ring[k],[bx,by]=ring[i], m=Math.max(1,Math.ceil(Math.max(Math.abs(bx-ax)*kos,Math.abs(by-ay))/schritt));
   for(let t=0;t<m;t++)rand.push((ax+(bx-ax)*t/m)*kos,ay+(by-ay)*t/m)}
- const drin=(x,y)=>{let i=false;for(const ring of poly)for(let a=0,b=ring.length-1;a<ring.length;b=a++){const [ax,ay]=ring[a],[bx,by]=ring[b];if((ay>y)!=(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)i=!i}return i};
+ // Wo eine Zeile des Suchgitters die Ränder schneidet, wird je Zeile nur einmal berechnet, nicht je Punkt
+ const schnitte=y=>{const s=[];for(const ring of poly)for(let a=0,b=ring.length-1;a<ring.length;b=a++){const p=ring[a],q=ring[b];if((p[1]>y)!=(q[1]>y))s.push((q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0])}return s.sort((a,b)=>a-b)};
  beste={lat:(s+n)/2,lon:(w+o)/2,r:0};
- const suche=(x0,x1,y0,y1,N)=>{for(let i=0;i<=N;i++)for(let k=0;k<=N;k++){
-  const x=x0+(x1-x0)*i/N, y=y0+(y1-y0)*k/N;if(!drin(x,y))continue;
+ const suche=(x0,x1,y0,y1,N)=>{const zeilen=Array.from({length:N+1},(_,k)=>schnitte(y0+(y1-y0)*k/N));for(let i=0;i<=N;i++)for(let k=0;k<=N;k++){
+  const x=x0+(x1-x0)*i/N, y=y0+(y1-y0)*k/N, z=zeilen[k];let rechts=z.length;while(rechts&&z[rechts-1]>x)rechts--;if(!((z.length-rechts)&1))continue;
   let r=1e9;for(let e=0;e<rand.length&&r>beste.r;e+=2)r=Math.min(r,Math.max(Math.abs(rand[e]-x*kos)/FORM,Math.abs(rand[e+1]-y)));
   if(r>beste.r)beste={lat:y,lon:x,r}}};
  suche(w,o,s,n,18);
@@ -1817,7 +1824,7 @@ $('play').onclick=()=>{if(lauf)return stopp();if(jetztJahr()>=STUETZ[STUETZ.leng
   lauf=setTimeout(weiter,Math.max(0,TAKT-(performance.now()-ab)));
  };
  lauf=setTimeout(weiter,450);abspielKnopf()};
-$('zeit').oninput=()=>{bewegt();stopp();if(offen||zug)zumachen();neu()};
+$('zeit').oninput=()=>{bewegt(1200);stopp();if(offen||zug)zumachen();neu()};
 $('zeit').onchange=ruht;
 hole('punkte/religion.json').then(r=>{relEintrag=r;neu()},()=>{});
 // Kategorie wählen; ist im Zeitabschnitt nichts daraus, ins nächste Jahr springen, in dem es etwas gibt
