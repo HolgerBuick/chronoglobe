@@ -110,7 +110,7 @@ aside h2{margin:8px 0 0;font-size:21px;line-height:1.25;text-wrap:balance}
 #fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}#fakten:empty{display:none}#fakten div{background:var(--knopf);border-radius:8px;padding:8px 10px}#fakten .ganz{grid-column:1/-1}#fakten small{display:block;color:var(--leise);font-size:11px}#fakten .klein{background:none;padding:0 2px;font-size:11px;color:var(--leise)}
 .karten{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kachel{position:relative;display:flex;align-items:flex-end;padding:0;height:100px;overflow:hidden;text-align:left;background:linear-gradient(135deg,color-mix(in srgb,var(--f) 30%,var(--tafel)),var(--tafel))}.kachel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}.kachel span{position:relative;width:100%;padding:24px 9px 7px;font-size:12px;line-height:1.3;font-weight:600;color:#fff;background:linear-gradient(#0000,#070b14e0 60%)}.kachel small{display:block;font-weight:400;opacity:.8}
 #mehrDazu h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--leise);margin:16px 0 6px}
-#mehrInfo,#auszugKurz{display:none}aside.zug :is(#davor,#danach,#teilenEreignis){display:none}.drin :is(#lernen,#kasten){display:none!important}
+#mehrInfo,#auszugKurz{display:none}aside:is(.zug,.volk) :is(#davor,#danach,#teilenEreignis){display:none}.drin :is(#lernen,#kasten){display:none!important}
 
 /* Marken auf dem Globus (eigene Fläche darüber) und die Liste dessen, was unter einer Marke liegt */
 #marken{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#globe.zeigt canvas{cursor:pointer}
@@ -203,7 +203,7 @@ body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
 </footer>
 <script>/*LIB*/</script>
 <script>
-const DATEN=/*DATEN*/, LAENDER=/*LAENDER*/, FELDZUEGE=/*FELDZUEGE*/, REICHE_DE=/*REICHE*/, RELIGIONEN=/*RELIGIONEN*/;
+const DATEN=/*DATEN*/, LAENDER=/*LAENDER*/, FELDZUEGE=/*FELDZUEGE*/, REICHE_DE=/*REICHE*/, RELIGIONEN=/*RELIGIONEN*/, VOELKER_WIKI=/*VOELKERWIKI*/;
 // Zeitleiste nicht linear: [Reglerposition, Jahr]
 const HEUTE=new Date().getFullYear();
 const ZEITSTRAHL=[[0,-3000],[130,-500],[260,1],[380,1000],[500,1500],[680,1800],[820,1900],[1000,HEUTE]];
@@ -223,14 +223,14 @@ let L=new URLSearchParams(location.search).get('lang')||merk||(navigator.languag
 const fmt=j=>j<0?`${-j} ${L=='de'?'v. Chr.':'BC'}`:`${j}`;
 const reich=n=>L=='de'?REICHE_DE[n]||n:n;
 const TEXTE={
-de:{appKurz:'App & Teilen',mEreignisse:'Ereignisse',mLaender:'Länder',voelker:'Völker und Kulturen',volk:'Volk oder Kultur, Gebiet nur ungefähr',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf Länder, um ihren Verlauf zu sehen und sie zu vergleichen.',vergleichen:'Vergleichen',statistik:'Statistik',alleWeg:'Alle entfernen',entfernen:'Entfernen',gesamt:'Alles',ab:'ab {j}',stand:'Stand',zuViele:'Höchstens {n} Länder zugleich',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
+de:{appKurz:'App & Teilen',mEreignisse:'Ereignisse',mLaender:'Länder',voelker:'Völker und Kulturen',volkArt:'Volk oder Kultur',volkOhne:'Zu diesem Namen gibt es noch keinen Artikel.',volkNetz:'Der Text konnte nicht geladen werden. Bitte die Verbindung prüfen.',spracheFremd:'englisch',volkHier:'Damals in diesem Gebiet',volk:'Volk oder Kultur, Gebiet nur ungefähr',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf Länder, um ihren Verlauf zu sehen und sie zu vergleichen.',vergleichen:'Vergleichen',statistik:'Statistik',alleWeg:'Alle entfernen',entfernen:'Entfernen',gesamt:'Alles',ab:'ab {j}',stand:'Stand',zuViele:'Höchstens {n} Länder zugleich',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
 quellen:'Küsten und heutige Länder: Natural Earth. Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
 zufall:'Zufälliges Ereignis',alles:'Alle Kategorien',liste:'Liste',laedt:'Daten werden geladen …',ursachen:'Ursachen',folgen:'Folgen',lernen:'In Flashcards üben',kasten:'In der Console öffnen',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',feldzug:'Feldzug',ausbreitung:'Ausbreitung',stationen:'Stationen',unterwegs:'Unterwegs zur selben Zeit',wikiSuchen:'Auf Wikipedia suchen',liste:'Liste',geburten:'Kinder pro Frau',schuljahre:'Schuljahre (Durchschnitt)',groesse:'Körpergröße (Männer)',gMensch:'Menschen',gGesund:'Gesundheit',gBildung:'Bildung',gWirtschaft:'Wirtschaft & Energie',gKonflikt:'Konflikte',gReligion:'Religionen',rel:'Religionen',rel_c:'Christentum',rel_i:'Islam',rel_h:'Hinduismus',rel_b:'Buddhismus',rel_j:'Judentum',rel_s:'Sikhismus',rel_k:'Chinesische Religionen',rel_z:'Zoroastrismus',rel_n:'Shintō',auch:'auch',mehrheit:'vorherrschend',verbreitet:'bedeutende Minderheit',relHinweis:'Grobe Näherung nach heutigen Ländern',relQuelle:'von Hand gesetzt, grobe Näherung nach heutigen Ländern',leben:'Lebensdaten',alter:'Alter',jahreAlt:'Jahre',gestorben:'Gestorben in',nobel:'Nobelpreis',welterbe:'Welterbe',erbeSeit:'UNESCO-Welterbe seit',erbe:'UNESCO-Welterbe',ja:'ja',bildVon:'Bild: Wikimedia Commons (Urheber und Lizenz)',alleArten:'Alle Arten',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'Zeitreise starten',pause:'Pause',jahre:'Jahre',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
 ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',mehrInfo:'Mehr',wenigerInfo:'Weniger',zu:'Schließen',zeitleiste:'Zeitleiste',jahrWaehlen:'Jahr eingeben',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
 bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 },
-en:{appKurz:'App & Share',mEreignisse:'Events',mLaender:'Countries',voelker:'Peoples and cultures',volk:'People or culture, area only approximate',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap countries to see their history and compare them.',vergleichen:'Compare',statistik:'Statistics',alleWeg:'Remove all',entfernen:'Remove',gesamt:'All',ab:'since {j}',stand:'as of',zuViele:'At most {n} countries at once',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
+en:{appKurz:'App & Share',mEreignisse:'Events',mLaender:'Countries',voelker:'Peoples and cultures',volkArt:'People or culture',volkOhne:'There is no article for this name yet.',volkNetz:'The text could not be loaded. Please check your connection.',spracheFremd:'German',volkHier:'In this area at the time',volk:'People or culture, area only approximate',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap countries to see their history and compare them.',vergleichen:'Compare',statistik:'Statistics',alleWeg:'Remove all',entfernen:'Remove',gesamt:'All',ab:'since {j}',stand:'as of',zuViele:'At most {n} countries at once',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
 quellen:'Coastlines and present-day countries: Natural Earth. Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
 zufall:'Random event',alles:'All categories',liste:'List',laedt:'Loading data …',ursachen:'Causes',folgen:'Consequences',lernen:'Practise in Flashcards',kasten:'Open in Console',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',feldzug:'Campaign',ausbreitung:'Spread',stationen:'Stages',unterwegs:'Along the way at the time',wikiSuchen:'Search on Wikipedia',liste:'List',geburten:'Children per woman',schuljahre:'Years of schooling (average)',groesse:'Body height (men)',gMensch:'People',gGesund:'Health',gBildung:'Education',gWirtschaft:'Economy & energy',gKonflikt:'Conflicts',gReligion:'Religions',rel:'Religions',rel_c:'Christianity',rel_i:'Islam',rel_h:'Hinduism',rel_b:'Buddhism',rel_j:'Judaism',rel_s:'Sikhism',rel_k:'Chinese religions',rel_z:'Zoroastrianism',rel_n:'Shinto',auch:'also',mehrheit:'predominant',verbreitet:'significant minority',relHinweis:'Rough approximation by present-day countries',relQuelle:'set by hand, rough approximation by present-day countries',leben:'Lifetime',alter:'Age',jahreAlt:'years',gestorben:'Died in',nobel:'Nobel Prize',welterbe:'World Heritage',erbeSeit:'UNESCO World Heritage since',erbe:'UNESCO World Heritage',ja:'yes',bildVon:'Image: Wikimedia Commons (author and licence)',alleArten:'All types',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'Start time travel',pause:'Pause',jahre:'years',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
 ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',mehrInfo:'More',wenigerInfo:'Less',zu:'Close',zeitleiste:'Timeline',jahrWaehlen:'Enter a year',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
@@ -566,6 +566,7 @@ function waehleGebiet(n){
 function zeigeGebiet(o){
  gewaehltesLand=null;waehleGebiet(o.n);const q=platz(o.p);if(schmal())listeSchliessen();
  globe.pointOfView({lat:q.lat,lng:q.lon,altitude:Math.max(HOEHE[0],Math.min(2,q.r/25/gradJePixel(1),Math.sqrt(o.a)/25+.05))},900);
+ if(o.volk)zeigeVolk(o.p);
 }
 function neuLaender(){
  const j=jetztJahr();mitte={j};
@@ -1069,7 +1070,7 @@ function angetippt(x,y,finger){
   let m=markeBei(x,y,finger?6:2);if(m)return nimm(m);
   const f=linieBei(x,y,finger?20:9);if(f){stapelZu();return zeigeZug(f)}
   if(m=markeBei(x,y,finger?14:4))return nimm(m);
-  const p=gebietBei(o.lat,o.lng);if(p)return modus=='karten'?waehleLand(p.properties.iso):modus=='laender'?waehleGebiet(gebietName(p)):waehle(p);
+  const p=gebietBei(o.lat,o.lng);if(p)return p.properties.volk?zeigeVolk(p):modus=='karten'?waehleLand(p.properties.iso):modus=='laender'?waehleGebiet(gebietName(p)):waehle(p);
  }
  // Nichts getroffen: offene Fenster zu, sonst die Gebietswahl aufheben
  if(!document.querySelector('aside').hidden)zumachen();else if(!$('stapel').hidden)stapelZu();else if(modus=='karten'){if(schmal())listeSchliessen()}else if(schmal()&&document.body.classList.contains('auf')){listeSchliessen();gebietFrei()}else if(land)waehle(null);
@@ -1172,6 +1173,37 @@ async function wikipedia(d){
   if(a.thumbnail){const u=a.thumbnail.source;if(fehlt)gross(u);else ersatz=u}
  }catch{}
 }
+// Fenster zu einem Volk oder einer Kultur: Einleitung und Bild direkt von Wikipedia (Artikel je Name: src/voelker_wiki.json),
+// dazu was in dieser Zeit in dem Gebiet geschah
+let volkOffen=null;
+const volkWeg=()=>{volkOffen=null;document.querySelector('aside').classList.remove('volk')};
+async function zeigeVolk(p){
+ stopp(); const war=offen; offen=null; zug=null; volkOffen=p; $('menue').hidden=true; stapelZu(); if(schmal())listeSchliessen();
+ if(war){adresse();$('kasten').href=KASTEN}
+ const a=document.querySelector('aside'), n=p.properties.n, name=L=='de'&&p.properties.d||reich(n), j=jahrVon(+$('zeit').value);
+ a.style.setProperty('--f',volksFarbe(n,1));a.classList.remove('zug');a.classList.add('volk');
+ $('titel').textContent=name;$('info').innerHTML=`<span>${sicher(t('volkArt'))}</span><span>${sicher(fmt(j))}</span>`;
+ for(const i of ['text','fakten','auszug','cc','suchLink'])$(i).textContent='';
+ bildWeg();$('lernen').hidden=true;$('mehrDazu').replaceChildren();neuZeichnen=true;
+ a.hidden=false;ganz(false);a.scrollTop=0;ruecke();markiere();
+ const w=VOELKER_WIKI[n], sp=w&&(w[L]?L:L=='de'?'en':'de'), titel=w&&w[sp];
+ const suche=()=>{$('suchLink').innerHTML=`<a href="https://${L}.wikipedia.org/w/index.php?search=${encodeURIComponent(name)}" target="_blank" rel="noopener">${t('wikiSuchen')}</a>`};
+ if(!titel){$('auszug').textContent=t('volkOhne');suche()}
+ else{
+  const pfad=encodeURIComponent(titel.replace(/ /g,'_'));
+  $('cc').innerHTML=`<a href="https://${sp}.wikipedia.org/wiki/${pfad}" target="_blank" rel="noopener">${t('wiki')}</a>${sp!=L?` (${t('spracheFremd')})`:''}`;
+  hole(`https://${sp}.wikipedia.org/api/rest_v1/page/summary/${pfad}`).then(x=>{
+   if(volkOffen!==p)return;
+   $('auszug').textContent=x.extract||'';if(x.extract)$('cc').innerHTML+=' · CC BY-SA 4.0';
+   if(x.thumbnail){const i=$('bild');i.onload=()=>{i.hidden=false;ruecke()};i.onerror=()=>{i.hidden=true};i.src=x.thumbnail.source}
+  },()=>{if(volkOffen===p)$('auszug').textContent=t('volkNetz')});
+ }
+ // Was in dieser Zeit in dem Gebiet geschah
+ const drin=flaeche(p.geometry), spanne=j>1500?50:j>500?150:400;
+ const hier=DATEN.concat(daten).filter(x=>x.kat!='kunst'&&Math.abs(x.jahr-j)<=spanne&&drin(x)).sort((x,y)=>(y.n||200)-(x.n||200)).slice(0,8).sort((x,y)=>x.jahr-y.jahr);
+ if(hier.length){const h=document.createElement('h3');h.textContent=t('volkHier');const g=document.createElement('div');g.className='karten';g.append(...hier.map(kachel));$('mehrDazu').append(h,g)}
+ ruecke();
+}
 // Jeder Eintrag hat eine Kennung für die anderen Apps: in einem Lernpaket dessen eigene, sonst chronoglobe/ und das, was hier hinter dem # steht.
 // Gemeldet wird alles; wer dazu etwas hat (etwa der Fernseher ein Video), weiß der selbst
 const raute=d=>d.kurz?d.q.toLowerCase():d.id, kennung=d=>(d.lp||'chronoglobe')+'/'+raute(d);
@@ -1180,7 +1212,7 @@ function ganz(an){document.querySelector('aside').classList.toggle('ganz',an);$(
 $('mehrInfo').onclick=()=>{const a=document.querySelector('aside');ganz(!a.classList.contains('ganz'));a.scrollTop=0;ruecke()};
 // Fenster zu einem Feldzug (oder einem Weg der Ausbreitung): was war das, und was geschah unterwegs
 function zeigeZug(f){
- stopp(); const war=offen; offen=null; zug=f; $('menue').hidden=true; listeSchliessen();
+ stopp(); volkWeg(); const war=offen; offen=null; zug=f; $('menue').hidden=true; listeSchliessen();
  if(war){adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
  const a=document.querySelector('aside');a.style.setProperty('--f',ton2(f));a.classList.add('zug');
  $('titel').textContent=f[L];$('info').innerHTML=[zeitraum(f),t(f.r?'ausbreitung':'feldzug'),f.r&&relName(f.r)].filter(Boolean).map(x=>`<span>${sicher(x)}</span>`).join('');
@@ -1200,6 +1232,7 @@ function zeigeZug(f){
  a.hidden=false;ganz(false);a.scrollTop=0;ruecke();markiere();
 }
 function zeige(d,hier){
+ volkWeg();
  if(zug){zug=null;document.querySelector('aside').classList.remove('zug');neuZeichnen=true}
  stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; listeSchliessen(); if(!hier)globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
  document.querySelector('aside').style.setProperty('--f',KATS[d.kat][1]);$('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
@@ -1217,7 +1250,7 @@ let reihe=[];
 function markiere(){for(const b of $('inhalt').children){const da=!!b.ding&&(b.ding===offen||b.ding===zug);b.setAttribute('aria-current',da);if(da&&b.checkVisibility())b.scrollIntoView({block:'center'})}}
 function blaettern(s){if(!offen||!reihe.length)return;const i=reihe.indexOf(offen);let k;if(i>=0)k=i+s;else{const n=reihe.findIndex(d=>d.jahr>offen.jahr);k=s>0?(n<0?0:n):(n<0?reihe.length:n)-1}const d=reihe[(k+reihe.length)%reihe.length];zeige(d);melde(d)}
 $('davor').onclick=()=>blaettern(-1);$('danach').onclick=()=>blaettern(1);
-function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;if(zug){zug=null;a.classList.remove('zug')}neuZeichnen=true;ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epocheAb(j)}adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
+function schliessen(){const a=document.querySelector('aside');if(a.hidden)return;a.hidden=true;offen=null;volkWeg();if(zug){zug=null;a.classList.remove('zug')}neuZeichnen=true;ruecke();markiere();{const j=jahrVon(+$('zeit').value)||1;$('jahr').textContent=fmt(j);$('epoche').textContent=epocheAb(j)}adresse();$('kasten').href=KASTEN;grenzen(jahrVon(+$('zeit').value))}
 $('zu').onclick=zumachen;addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('aside').hidden)stapelZu();schliessen();listeSchliessen();gebietFrei();$('menue').hidden=true}});
 const epoche=j=>t('epochen')[[-800,500,1500,1800,1900,2000].filter(x=>j>=x).length];
 // Unter dem gewählten Jahr steht, wie weit der Abschnitt reicht

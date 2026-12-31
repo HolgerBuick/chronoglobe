@@ -40,7 +40,7 @@ stand = {f.relative_to(root).as_posix(): hashlib.sha1(f.read_bytes()).hexdigest(
 namen = {**json.loads((root/"src/voelker_de.json").read_text(encoding="utf-8")), **json.loads((root/"src/reiche_de.json").read_text(encoding="utf-8"))}
 lib = (nm/"globe.gl/dist/globe.gl.min.js").read_text().replace("</script", "<\\/script")
 html = (root/"src/app.html").read_text(encoding="utf-8")
-for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", json.dumps(namen, ensure_ascii=False)), ("/*STAND*/", json.dumps(stand, separators=(",", ":"))), ("/*RELIGIONEN*/", (root/"src/religionen.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*LIB*/", lib)):
+for k, v in (("/*DATEN*/", json.dumps(daten, ensure_ascii=False)), ("/*FELDZUEGE*/", (root/"src/feldzuege.json").read_text(encoding="utf-8")), ("/*REICHE*/", json.dumps(namen, ensure_ascii=False)), ("/*VOELKERWIKI*/", json.dumps(json.loads((root/"src/voelker_wiki.json").read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))), ("/*STAND*/", json.dumps(stand, separators=(",", ":"))), ("/*RELIGIONEN*/", (root/"src/religionen.json").read_text(encoding="utf-8")), ("/*LAENDER*/", laender), ("/*LIB*/", lib)):
     html = html.replace(k, v, 1)
 (root/"index.html").write_text(html, encoding="utf-8")
 print(len(daten), "Ereignisse")
