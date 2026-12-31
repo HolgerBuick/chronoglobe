@@ -16,4 +16,4 @@ Alle Apps sind ein System (Zeichen, Knöpfe, Menü ⋯, „Als App installieren�
 Von hier nutzt er `#kennung` in der Adresse, die Meldung `gewaehlt` beim Antippen (jeder Eintrag: `buch/id` oder `chronoglobe/` und die Raute) und die Kennungen der Ereignisse: nicht umbenennen, ohne dort mitzuändern. Nach Änderungen an Kennungen dort `python3 tests/bezuege.py`.
 
 ## Suche
-Die Lupe oben (`<hb-suche>` aus `menue.js`) und das Suchfeld des Baukastens fragen beide `window.hbSuche` und finden dasselbe. Ein eigenes Suchfeld gibt es nicht mehr. Regeln: im Baukasten `VERTRAG.md`, „Ein Suchfeld für alles“.
+Die Lupe oben (`<hb-suche>` aus `/baukasten/menue.js`) und das Suchfeld des Baukastens fragen beide `window.hbSuche` und finden dasselbe. Ein eigenes Suchfeld gibt es nicht mehr. Regeln: im Baukasten `VERTRAG.md`, „Ein Suchfeld für alles“.
