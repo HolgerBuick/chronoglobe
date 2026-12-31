@@ -41,9 +41,10 @@ h1{margin:0;font-size:16px;font-weight:700}
 /* Seitenleiste: in beiden Bereichen dieselbe. Oben Bereich und Auswahl, darunter der Inhalt */
 #seite{position:fixed;z-index:5;left:0;top:0;bottom:0;width:var(--breite);display:flex;flex-direction:column;background:var(--tafel);border-right:1px solid var(--rand);padding-top:calc(60px + env(safe-area-inset-top))}
 #seiteKopf{flex:none;padding:0 14px 10px;border-bottom:1px solid var(--rand);display:grid;gap:8px}
-#modus{display:flex;gap:2px;padding:2px;border:1px solid var(--rand);border-radius:8px;background:var(--grund)}
-#modus button{flex:1;border:0;border-radius:6px;background:none;min-height:32px;padding:3px 10px;font-weight:600;color:var(--leise)}
-#modus button[aria-selected=true]{background:var(--wahl);color:var(--text)}
+#modus{flex:none;display:flex;gap:2px;padding:2px;border:1px solid var(--rand);border-radius:8px;background:var(--grund)}
+#modus button{display:inline-flex;align-items:center;justify-content:center;width:38px;min-height:32px;border:0;border-radius:6px;background:none;padding:0;color:var(--leise)}
+#modus button:hover{color:var(--text)}
+#modus button[aria-selected=true]{background:color-mix(in srgb,var(--akzent) 22%,transparent);color:var(--akzent)}
 .wahlZeile{display:flex;gap:8px}.wahlZeile select{flex:1;min-width:0}
 #unterWahl{display:flex;gap:8px}#unterWahl select{flex:1;min-width:0;font-size:13px}#unterWahl:not(:has(select:not([hidden]))){display:none}
 #auf{display:none}
@@ -171,8 +172,7 @@ body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
 <div id="tipp" hidden></div>
 <section id="seite">
 <div id="seiteKopf">
-<div id="modus" role="tablist"><button role="tab" data-modus="ereignisse" data-t="mEreignisse"></button><button role="tab" data-modus="karten" data-t="mKarten"></button></div>
-<div class="wahlZeile"><select id="katWahl"></select><select id="kartenWahl" hidden></select><button id="auf" class="iknopf" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+<div class="wahlZeile"><div id="modus" role="tablist"><button role="tab" data-modus="ereignisse"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></button><button role="tab" data-modus="karten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg></button></div><select id="katWahl"></select><select id="kartenWahl" hidden></select><button id="auf" class="iknopf" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
 <div id="unterWahl"><select id="religionWahl" hidden></select><select id="artWahl" hidden></select></div>
 </div>
 <div id="liste"><div id="listeKopf"><span id="anzahl" role="status"></span><button id="gebiet" hidden></button><button id="zahlen" hidden></button><div id="relFarben"></div></div><div id="inhalt"></div></div>
@@ -684,8 +684,6 @@ function nahMalen(){
   return (k[4]?[0]:[-B,0,B]).filter(d=>k[2]+d>=x0&&k[0]+d<=x1).map(d=>{const q=new Path2D();q.addPath(pf,new DOMMatrix([mx,0,0,my,(d-x0)*mx,-y0*my]));return q})};
  g.lineJoin='round';g.lineWidth=1.2*dpr;g.strokeStyle=gemalt.rand;
  for(const p of liste)for(const q of stuecke_(p)){if(gemalt.fuellung){g.fillStyle=gemalt.fuellung(p);g.fill(q,'evenodd')}g.stroke(q)}
- // Gewählte Länder: weiß gefasst, innen in ihrer Farbe
- for(const m of markiert){const p=liste.find(p=>p.properties.iso===m.iso);if(!p)continue;const q=stuecke_(p);for(const [b,f] of [[4.6,'#fff'],[2.4,m.farbe]]){g.lineWidth=b*dpr;g.strokeStyle=f;for(const x of q)g.stroke(x)}}
  const textur=new nahNetz.textur(c);textur.colorSpace=nahNetz.farbraum;textur.anisotropy=nahNetz.aniso;textur.needsUpdate=true;
  const form=new nahNetz.form(100.01,Math.min(360,Math.max(96,Math.ceil(dl))),Math.min(180,Math.max(96,Math.ceil(dh))),(w+180)*Math.PI/180,dl*Math.PI/180,(90-n)*Math.PI/180,dh*Math.PI/180);
  nahNetz.geometry.dispose();nahNetz.geometry=form;nahNetz.material.map?.dispose();nahNetz.material.map=textur;nahNetz.material.needsUpdate=true;
@@ -711,7 +709,6 @@ const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(async()=>{
   stift.drawImage(bild,0,0,B,H);
   stift.lineWidth=Math.max(1,2.6*zoom);stift.lineJoin='round';stift.strokeStyle=gemalt.rand;
   for(const p of gemalt.f){const w=pfad(p);if(gemalt.fuellung){stift.fillStyle=gemalt.fuellung(p);stift.fill(w,'evenodd')}stift.stroke(w)}
-  for(const m of markiert){const p=LAENDER.find(p=>p.properties.iso===m.iso);if(!p)continue;for(const [b,f] of [[10,'#fff'],[5,m.farbe]]){stift.lineWidth=Math.max(b*.4,b*zoom);stift.strokeStyle=f;stift.stroke(pfad(p))}}
   if(ziel.textur){ziel.textur.needsUpdate=true;globe.globeMaterial().map=ziel.textur}
   nahGrund={bild,nacht:$('nacht').checked&&modus!='karten'};nahNr++;nahPlanen();
  }finally{malt=null;fertig()}
@@ -739,7 +736,7 @@ const relName=c=>RELIGION[c][L=='de'?1:2], relTon=(c,a)=>RELIGION[c][0]+Math.rou
 const REL_EIGEN={'Buddhas Erleuchtung':'b','Kreuzigung Jesu':'c','Mohammeds Auswanderung nach Medina':'i','Luthers 95 Thesen':'c'};
 let rel='', relEintrag={};
 // Weltkarten: Themen, Karten und was dazu in der Tafel steht. „rel“ und „rel_x“ kommen aus src/religionen.json, der Rest aus ebenen/<id>.json
-let modus='ereignisse', karteId='geburten', markiert=[];
+let modus='ereignisse', karteId='geburten';
 // Gewählte Länder, jedes mit fester Farbe, solange es gewählt ist
 let kwahl=[];const HOECHSTENS=8, kfarbe={};
 const farbeVon=iso=>`var(--s${kfarbe[iso]+1})`;
@@ -819,8 +816,6 @@ function zeigeReligion(e,j){
 async function grenzen(j){
  const nr=++laden, e=ebene();
  wege(j);klima(j);
- const stil=getComputedStyle(document.documentElement);
- markiert=modus=='karten'?kwahl.map(iso=>({iso,farbe:stil.getPropertyValue(`--s${kfarbe[iso]+1}`).trim()})):[];
  $('relFarben').innerHTML='';
  try{
   if(e.startsWith('rel')){zeigeReligion(e,j);return malt}
@@ -1127,10 +1122,100 @@ function schild(g,text,x,y,belegt,immer){
  if(!immer&&belegt.some(o=>k.x<o.x+o.w&&o.x<k.x+k.w&&k.y<o.y+o.h&&o.y<k.y+k.h))return;
  belegt.push(k);g.beginPath();g.roundRect(k.x,k.y,k.w,k.h,6);g.fillStyle='rgba(12,18,32,.86)';g.fill();g.fillStyle='#eef1f8';g.textAlign='center';g.textBaseline='middle';g.fillText(text,x,y+10.5);
 }
+// ---------- Länder auf der Fläche darüber ----------
+// Rahmen der gewählten Länder und die Zahlen liegen über dem Globus, nicht im Erdbild: So kostet eine Auswahl fast nichts
+const raum=new WeakMap();
+function raeumlich(p){
+ let r=raum.get(p);if(r)return r;
+ const g=p.geometry;r=[];
+ for(const poly of g.type=='Polygon'?[g.coordinates]:g.coordinates)for(const ring of poly){
+  const q=[];let [ax,ay]=ring[0];
+  for(const [x,y] of ring){
+   // lange Kanten unterteilen, damit sie der Krümmung folgen
+   const dx=((x-ax+540)%360)-180, n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(y-ay))/2));
+   for(let i=1;i<=n;i++){const c=globe.getCoords(ay+(y-ay)*i/n,ax+dx*i/n,.004);q.push(c.x,c.y,c.z)}
+   ax=x;ay=y}
+  r.push(q)}
+ raum.set(p,r);return r;
+}
+function zeichneWahl(g){
+ if(modus!='karten'||!kwahl.length)return;
+ const c=globe.camera(), o=c.position, v=o.clone(), w=globe.width(), h=globe.height(), stil=getComputedStyle(document.documentElement);
+ const quelle=fein&&globe.pointOfView().altitude<.9?fein:LAENDER;
+ g.save();g.lineJoin=g.lineCap='round';
+ for(const iso of kwahl){
+  const p=quelle.find(p=>p.properties.iso===iso)||LAENDER.find(p=>p.properties.iso===iso);if(!p)continue;
+  const weg=new Path2D();
+  for(const q of raeumlich(p)){let an=false;
+   for(let i=0;i<q.length;i+=3){
+    // hinter dem Rand der Kugel
+    if(q[i]*o.x+q[i+1]*o.y+q[i+2]*o.z<=1e4){an=false;continue}
+    v.set(q[i],q[i+1],q[i+2]).project(c);
+    weg[an?'lineTo':'moveTo']((v.x+1)/2*w,(1-v.y)/2*h);an=true}}
+  for(const [breit,farbe] of [[5,'#fff'],[2.6,stil.getPropertyValue(`--s${kfarbe[iso]+1}`).trim()]]){g.lineWidth=breit;g.strokeStyle=farbe;g.stroke(weg)}
+ }
+ g.restore();
+}
+// Wo in einem Land eine Zahl Platz hat: die Mitte des größten liegenden Rechtecks (FORM mal so breit wie hoch) und dessen halbe Höhe in Grad
+const FORM=2.5, plaetze=new WeakMap();
+function platz(p){
+ let beste=plaetze.get(p);if(beste!==undefined)return beste;
+ const g=p.geometry;let poly=null,groesste=0;
+ for(const teil of g.type=='Polygon'?[g.coordinates]:g.coordinates){
+  let vor=teil[0][0][0];const ringe=teil.map(ring=>ring.map(([x,y])=>{while(x-vor>180)x-=360;while(x-vor<-180)x+=360;vor=x;return[x,y]}));
+  let fl=0;const a=ringe[0];for(let i=0,k=a.length-1;i<a.length;k=i++)fl+=(a[k][0]-a[i][0])*(a[k][1]+a[i][1]);
+  fl=Math.abs(fl)*Math.cos(a[0][1]*Math.PI/180);if(fl>groesste){groesste=fl;poly=ringe}}
+ let w=1e9,s=1e9,o=-1e9,n=-1e9;for(const [x,y] of poly[0]){w=Math.min(w,x);o=Math.max(o,x);s=Math.min(s,y);n=Math.max(n,y)}
+ const kos=Math.max(.15,Math.cos((s+n)/2*Math.PI/180)), schritt=Math.max(n-s,(o-w)*kos)/120||1, rand=[];
+ for(const ring of poly)for(let i=0,k=ring.length-1;i<ring.length;k=i++){const [ax,ay]=ring[k],[bx,by]=ring[i], m=Math.max(1,Math.ceil(Math.max(Math.abs(bx-ax)*kos,Math.abs(by-ay))/schritt));
+  for(let t=0;t<m;t++)rand.push((ax+(bx-ax)*t/m)*kos,ay+(by-ay)*t/m)}
+ const drin=(x,y)=>{let i=false;for(const ring of poly)for(let a=0,b=ring.length-1;a<ring.length;b=a++){const [ax,ay]=ring[a],[bx,by]=ring[b];if((ay>y)!=(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)i=!i}return i};
+ beste={lat:(s+n)/2,lon:(w+o)/2,r:0};
+ const suche=(x0,x1,y0,y1,N)=>{for(let i=0;i<=N;i++)for(let k=0;k<=N;k++){
+  const x=x0+(x1-x0)*i/N, y=y0+(y1-y0)*k/N;if(!drin(x,y))continue;
+  let r=1e9;for(let e=0;e<rand.length&&r>beste.r;e+=2)r=Math.min(r,Math.max(Math.abs(rand[e]-x*kos)/FORM,Math.abs(rand[e+1]-y)));
+  if(r>beste.r)beste={lat:y,lon:x,r}}};
+ suche(w,o,s,n,18);
+ for(const d of [1/18,1/90]){const dx=(o-w)*d, dy=(n-s)*d;suche(beste.lon-dx,beste.lon+dx,beste.lat-dy,beste.lat+dy,8)}
+ plaetze.set(p,beste);return beste;
+}
+// Alle Länder mit Zahlen: die groben, dazu die kleinen, die es nur in den feinen gibt
+let zahlLaender=null, zahlFein=null;
+function zeichneZahlen(g){
+ if(modus!='karten'||!dabei(karteId)||!cache[karteId])return;
+ if(!zahlLaender||zahlFein!==fein){zahlFein=fein;const da=new Set(LAENDER.map(p=>p.properties.iso));zahlLaender=LAENDER.concat((fein||[]).filter(p=>p.properties.iso&&!da.has(p.properties.iso)))}
+ const j=offen?offen.jahr:jetztJahr(), s=SKALEN[karteId], jeGrad=1/gradJePixel(Math.max(.02,globe.pointOfView().altitude)), o=globe.camera().position, l=Math.hypot(o.x,o.y,o.z), w=globe.width(), h=globe.height();
+ const liste=[];
+ for(const p of zahlLaender){
+  const iso=p.properties.iso, r=iso&&wertVon(karteId,iso,j);if(!r)continue;
+  const q=platz(p), c=globe.getCoords(q.lat,q.lon);
+  // wie schräg man auf die Stelle schaut: 1 genau von oben, 0 am Rand
+  const e=Math.hypot(c.x,c.y,c.z), schraeg=((o.x-c.x)*c.x+(o.y-c.y)*c.y+(o.z-c.z)*c.z)/(e*Math.hypot(o.x-c.x,o.y-c.y,o.z-c.z));
+  if(schraeg<.3)continue;
+  const hoch=q.r*jeGrad*schraeg;if(hoch<6)continue;
+  const m=globe.getScreenCoords(q.lat,q.lon,.004);if(m.x<0||m.y<0||m.x>w||m.y>h)continue;
+  liste.push({iso,text:zahl(r[1])+s[2],x:m.x,y:m.y,hoch,vorn:kwahl.includes(iso)});
+ }
+ g.save();g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+ const belegt=[];
+ for(const m of liste.sort((a,b)=>b.vorn-a.vorn||b.hoch-a.hoch)){
+  g.font=`${m.vorn?700:600} 12px system-ui,-apple-system,"Segoe UI",sans-serif`;
+  const breit=g.measureText(m.text).width/2, passt_=Math.min(m.hoch/7,m.hoch*FORM/(breit+2));
+  if(passt_<1)continue;
+  const k={x:m.x-breit-2,y:m.y-8,w:2*breit+4,h:16};if(belegt.some(a=>k.x<a.x+a.w&&a.x<k.x+k.w&&k.y<a.y+a.h&&a.y<k.y+k.h))continue;
+  belegt.push(k);
+  // beim Heranzoomen weich aufblenden
+  g.globalAlpha=Math.min(1,.6+(passt_-1)*3);
+  g.lineWidth=3;g.strokeStyle='rgba(7,11,20,.8)';g.strokeText(m.text,m.x,m.y);g.fillStyle='#fff';g.fillText(m.text,m.x,m.y);
+ }
+ g.restore();
+}
 function zeichneMarken(){
  const w=globe.width(), h=globe.height(), dpr=Math.min(2,devicePixelRatio||1);
  if(fl.width!=Math.round(w*dpr)||fl.height!=Math.round(h*dpr)){fl.width=Math.round(w*dpr);fl.height=Math.round(h*dpr)}
  const g=fl.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ zeichneWahl(g);
+ zeichneZahlen(g);
  zeichneLinien(g);
  gezeichnet=[];
  for(const b of buendel){const s=ort(b.d.lat,b.d.lon);if(!s)continue;const r=groesseVon(b)*(.75+.25*s.nah);if(s.x<-r||s.y<-r||s.x>w+r||s.y>h+r)continue;gezeichnet.push({b,r,...s,genau:b.alle.some(d=>d.jahr==mitte.j)})}
@@ -1450,7 +1535,7 @@ async function setzeKarte(id,jahr){
 function zuEreignissen(){
  if(modus!='karten')return;
  const j=jetztJahr(), zurueck=jahrVorher&&jahrVorher.auf===j?jahrVorher.j:j;
- stopp();schliessen();modus='ereignisse';STUETZ=ZEITSTRAHL;$('zeit').value=reglerVon(zurueck);markiert=[];karte=null;neuZeichnen=true;
+ stopp();schliessen();modus='ereignisse';STUETZ=ZEITSTRAHL;$('zeit').value=reglerVon(zurueck);karte=null;neuZeichnen=true;
  skalaBauen();zeigeModus();adresse();neu();dichte();masse();ruecke();
 }
 // Punkte: bei den Ereignissen an, in den Länderdaten aus, beides unter „Ebenen“ umschaltbar
@@ -1483,8 +1568,9 @@ function neuKarte(){
 function waehleLand(iso){
  if(!iso)return;
  if(kwahl.includes(iso))kwahl=kwahl.filter(x=>x!==iso);else if(!nimmLand(iso))return;
- neu();ruecke();
+ wahlZeigen();
 }
+function wahlZeigen(){stapelZu();neuZeichnen=true;tafel();ruecke()}
 // Aus der Rangliste: genauso, und der Globus dreht sich zum dazugewählten Land
 function zeigeLand(iso){
  const dazu=!kwahl.includes(iso), f=dazu&&LAENDER.find(p=>p.properties.iso===iso);
@@ -1638,7 +1724,7 @@ $('kInhalt').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.iso){anker={iso:b.dataset.iso,y:b.getBoundingClientRect().top};zeigeLand(b.dataset.iso);haltAnker()}};
 $('kWahl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.weg)return waehleLand(b.dataset.weg);
- if('leer' in b.dataset){kwahl=[];neu();return ruecke()}
+ if('leer' in b.dataset){kwahl=[];return wahlZeigen()}
  klappe(true);$('ktafel').scrollTop=0;grafikMalen()};
 for(const b of $('modus').children)b.onclick=()=>b.dataset.modus=='karten'?setzeKarte(karteId):zuEreignissen();
 new ResizeObserver(()=>ruecke()).observe($('seite'));
@@ -1737,6 +1823,7 @@ function beschrifte(){
 
  for(const i of ['zu','ebenenZu']){$(i).setAttribute('aria-label',t('zu'));$(i).title=t('zu')} $('vChr').textContent=L=='de'?'v. Chr.':'BC'; $('jahr').title=$('jahrZahl').ariaLabel=t('jahrWaehlen'); $('zeit').setAttribute('aria-label',t('zeitleiste')); document.querySelector('hb-suche').setAttribute('platz',t('suchen')); abspielKnopf();
  for(const [k,b] of [['davor','davor'],['danach','danach'],['frueher','zurueck'],['spaeter','vor'],['ebenen','ebenenAuf'],['liste','auf']]){$(b).title=t(k);$(b).setAttribute('aria-label',t(k))}
+ for(const b of $('modus').children){b.title=t(b.dataset.modus=='karten'?'mKarten':'mEreignisse');b.setAttribute('aria-label',b.title)}
  skalaBauen();zeigeModus();
 }
 $('sprache').onclick=()=>{L=L=='de'?'en':'de';worte=new WeakMap();try{localStorage.setItem('sprache',L)}catch{}
