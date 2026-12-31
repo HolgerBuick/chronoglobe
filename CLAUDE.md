@@ -9,6 +9,7 @@
 
 ## Gehört zur Konsole
 **Vertrag** (Konsole, `VERTRAG.md`, „Die Konsole und ihre Apps“): Diese App läuft auch allein, wird aber zuerst für die Konsole entworfen und geprüft. Fertig ist sie erst, wenn sie dort läuft.
+**Daten ergänzen** (Texte, Bilder, Videos, Ton, Modelle, Aufnahmen): erst `DATEN.md` in der Konsole (`HolgerBuick/baukasten`) lesen. Dort stehen die Schritte, was in den anderen Apps nachzuziehen ist, und was noch fehlt.
 **Hier liegen keine Bücher:** Die verbundenen Ereignisse kommen aus dem gemeinsamen Regal (`HolgerBuick/colab-knowledge-graph`, `buecher/`, Regeln dort in `README.md`). Texte dort ändern, dann hier `python3 build.py` (`regal.py` liest den Ordner nebenan, sonst den Stand auf GitHub). Danach in der Konsole `python3 inhalte/bau.py` und `python3 tests/bezuege.py` (mit `--hier` schon vor dem Hochladen); fertig ist die Arbeit erst, wenn er nichts mehr meldet.
 **Hier gibt es keine Videos und keine YouTube-Links** (Holger, 28.12.2026): Sie gehören dem Fernseher (`HolgerBuick/fernseher`, `videos.json`), ChronoGlobe meldet nur, was angetippt wurde. Nach neuen Ereignissen dort `python3 tools/baue_programm.py`, dann in der Konsole `python3 inhalte/bau.py`.
 Alle Apps sind ein System (Zeichen, Knöpfe, Menü ⋯, „Als App installieren“, hell/dunkel): Sie sehen gleich aus und verhalten sich gleich, so auch der Konsolen-Knopf oben rechts (Klasse `bk-knopf`): dort `VERTRAG.md`, „Gemeinsame Bedienung“. Nicht nur hier ändern.
