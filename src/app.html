@@ -57,6 +57,7 @@ h1{margin:0;font-size:16px;font-weight:700}
 .eintrag i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--f);box-shadow:inset 0 0 0 1px #0004}.eintrag.zug i{height:2px;border-radius:0;align-self:center}
 .eintrag b{flex:none;font-weight:500;font-size:12px;color:var(--leise);min-width:5.2em;font-variant-numeric:tabular-nums}.eintrag span{flex:1}
 .eintrag.genau b{font-weight:700;color:var(--text)}
+.eintrag.volk i{background:none;box-shadow:inset 0 0 0 2px var(--f)}.zwischen{margin:12px 6px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--leise)}
 .eintrag[aria-current=true]{background:var(--wahl);border-color:var(--akzent)}
 
 /* Länderdaten */
@@ -189,7 +190,7 @@ body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
 <hb-menue name="Chrono-Globe" adresse="https://holgerbuick.github.io/chronoglobe/" datei="index.html"></hb-menue>
 <p data-t="offline"></p>
 <p data-t="quellen"></p>
-<p><a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (<a href="grenzen/LICENSE">CC BY 4.0</a>), <a href="https://www.openhistoricalmap.org/copyright" target="_blank" rel="noopener">OpenHistoricalMap</a> (CC0)</p>
+<p><a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (<a href="grenzen/LICENSE">CC BY 4.0</a>), <a href="https://www.openhistoricalmap.org/copyright" target="_blank" rel="noopener">OpenHistoricalMap</a> (CC0), <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (<a href="voelker/LICENSE">GPL-3.0</a>)</p>
 </div>
 <form id="jahrWahl" class="glas" data-hb-zurueck="#jahr" hidden><div id="jahrInfo"><b id="epoche"></b><span id="stand"></span><span id="klima"></span></div><input id="jahrZahl" type="text" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button" id="vChr" aria-pressed="false"></button><button>OK</button></form>
 <aside data-hb-zurueck="#zu" hidden><div class="kopf"><button id="davor" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="danach" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button id="teilenEreignis" data-t="teilen"></button><button id="mehrInfo" aria-expanded="false"></button><button id="zu" class="iknopf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><figure id="buehne"><img id="bild" alt="" hidden><figcaption><div id="info"></div><h2 id="titel"></h2></figcaption></figure><p id="text"></p><p id="suchLink"></p><a id="lernen" class="knopf" hidden target="_blank" rel="noopener" data-t="lernen"></a><div id="fakten"></div><p id="auszug"></p><small id="cc"></small><div id="mehrDazu"></div></aside>
@@ -222,14 +223,14 @@ let L=new URLSearchParams(location.search).get('lang')||merk||(navigator.languag
 const fmt=j=>j<0?`${-j} ${L=='de'?'v. Chr.':'BC'}`:`${j}`;
 const reich=n=>L=='de'?REICHE_DE[n]||n:n;
 const TEXTE={
-de:{appKurz:'App & Teilen',mEreignisse:'Ereignisse',mLaender:'Länder',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf Länder, um ihren Verlauf zu sehen und sie zu vergleichen.',vergleichen:'Vergleichen',statistik:'Statistik',alleWeg:'Alle entfernen',entfernen:'Entfernen',gesamt:'Alles',ab:'ab {j}',stand:'Stand',zuViele:'Höchstens {n} Länder zugleich',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
+de:{appKurz:'App & Teilen',mEreignisse:'Ereignisse',mLaender:'Länder',voelker:'Völker und Kulturen',volk:'Volk oder Kultur, Gebiet nur ungefähr',mKarten:'Länderdaten',welt:'Welt',mittel:'Durchschnitt nach Bevölkerung',summe:'Summe',laenderMit:'Länder mit Daten',rangliste:'Rangliste',hoch:'höchste zuerst',tief:'niedrigste zuerst',alleLaender:'Alle {n} Länder',weniger:'Weniger anzeigen',platz:'Platz {r} von {n}',profil:'Alle Zahlen zu diesem Land',tippLand:'Tippe auf Länder, um ihren Verlauf zu sehen und sie zu vergleichen.',vergleichen:'Vergleichen',statistik:'Statistik',alleWeg:'Alle entfernen',entfernen:'Entfernen',gesamt:'Alles',ab:'ab {j}',stand:'Stand',zuViele:'Höchstens {n} Länder zugleich',quelle:'Quelle',weltkarte:'Länderdaten',zahlenZu:'Zahlen zu',alleRel:'Alle Religionen',menschenAnteil:'Anteil der Menschen in Ländern, in denen die Religion vorherrscht',keineLaender:'keine',offline:'Die installierte App öffnet auch ohne Internet. Bilder und Wikipedia-Texte brauchen eine Verbindung. Die heruntergeladene Datei enthält nur die ausgewählten Ereignisse.',
 quellen:'Küsten und heutige Länder: Natural Earth. Punkte und Fakten: Wikidata (CC0). Texte und Bilder: Wikipedia und Wikimedia Commons. Länderwerte: Our World in Data (CC BY 4.0), u. a. Maddison-Projekt, Global Carbon Project, Ember. Temperatur: NASA GISTEMP. Naturgewalten: auch NOAA NCEI. Gesundheit, Bildung, Städte, Geburten, Kalorien: Our World in Data (u. a. Gapminder, UN, Clio Infra, Barro-Lee). Körpergröße: Universität Tübingen über Our World in Data. Konflikte ab 1989: UCDP GED 26.1 (CC BY 4.0). Ausgang der Schlachten: Wikipedia über DBpedia (CC BY-SA). Feldzüge: grobe, von Hand gesetzte Routen. Grenzen (vereinfacht, nur Näherungen):',
 zufall:'Zufälliges Ereignis',alles:'Alle Kategorien',liste:'Liste',laedt:'Daten werden geladen …',ursachen:'Ursachen',folgen:'Folgen',lernen:'In Flashcards üben',kasten:'In der Console öffnen',zurzeit:'Zur selben Zeit',nahe:'In der Nähe',davor:'Vorheriger Eintrag',danach:'Nächster Eintrag',frueher:'Früher',spaeter:'Später',gebiet:'Gebiet',aufheben:'Auswahl aufheben',feldzug:'Feldzug',ausbreitung:'Ausbreitung',stationen:'Stationen',unterwegs:'Unterwegs zur selben Zeit',wikiSuchen:'Auf Wikipedia suchen',liste:'Liste',geburten:'Kinder pro Frau',schuljahre:'Schuljahre (Durchschnitt)',groesse:'Körpergröße (Männer)',gMensch:'Menschen',gGesund:'Gesundheit',gBildung:'Bildung',gWirtschaft:'Wirtschaft & Energie',gKonflikt:'Konflikte',gReligion:'Religionen',rel:'Religionen',rel_c:'Christentum',rel_i:'Islam',rel_h:'Hinduismus',rel_b:'Buddhismus',rel_j:'Judentum',rel_s:'Sikhismus',rel_k:'Chinesische Religionen',rel_z:'Zoroastrismus',rel_n:'Shintō',auch:'auch',mehrheit:'vorherrschend',verbreitet:'bedeutende Minderheit',relHinweis:'Grobe Näherung nach heutigen Ländern',relQuelle:'von Hand gesetzt, grobe Näherung nach heutigen Ländern',leben:'Lebensdaten',alter:'Alter',jahreAlt:'Jahre',gestorben:'Gestorben in',nobel:'Nobelpreis',welterbe:'Welterbe',erbeSeit:'UNESCO-Welterbe seit',erbe:'UNESCO-Welterbe',ja:'ja',bildVon:'Bild: Wikimedia Commons (Urheber und Lizenz)',alleArten:'Alle Arten',lebenserwartung:'Lebenserwartung (Jahre)',kindersterblichkeit:'Kindersterblichkeit (bis 5 Jahre)',alphabetisierung:'Lese- und Schreibfähige',verstaedterung:'Anteil Stadtbevölkerung',kalorien:'Kalorien pro Kopf und Tag',kriegstote:'Kriegstote pro Jahr (ab 1989)',ausgang:'Ausgang',krieg:'Teil von',magnitude:'Magnitude',vei:'Explosivität (VEI)',welle:'Größte Wellenhöhe',tote0:'Tote',ucdp:'Tote (beste Schätzung)',vorfaelle:'Erfasste Vorfälle',quNoaa:'Quelle: NOAA. Ältere Werte sind Schätzungen.',quUcdp:'Summe für dieses Jahr und diese Region. Quelle: UCDP GED.',quDb:'Ausgang: Wikipedia über DBpedia, CC BY-SA.',teilen:'Teilen',play:'Zeitreise starten',pause:'Pause',jahre:'Jahre',suchen:'Suche: Ort, Person, Ereignis …',nichts:'Nichts gefunden',andereSprache:'Video auf Englisch',
 ereignisse:'Einträgen',von:'von',grenzen:'Grenzen',heute:'heute',mehrInfo:'Mehr',wenigerInfo:'Weniger',zu:'Schließen',zeitleiste:'Zeitleiste',jahrWaehlen:'Jahr eingeben',kopiert:'Link kopiert',geboren:'geboren',gegruendet:'gegründet',
 bevoelkerung:'Bevölkerung',wirtschaft:'BIP pro Kopf',co2:'CO₂ pro Kopf',strom:'Strom pro Kopf',klima:'Welttemperatur',klimaBasis:'gegenüber 1951–1980',keineDaten:'keine Daten',beteiligte:'Beteiligte',tote:'Tote (laut Wikidata)',wiki:'Bei Wikipedia lesen',
 epochen:['Frühe Hochkulturen','Antike','Mittelalter','Frühe Neuzeit','Industriezeitalter','20. Jahrhundert','Gegenwart'],
 },
-en:{appKurz:'App & Share',mEreignisse:'Events',mLaender:'Countries',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap countries to see their history and compare them.',vergleichen:'Compare',statistik:'Statistics',alleWeg:'Remove all',entfernen:'Remove',gesamt:'All',ab:'since {j}',stand:'as of',zuViele:'At most {n} countries at once',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
+en:{appKurz:'App & Share',mEreignisse:'Events',mLaender:'Countries',voelker:'Peoples and cultures',volk:'People or culture, area only approximate',mKarten:'Country data',welt:'World',mittel:'population-weighted average',summe:'total',laenderMit:'countries with data',rangliste:'Ranking',hoch:'highest first',tief:'lowest first',alleLaender:'All {n} countries',weniger:'Show fewer',platz:'Rank {r} of {n}',profil:'All figures for this country',tippLand:'Tap countries to see their history and compare them.',vergleichen:'Compare',statistik:'Statistics',alleWeg:'Remove all',entfernen:'Remove',gesamt:'All',ab:'since {j}',stand:'as of',zuViele:'At most {n} countries at once',quelle:'Source',weltkarte:'Country data',zahlenZu:'Figures for',alleRel:'All religions',menschenAnteil:'Share of people living in countries where the religion predominates',keineLaender:'none',offline:'The installed app also opens without internet. Images and Wikipedia texts need a connection. The downloaded file only holds the selected events.',
 quellen:'Coastlines and present-day countries: Natural Earth. Points and facts: Wikidata (CC0). Texts and images: Wikipedia and Wikimedia Commons. Country data: Our World in Data (CC BY 4.0), incl. Maddison Project, Global Carbon Project, Ember. Temperature: NASA GISTEMP. Forces of nature: also NOAA NCEI. Health, education, cities, births, calories: Our World in Data (incl. Gapminder, UN, Clio Infra, Barro-Lee). Body height: University of Tübingen via Our World in Data. Conflicts from 1989: UCDP GED 26.1 (CC BY 4.0). Battle outcomes: Wikipedia via DBpedia (CC BY-SA). Campaigns: rough hand-drawn routes. Borders (simplified, approximations only):',
 zufall:'Random event',alles:'All categories',liste:'List',laedt:'Loading data …',ursachen:'Causes',folgen:'Consequences',lernen:'Practise in Flashcards',kasten:'Open in Console',zurzeit:'At the same time',nahe:'Nearby',davor:'Previous entry',danach:'Next entry',frueher:'Earlier',spaeter:'Later',gebiet:'Area',aufheben:'Clear selection',feldzug:'Campaign',ausbreitung:'Spread',stationen:'Stages',unterwegs:'Along the way at the time',wikiSuchen:'Search on Wikipedia',liste:'List',geburten:'Children per woman',schuljahre:'Years of schooling (average)',groesse:'Body height (men)',gMensch:'People',gGesund:'Health',gBildung:'Education',gWirtschaft:'Economy & energy',gKonflikt:'Conflicts',gReligion:'Religions',rel:'Religions',rel_c:'Christianity',rel_i:'Islam',rel_h:'Hinduism',rel_b:'Buddhism',rel_j:'Judaism',rel_s:'Sikhism',rel_k:'Chinese religions',rel_z:'Zoroastrianism',rel_n:'Shinto',auch:'also',mehrheit:'predominant',verbreitet:'significant minority',relHinweis:'Rough approximation by present-day countries',relQuelle:'set by hand, rough approximation by present-day countries',leben:'Lifetime',alter:'Age',jahreAlt:'years',gestorben:'Died in',nobel:'Nobel Prize',welterbe:'World Heritage',erbeSeit:'UNESCO World Heritage since',erbe:'UNESCO World Heritage',ja:'yes',bildVon:'Image: Wikimedia Commons (author and licence)',alleArten:'All types',lebenserwartung:'Life expectancy (years)',kindersterblichkeit:'Child mortality (under 5)',alphabetisierung:'Literacy rate',verstaedterung:'Share living in cities',kalorien:'Calories per person per day',kriegstote:'War deaths per year (from 1989)',ausgang:'Outcome',krieg:'Part of',magnitude:'Magnitude',vei:'Explosivity (VEI)',welle:'Highest wave',tote0:'Deaths',ucdp:'Deaths (best estimate)',vorfaelle:'Recorded incidents',quNoaa:'Source: NOAA. Older figures are estimates.',quUcdp:'Total for this year and region. Source: UCDP GED.',quDb:'Outcome: Wikipedia via DBpedia, CC BY-SA.',teilen:'Share',play:'Start time travel',pause:'Pause',jahre:'years',suchen:'Search: place, person, event …',nichts:'Nothing found',andereSprache:'video in German',
 ereignisse:'entries',von:'of',grenzen:'Borders',heute:'today',mehrInfo:'More',wenigerInfo:'Less',zu:'Close',zeitleiste:'Timeline',jahrWaehlen:'Enter a year',kopiert:'Link copied',geboren:'born',gegruendet:'founded',
@@ -247,9 +248,11 @@ const feld=(d,k)=>d.kurz?(k=='name'?d[L]||d.de||d.en:k=='thema'?d.art[L=='de'?0:
 const artikel=(d,l)=>d['w'+l]?String(d['w'+l]).replace(/_/g,' '):'';
 let kat='alle', art='', offen=null, gezeigt=[];
 // Historische Grenzen: der letzte Kartenstand, der nicht nach dem gewählten Jahr liegt
-let jahre, karte=null, laden=0; const cache={};
+let jahre, voelkerJahre, karte=null, laden=0; const cache={};
 const farbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},65%,55%,${a})`};
-const hole=(u,o)=>fetch(u,o).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
+// Jede Datendatei trägt den Stand ihres Inhalts in der Adresse (build.py): Unverändert kommt sie vom Gerät (sw.js)
+const STAND=/*STAND*/, mitStand=u=>STAND[u]?`${u}?v=${STAND[u]}`:u;
+const hole=(u,o)=>fetch(mitStand(u),o).then(a=>{if(!a.ok)throw new Error(a.status);return a.json()});
 // Kartendateien nur einmal holen, auch wenn sie während des Ladens mehrmals gebraucht werden
 const unterwegs={}, holeEinmal=u=>unterwegs[u]||(unterwegs[u]=hole(u).catch(e=>{delete unterwegs[u];throw e}));
 // Die großen Eintragsdateien laufen hinterher, höchstens drei zugleich: So wartet kein Umschalten auf sie
@@ -376,7 +379,11 @@ const male=()=>malt||(malt=new Promise(fertig=>requestAnimationFrame(()=>{
   stift.clearRect(0,0,B,H);stift.drawImage(landbild(ziel),0,0,B,H);
   stift.globalCompositeOperation='source-atop';
   stift.lineWidth=Math.max(1,2.6*zoom);stift.lineJoin='round';stift.strokeStyle=gemalt.rand;
-  for(const p of gemalt.f){const w=pfad(p);if(gemalt.fuellung){stift.fillStyle=gemalt.fuellung(p);stift.fill(w,'evenodd')}stift.stroke(w)}
+  const male1=p=>{const w=pfad(p);if(gemalt.fuellung){stift.fillStyle=gemalt.fuellung(p);stift.fill(w,'evenodd')}stift.stroke(w)};
+  const volk=gemalt.f.filter(p=>p.properties.volk);
+  if(volk.length){stift.save();stift.setLineDash([10*zoom+3,8*zoom+3]);stift.strokeStyle='rgba(255,255,255,.3)';volk.forEach(male1);stift.restore();
+   stift.fillStyle=LAND;for(const p of gemalt.f)if(!p.properties.volk)stift.fill(pfad(p),'evenodd')}
+  for(const p of gemalt.f)if(!p.properties.volk)male1(p);
   stift.globalCompositeOperation='destination-over';stift.fillStyle=MEER;stift.fillRect(0,0,B,H);
   stift.globalCompositeOperation='source-over';
   if(ziel.textur){ziel.textur.needsUpdate=true;globe.globeMaterial().map=ziel.textur}
@@ -483,6 +490,16 @@ function zeigeReligion(e,j){
  $('relFarben').innerHTML=da.map(x=>`<span style="--f:${RELIGION[x][0]}">${c?t('mehrheit'):relName(x)}</span>`).join('')+(c?`<span style="--f:${relTon(c,.4)}">${t('verbreitet')}</span>`:'')+`<small>${t('relHinweis')}</small>`;
  $('stand').textContent=`${t('rel')}: ${fmt(j)}`;
 }
+// Völker und Kulturen, wo es kein Reich gab (voelker.py): der letzte Stand, der nicht nach dem Jahr liegt. Fehlen sie, geht es ohne
+const volksFarbe=(n,a)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsla(${h},32%,62%,${a})`};
+async function voelker(j){
+ try{
+  voelkerJahre=voelkerJahre||await holeEinmal('voelker/abschnitte.json');
+  const ab=voelkerJahre.filter(x=>x<=j).pop()??voelkerJahre[0];
+  if(!cache['v'+ab]){const a=await holeEinmal(`voelker/j${ab}.json`);for(const p of a)p.properties.volk=true;cache['v'+ab]=a}
+  return[ab,cache['v'+ab]];
+ }catch{return['',[]]}
+}
 async function grenzen(j){
  const nr=++laden, e=ebene();
  wege(j);klima(j);
@@ -501,15 +518,18 @@ async function grenzen(j){
   jahre=jahre||await holeEinmal('grenzen/abschnitte.json');
   const ab=jahre.filter(x=>x<=j).pop()??jahre[0];
   const alle=cache[ab]||(cache[ab]=await holeEinmal(`grenzen/ab${ab}.json`));
+  const [vab,volk]=await voelker(j);
   if(nr!==laden)return;
   $('stand').textContent=`${t('grenzen')}: ${fmt(j)}`;
-  const f=alle.filter(p=>p.properties.v<=j&&j<=p.properties.b), stand=`${ab}:${f.map(p=>alle.indexOf(p))}`;
-  setzeGebiete(f,stand+L);
+  const f=alle.filter(p=>p.properties.v<=j&&j<=p.properties.b), stand=`${ab}:${vab}:${f.map(p=>alle.indexOf(p))}`;
+  // Große Gebiete zuerst, damit kleine darauf sichtbar bleiben; die Völker liegen darunter
+  f.sort((a,b)=>b.properties.a-a.properties.a);
+  const beide=volk.concat(f);
+  setzeGebiete(beide,stand+L);
   if(karte===stand)return malt; karte=stand;
   const titel=p=>L=='de'&&p.d||reich(p.n);
-  // Große Gebiete zuerst, damit kleine darauf sichtbar bleiben
-  return karteZeigen(f.sort((a,b)=>b.properties.a-a.properties.a),p=>farbe(p.properties.s,.6),'rgba(255,255,255,.55)',
-   p=>`<b>${sicher(titel(p.properties))}</b>${p.properties.s!==p.properties.n?`<br>${sicher(reich(p.properties.s))}`:''}`);
+  return karteZeigen(beide,p=>p.properties.volk?volksFarbe(p.properties.n,.42):farbe(p.properties.s,.6),'rgba(255,255,255,.55)',
+   p=>`<b>${sicher(titel(p.properties))}</b>${p.properties.volk?`<br>${t('volk')}`:p.properties.s!==p.properties.n?`<br>${sicher(reich(p.properties.s))}`:''}`);
  }catch(e){
   // abgeschaltet, ohne Netz oder als lokale Datei: heutige Grenzen
   if(nr!==laden)return; karte=null; $('stand').textContent=`${t('grenzen')}: ${t('heute')}`;
@@ -524,12 +544,17 @@ const gebietName=p=>{const e=p.properties;return e.n?L=='de'&&e.d||reich(e.n):e[
 function setzeGebiete(f,stand){
  if(modus!='laender'||stand===gebieteStand&&$('inhalt').firstElementChild?.gebiet)return;
  gebieteStand=stand;const nach=new Map();
- for(const p of f){const n=gebietName(p), a=p.properties.a??kastenGrad(p), da=nach.get(n);if(!da||a>da.a)nach.set(n,{n,p,a})}
- gebiete=[...nach.values()].sort((x,y)=>y.a-x.a);neuZeichnen=true;
- $('laenderTitel').textContent=`${t('mLaender')} (${gebiete.length.toLocaleString(L)})`;
- $('inhalt').replaceChildren(...gebiete.slice().sort((x,y)=>x.n.localeCompare(y.n,L)).map(o=>{
+ for(const p of f){const n=gebietName(p), a=p.properties.a??kastenGrad(p), volk=!!p.properties.volk, da=nach.get(n);if(!da||da.volk&&!volk||da.volk===volk&&a>da.a)nach.set(n,{n,p,a,volk})}
+ // Reiche vor Völkern: in dieser Reihenfolge bekommen die Namen ihren Platz
+ gebiete=[...nach.values()].sort((x,y)=>x.volk-y.volk||y.a-x.a);neuZeichnen=true;
+ $('laenderTitel').textContent=`${t('mLaender')} (${gebiete.filter(o=>!o.volk).length.toLocaleString(L)})`;
+ const eintraege=gebiete.slice().sort((x,y)=>x.volk-y.volk||x.n.localeCompare(y.n,L)).map(o=>{
   const b=document.createElement('button');b.className='eintrag';b.style.setProperty('--f',farbe(o.p.properties.s||o.n,1));
-  b.innerHTML=`<i></i><span>${sicher(o.n)}</span>`;b.gebiet=o.n;b.setAttribute('aria-current',o.n===gewaehltesLand);b.onclick=()=>zeigeGebiet(o);return b}));
+  if(o.volk){b.classList.add('volk');b.style.setProperty('--f',volksFarbe(o.p.properties.n,1))}
+  b.innerHTML=`<i></i><span>${sicher(o.n)}</span>`;b.gebiet=o.n;b.setAttribute('aria-current',o.n===gewaehltesLand);b.onclick=()=>zeigeGebiet(o);return b});
+ const erstes=gebiete.filter(o=>!o.volk).length;
+ if(erstes<gebiete.length){const h=document.createElement('h3');h.className='zwischen';h.textContent=`${t('voelker')} (${(gebiete.length-erstes).toLocaleString(L)})`;eintraege.splice(erstes,0,h)}
+ $('inhalt').replaceChildren(...eintraege);
 }
 // Ungefähre Fläche in Quadratgrad für die heutigen Länder, die keine mitbringen
 function kastenGrad(p){const q=platz(p);return q.r*q.r*FORM*4}
@@ -930,7 +955,10 @@ function zeichneNamen(g){
  g.save();g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='600 12px system-ui,-apple-system,"Segoe UI",sans-serif';
  for(const e of wahl?[wahl,...gebiete.filter(x=>x!==wahl)]:gebiete){
   const immer=e===wahl;if(!immer&&Math.sqrt(e.a)*jeGrad<14)continue;
-  const q=platz(e.p), c=globe.getCoords(q.lat,q.lon), l=Math.hypot(c.x,c.y,c.z);
+  const q=platz(e.p);
+  // Liegt an der Stelle eines Volksnamens inzwischen ein Reich, bleibt der Name weg
+  if(e.volk&&!immer){const p=gebietBei(q.lat,q.lon);if(p&&!p.properties.volk)continue}
+  const c=globe.getCoords(q.lat,q.lon), l=Math.hypot(c.x,c.y,c.z);
   const schraeg=((o.x-c.x)*c.x+(o.y-c.y)*c.y+(o.z-c.z)*c.z)/(l*Math.hypot(o.x-c.x,o.y-c.y,o.z-c.z));
   if(schraeg<.3)continue;
   const m=globe.getScreenCoords(q.lat,q.lon,.004);if(m.x<0||m.y<0||m.x>w||m.y>h)continue;
@@ -945,7 +973,7 @@ function zeichneNamen(g){
   const hh=zeilen.length*14, k={x:m.x-breit/2-3,y:m.y-hh/2,w:breit+6,h:hh};
   if(!immer&&belegt.some(a=>k.x<a.x+a.w&&a.x<k.x+k.w&&k.y<a.y+a.h&&a.y<k.y+k.h))continue;
   belegt.push(k);
-  zeilen.forEach((z,i)=>{const y=m.y+(i-(zeilen.length-1)/2)*14;g.lineWidth=3;g.strokeStyle='rgba(7,11,20,.8)';g.strokeText(z,m.x,y);g.fillStyle='#fff';g.fillText(z,m.x,y)});
+  zeilen.forEach((z,i)=>{const y=m.y+(i-(zeilen.length-1)/2)*14;g.lineWidth=3;g.strokeStyle='rgba(7,11,20,.8)';g.strokeText(z,m.x,y);g.fillStyle=e.volk?'#c6cfe2':'#fff';g.fillText(z,m.x,y)});
  }
  g.restore();
 }
@@ -1584,7 +1612,7 @@ new ResizeObserver(()=>{masse();ruecke()}).observe(document.querySelector('foote
 addEventListener('hashchange',ausLink);ausLink();anSeite('bereit');
 // Von einer anderen Seite ohne Ereignis geöffnet: alles für den Betrieb ohne Netz holen und melden, wie viel schon da ist
 if(DRIN&&!location.hash&&'caches' in window)setTimeout(async()=>{try{
- const alle=['./','schlachten/alle.json','schlachten/ausgang.json','grenzen/abschnitte.json',...(await hole('grenzen/abschnitte.json')).map(j=>`grenzen/ab${j}.json`)],c=await caches.open('chronoglobe-1');let n=0;
- for(const a of alle){const p=new URL(a,location.href).pathname;if(!await c.match(p)){const r=await fetch(a);if(!r.ok)throw 0;await c.put(p,r)}anSeite('offline',{fertig:++n,gesamt:alle.length})}
+ const alle=['schlachten/alle.json','schlachten/ausgang.json','grenzen/abschnitte.json',...(await hole('grenzen/abschnitte.json')).map(j=>`grenzen/ab${j}.json`),'voelker/abschnitte.json',...(await hole('voelker/abschnitte.json')).map(j=>`voelker/j${j}.json`)],c=await caches.open('chronoglobe-daten');let n=0;
+ for(const a of alle){const u=new URL(mitStand(a),location.href).href;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}anSeite('offline',{fertig:++n,gesamt:alle.length})}
 }catch{anSeite('offline',{fehler:true})}},4000);
 </script></body></html>

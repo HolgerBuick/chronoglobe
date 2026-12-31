@@ -36,6 +36,17 @@ Bildschirmauflösung (`src/app.html`, „Nahbild“), so bleiben Küsten und Gre
 Die Daten sind vereinfacht; Kleinststaaten, die dabei wegfallen, ergänzt `zwerge.py` aus Natural Earth 1:10 Mio (Jahre von Hand gesetzt). Deutsche Namen kommen aus OpenHistoricalMap, Wikidata und `src/reiche_de.json`.
 Neu erzeugen: `npm ci && pip install osmium shapely && python3 grenzen.py`.
 
+## Völker und Kulturen
+
+Wo die Grenzdaten kein Reich kennen, zeigt `voelker/` Völker und Kulturen, blass und gestrichelt, nur ungefähr und nur zu einzelnen Ständen
+(der letzte, der nicht nach dem Jahr liegt). Quelle: [historical-basemaps](https://github.com/aourednik/historical-basemaps), **GPL-3.0**; das gilt auch für die Dateien in `voelker/`.
+Neu erzeugen: `python3 voelker.py` (nach `grenzen.py`). Deutsche Namen: `src/voelker_de.json`.
+
+## Speicher auf dem Gerät
+
+Datendateien (`punkte/`, `ebenen/`, `grenzen/`, `voelker/`, `schlachten/`) holt die App einmal und behält sie (`sw.js`).
+`build.py` schreibt den Stand jeder Datei in `index.html`; nur eine geänderte wird neu geholt. **Nach jeder Änderung an Datendateien deshalb `python3 build.py` laufen lassen**, sonst bleibt auf den Geräten der alte Stand.
+
 ## Sprachen
 
 Deutsch und Englisch, umschaltbar in der App oder per `?lang=en`. Englische Texte: `src/ereignisse_en.csv`.
