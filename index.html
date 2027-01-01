@@ -746,7 +746,7 @@ function waehleGebiet(n){
 function zeigeGebiet(o){
  gewaehltesLand=null;waehleGebiet(o.n);const q=platz(o.p);if(schmal())listeSchliessen();
  globe.pointOfView({lat:q.lat,lng:q.lon,altitude:Math.max(HOEHE[0],Math.min(2,q.r/25/gradJePixel(1),Math.sqrt(o.a)/25+.05))},900);
- if(o.volk)zeigeVolk(o.p);
+ if(o.volk){zeigeVolk(o.p);ueberFenster(document.querySelector('aside'))}
 }
 function neuLaender(){
  const j=jetztJahr();mitte={j};
@@ -946,7 +946,6 @@ function zoomen(faktor,x,y){
  const v=globe.pointOfView(), laeuft=zoomZiel!==null;
  zoomZiel=Math.max(HOEHE[0],Math.min(HOEHE[1],(zoomZiel??v.altitude)*faktor));
  const o=x===undefined?null:globe.toGlobeCoords(x,y);zoomAnker=o?{x,y,lat:o.lat,lng:o.lng}:null;
- halt=null;
  if(!laeuft){zoomZeit=performance.now();requestAnimationFrame(zoomSchritt)}
 }
 $('globe').addEventListener('wheel',e=>{
@@ -1245,7 +1244,6 @@ function angetippt(x,y,finger){
  const o=globe.toGlobeCoords(x,y);
  if(o){
   // Was man hier antippt, hat man vor sich: Die Kugel bleibt stehen (VERTRAG.md in der Konsole). Nur die anderen Apps rücken es in die Mitte.
-  halt={x,y};
   const nimm=m=>{if(m.alle.length>1)return stapelZeigen(m);stapelZu();zeige(m.d,true);melde(m.d)};
   let m=markeBei(x,y,finger?6:2);if(m)return nimm(m);
   const f=linieBei(x,y,finger?20:9);if(f){stapelZu();return zeigeZug(f)}
@@ -1274,28 +1272,19 @@ $('auf').onclick=()=>{const auf=!document.body.classList.contains('auf');klappe(
   const r=$('globe').querySelector('canvas').getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(!bald){bald=true;requestAnimationFrame(zeigen)}});
  $('globe').addEventListener('pointerleave',()=>{$('tipp').hidden=true;marken(null)});
 }$('gebiet').onclick=()=>waehle(null);
-// Den Globus in die freie Fläche rücken. Nach einem Tipp auf die Kugel (halt: seine Stelle) bleibt sie,
-// außer das Fenster läge auf der Stelle: dann nur so weit, dass man sie wieder sieht.
-let halt=null;
-addEventListener('pointerdown',e=>{if(!e.target.closest('#globe'))halt=null},true);
-addEventListener('keydown',()=>halt=null,true);
+// Wo der Globus steht, hängt nur vom Bildschirm ab, nicht von offenen Fenstern: Beim Antippen bleibt er stehen, beim Auf- und Zumachen
+// rutscht nichts. Nur was von außen gewählt wird (Liste, Suche, Link) und unter dem Fenster läge, rückt darüber und bleibt dann dort.
+let grund=null, fussHoehe=0, kopfHoehe=0;
+const oben=()=>$('globe').offsetTop?0:60;   // was die Knöpfe oben von der Kugel verdecken (nichts, wenn sie ihre eigene Leiste haben)
+const versatz=()=>fussHoehe=document.querySelector('footer').offsetHeight||fussHoehe;   // in niedrigen Rahmen blendet ein Fenster die Zeitleiste aus
 function ruecke(){
- const e=document.querySelector('aside'), a=e.hidden?$('stapel'):e, auf=!a.hidden, f=document.querySelector('footer').offsetHeight;
- document.body.classList.toggle('offen',auf);
- if(halt){
-  if(!auf)return;
-  const g=$('globe').getBoundingClientRect(), q=a.getBoundingClientRect(), x=g.left+halt.x, y=g.top+halt.y;
-  if(x<q.left||x>q.right||y<q.top-20||y>q.bottom)return;
-  const [ox,oy]=globe.globeOffset(), hoch=y-q.top+24;
-  if(schmal()){halt.y-=hoch;globe.globeOffset([ox,oy-hoch])}
-  else{const seit=q.left>g.width/2?q.left-24-x:q.right+24-x;halt.x+=seit;globe.globeOffset([ox+seit,oy])}
-  return;
- }
- const oben=$('globe').offsetTop?0:60;   // was die Knöpfe oben von der Kugel verdecken (nichts, wenn sie ihre eigene Leiste haben)
- globe.globeOffset(schmal()?[0,-(f+(auf?a.offsetHeight:$('seite').offsetHeight)-oben)/2]:[0,-f/2]);
+ document.body.classList.toggle('offen',!document.querySelector('aside').hidden);
+ const f=versatz(), y=schmal()?-(f+(kopfHoehe=$('seiteKopf').offsetHeight||kopfHoehe)-oben())/2:-f/2;
+ if(y!==grund){grund=y;globe.globeOffset([0,y])}
 }
+function ueberFenster(el){if(schmal()&&el.offsetHeight)globe.globeOffset([0,-(versatz()+el.offsetHeight-oben())/2])}
 const groesse=()=>globe.width($('globe').clientWidth).height($('globe').clientHeight);
-addEventListener('resize',()=>{groesse();masse();dichte();ruecke()});
+addEventListener('resize',()=>{grund=null;groesse();masse();dichte();ruecke()});
 const masse=()=>document.documentElement.style.setProperty('--fuss',document.querySelector('footer').offsetHeight+(schmal()?0:20)+'px');
 function eintrag(d,klick){
  const b=document.createElement('button');b.className='eintrag';b.style.setProperty('--f',KATS[d.kat][1]);
@@ -1305,7 +1294,7 @@ function zugEintrag(f){
  const b=document.createElement('button');b.className='eintrag zug';b.style.setProperty('--f',ton2(f));
  b.innerHTML=`<i></i><b>${fmt(f.von)}</b><span>${sicher(f[L])}</span>`;
  b.onclick=()=>{setzeJahr(f.von);const [lat,lng]=f.weg[f.weg.length>>1], breit=Math.max(...f.weg.map(p=>Math.hypot(p[0]-lat,(p[1]-lng)*Math.cos(lat*Math.PI/180))));
-  globe.pointOfView({lat,lng,altitude:Math.min(2.2,Math.max(.6,breit/28))*(schmal()?1.8:1)},900);zeigeZug(f)};
+  globe.pointOfView({lat,lng,altitude:Math.min(2.2,Math.max(.6,breit/28))*(schmal()?1.8:1)},900);zeigeZug(f);ueberFenster(document.querySelector('aside'))};
  b.ding=f;return b;
 }
 function fuelleFakten(d){
@@ -1424,7 +1413,7 @@ function zeige(d,hier){
  $('kasten').href=KASTEN+'#'+kennung(d);
  if(d.kat=='macht'&&!fakten)Promise.all([hole('schlachten/alle.json'),hole('schlachten/ausgang.json').catch(()=>({}))]).then(([a,aus])=>{fakten=new Map(a.map(e=>[e.q,{...e,a:aus[e.q]}]));if(offen===d)fuelleFakten(d)},()=>{});
  $('suchLink').textContent='';
- const a=document.querySelector('aside');a.hidden=false;ganz(false);a.scrollTop=0;ruecke();
+ const a=document.querySelector('aside');a.hidden=false;ganz(false);a.scrollTop=0;ruecke();if(!hier)ueberFenster(a);
 }
 // Der offene Eintrag in der Liste, und Blättern in ihr
 let reihe=[];
@@ -1765,7 +1754,7 @@ $('katWahl').onchange=()=>{kat=$('katWahl').value;art='';stopp();neu();if(!gezei
   if(d){$('zeit').value=reglerVon(d.jahr);neu()}}
  dichte()};
 // Suche über alles
-function springe(d){halt=null;zuEreignissen();if(land&&!land.drin(d))land=null;$('zeit').value=reglerVon(d.jahr);kat='alle';art='';neu();dichte();zeige(d)}
+function springe(d){zuEreignissen();if(land&&!land.drin(d))land=null;$('zeit').value=reglerVon(d.jahr);kat='alle';art='';neu();dichte();zeige(d)}
 // Unter welchen Namen etwas zu finden ist, der angezeigte zuerst; die anderen stehen in den Büchern (regal.py)
 const namen=d=>{const n=d.kurz?[d.de,d.en]:[d.name,d.en.name];if(L!='de')n.reverse();return [...new Set([...n,...d.auch||[],...!d.kurz&&d.en.auch||[]])]};
 let worte=new WeakMap();
