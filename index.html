@@ -1745,7 +1745,6 @@ $('play').onclick=()=>{if(lauf)return stopp();if(jetztJahr()>=STUETZ[STUETZ.leng
   const ab=performance.now(), j=jetztJahr(), ende=STUETZ[STUETZ.length-1][1], k=modus=='karten'?j+1:j+halb(j)+1;
   const n=Math.min(ende,modus=='karten'?k:k+halb(k));
   $('zeit').value=reglerVon(n);if(offen||zug)zumachen();neu();
-  const d=modus=='ereignisse'&&gezeigt.slice().sort((a,b)=>Math.abs(a.jahr-n)-Math.abs(b.jahr-n))[0];if(d)globe.pointOfView({lat:d.lat,lng:d.lon},600);
   await bildFertig;await new Promise(ja=>requestAnimationFrame(()=>requestAnimationFrame(ja)));
   if(!lauf||dies!==reise)return;
   if(n>=ende)return stopp();

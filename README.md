@@ -65,7 +65,7 @@ Drei Bereiche, **Ereignisse**, **Länder** (nur die Reiche des Jahres mit ihren 
 
 ## Zeitabschnitt und Zeitreise
 
-Es gibt nichts einzustellen. Gezeigt wird das gewählte Jahr mit den Jahren davor und danach; wie viele, richtet sich nur nach dem Alter (`halb`): ab 1900 ±2 Jahre, ab 1800 ±5, ab 1500 ±10, ab 500 ±25, ab 500 v. Chr. ±50, davor ±100. Alle Punkte des Abschnitts sind gleich kräftig; was genau ins Jahr fällt, liegt obenauf. Die Zeitreise springt Abschnitt für Abschnitt (alle 1,2 s), die Pfeile gehen Jahr für Jahr.
+Es gibt nichts einzustellen. Gezeigt wird das gewählte Jahr mit den Jahren davor und danach; wie viele, richtet sich nur nach dem Alter (`halb`): ab 1900 ±2 Jahre, ab 1800 ±5, ab 1500 ±10, ab 500 ±25, ab 500 v. Chr. ±50, davor ±100. Alle Punkte des Abschnitts sind gleich kräftig; was genau ins Jahr fällt, liegt obenauf. Die Zeitreise springt Abschnitt für Abschnitt (alle 1,2 s) und lässt den Globus, wo er steht: drehen und zoomen bleibt Sache des Betrachters. Die Pfeile gehen Jahr für Jahr.
 
 Während der Globus gedreht oder gezoomt wird, wird nichts neu gemalt (`kugelBewegt`); Grenzen und Nahbild kommen nach, sobald er ruht.
 
