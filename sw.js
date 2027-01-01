@@ -1,6 +1,6 @@
 // Seite und Programm: Netz zuerst, damit neue Stände sofort ankommen; ohne Netz aus dem Speicher.
 // Datendateien (Adresse mit ?v=Stand): vom Gerät, aus dem Netz nur, wenn es diesen Stand noch nicht gibt.
-const C='chronoglobe-25', D='chronoglobe-daten', DATEIEN=['./','/baukasten/aussehen.js','/baukasten/stand.js','/baukasten/menue.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+const C='chronoglobe-26', D='chronoglobe-daten', DATEIEN=['./','/baukasten/aussehen.js','/baukasten/stand.js','/baukasten/menue.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(DATEIEN)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('chronoglobe-')&&n!==C&&n!==D).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 async function datei(e,u){
