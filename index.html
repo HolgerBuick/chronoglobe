@@ -110,6 +110,9 @@ aside h2{margin:8px 0 0;font-size:21px;line-height:1.25;text-wrap:balance}
 #fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}#fakten:empty{display:none}#fakten div{background:var(--knopf);border-radius:8px;padding:8px 10px}#fakten .ganz{grid-column:1/-1}#fakten small{display:block;color:var(--leise);font-size:11px}#fakten .klein{background:none;padding:0 2px;font-size:11px;color:var(--leise)}
 .karten{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kachel{position:relative;display:flex;align-items:flex-end;padding:0;height:100px;overflow:hidden;text-align:left;background:linear-gradient(135deg,color-mix(in srgb,var(--f) 30%,var(--tafel)),var(--tafel))}.kachel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}.kachel span{position:relative;width:100%;padding:24px 9px 7px;font-size:12px;line-height:1.3;font-weight:600;color:#fff;background:linear-gradient(#0000,#070b14e0 60%)}.kachel small{display:block;font-weight:400;opacity:.8}
 #mehrDazu h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--leise);margin:16px 0 6px}
+/* Nichts zu erzählen (Volk ohne Artikel, in dem Gebiet kein Ereignis): nur eine kleine Karte, das ✕ neben dem Namen */
+aside.leer .kopf{position:absolute;right:0;top:0;margin:0;padding:10px 12px;background:none;border:0}aside.leer #buehne figcaption{padding-right:64px;min-height:44px}
+@media(min-width:900px){aside.leer{bottom:auto;max-height:calc(100% - 60px - var(--fuss));border-bottom:1px solid var(--rand);border-radius:0 0 14px 0}}
 #mehrInfo,#auszugKurz{display:none}aside:is(.zug,.volk) :is(#davor,#danach,#teilenEreignis){display:none}.drin :is(#lernen,#kasten){display:none!important}
 
 /* Marken auf dem Globus (eigene Fläche darüber) und die Liste dessen, was unter einer Marke liegt */
@@ -167,6 +170,7 @@ body:not(.drin) #globe{top:calc(61px + env(safe-area-inset-top))}
 .drin.offen footer,.drin:has(aside.ganz) header{display:none}.drin aside{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-height:calc(100% - 12px);padding:0 12px 8px;border:1px solid var(--rand);border-radius:12px}
 .drin #mehrInfo{display:block}.drin #zu{margin-left:0!important}.drin .kopf{float:right;position:relative;margin:6px -4px 0 8px;padding:0;background:none;border:0}
 .drin aside:not(.ganz)>*:not(.kopf,#buehne),.drin aside:not(.ganz) #bild{display:none!important}.drin #buehne{margin:0 -12px}.drin aside:not(.ganz) h2{font-size:16px;margin:2px 0 0}.drin aside:not(.ganz) #info span:nth-child(n+3){display:none}
+.drin aside.leer #mehrInfo{display:none}.drin aside.leer .kopf{padding:6px 8px;margin:0}
 .drin aside.ganz .kopf{float:none;display:flex;justify-content:flex-end;position:sticky;margin:0 -12px;padding:6px 8px;background:var(--tafel)}}
 </style></head><body>
 <div id="globe"></div>
@@ -1352,12 +1356,12 @@ async function wikipedia(d){
 // Fenster zu einem Volk oder einer Kultur: Einleitung und Bild direkt von Wikipedia (Artikel je Name: src/voelker_wiki.json),
 // dazu was in dieser Zeit in dem Gebiet geschah
 let volkOffen=null;
-const volkWeg=()=>{volkOffen=null;document.querySelector('aside').classList.remove('volk')};
+const volkWeg=()=>{volkOffen=null;document.querySelector('aside').classList.remove('volk','leer')};
 async function zeigeVolk(p){
  stopp(); const war=offen; offen=null; zug=null; volkOffen=p; $('menue').hidden=true; stapelZu(); if(schmal())listeSchliessen();
  if(war){adresse();$('kasten').href=KASTEN}
  const a=document.querySelector('aside'), n=p.properties.n, name=L=='de'&&p.properties.d||reich(n), j=jahrVon(+$('zeit').value);
- a.style.setProperty('--f',volksFarbe(n,1));a.classList.remove('zug');a.classList.add('volk');
+ a.style.setProperty('--f',volksFarbe(n,1));a.classList.remove('zug','leer');a.classList.add('volk');
  $('titel').textContent=name;$('info').innerHTML=`<span>${sicher(t('volkArt'))}</span><span>${sicher(fmt(j))}</span>`;
  for(const i of ['text','fakten','auszug','cc','suchLink'])$(i).textContent='';
  bildWeg();$('lernen').hidden=true;$('mehrDazu').replaceChildren();neuZeichnen=true;
@@ -1378,6 +1382,7 @@ async function zeigeVolk(p){
  const drin=flaeche(p.geometry), spanne=j>1500?50:j>500?150:400;
  const hier=DATEN.concat(daten).filter(x=>x.kat!='kunst'&&Math.abs(x.jahr-j)<=spanne&&drin(x)).sort((x,y)=>(y.n||200)-(x.n||200)).slice(0,8).sort((x,y)=>x.jahr-y.jahr);
  if(hier.length){const h=document.createElement('h3');h.textContent=t('volkHier');const g=document.createElement('div');g.className='karten';g.append(...hier.map(kachel));$('mehrDazu').append(h,g)}
+ a.classList.toggle('leer',!titel&&!hier.length);
  ruecke();
 }
 // Jeder Eintrag hat eine Kennung für die anderen Apps: in einem Lernpaket dessen eigene, sonst chronoglobe/ und das, was hier hinter dem # steht.
