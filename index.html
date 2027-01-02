@@ -4,6 +4,7 @@
 <script src="/baukasten/aussehen.js"></script>
 <script src="/baukasten/stand.js" data-app="globus"></script>
 <script src="/baukasten/menue.js"></script>
+<script src="/baukasten/drehen.js"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="Chrono-Globe"><meta property="og:description" content="Weltgeschichte auf dem Globus."><meta property="og:image" content="https://holgerbuick.github.io/chronoglobe/icon-512.png">
 <style>
@@ -746,7 +747,7 @@ function waehleGebiet(n){
 // Aus der Liste: hinfahren, so nah, dass der Name in das Land passt
 function zeigeGebiet(o){
  const q=platz(o.p);if(schmal())listeSchliessen();
- globe.pointOfView({lat:q.lat,lng:q.lon,altitude:Math.max(HOEHE[0],Math.min(2,q.r/25/gradJePixel(1),Math.sqrt(o.a)/25+.05))},900);
+ fahre({lat:q.lat,lng:q.lon,altitude:Math.max(HOEHE[0],Math.min(2,q.r/25/gradJePixel(1),Math.sqrt(o.a)/25+.05))},900);
  zeigeGebietFenster(o.p);ueberFenster(document.querySelector('aside'));
 }
 function neuLaender(){
@@ -923,6 +924,10 @@ globe.onGlobeReady(async()=>{
  nahBauen();
 });
 globe.pointOfView({lat:40,lng:20,altitude:2});
+// Drehen wie in allen Apps (drehen.js). Die Kugel folgt dem Finger: je näher, desto feiner
+const drehen=hbDrehen.kamera(globe.controls(),{je:()=>Math.min(hbDrehen.JE,globe.pointOfView().altitude*2*Math.tan(globe.camera().fov*Math.PI/360)/globe.height())});
+// Fahrt von außen (Liste, Suche, Link, „Ganze Erde“): Norden kommt dabei wieder nach oben
+function fahre(ziel,ms){drehen.aufrecht(ms);globe.pointOfView(ziel,ms)}
 addEventListener('resize',()=>{nahNr++;nahPlanen()});
 // ---------- Zoomen ----------
 // Mausrad und Trackpad selbst auswerten: Die Bibliothek bremst, je näher man kommt. Hier zählt jede Raste gleich viel,
@@ -940,7 +945,7 @@ function zoomSchritt(jetzt){
  const a=zoomAnker;
  if(a&&grad(a.lat,a.lng,v.lat,v.lng)<55)for(let i=0;i<3;i++){
   const o=globe.toGlobeCoords(a.x,a.y);if(!o)break;
-  w.lat=Math.max(-85,Math.min(85,w.lat+a.lat-o.lat));w.lng+=((a.lng-o.lng+540)%360)-180;setze(w)}
+  w.lat=Math.max(-89.9,Math.min(89.9,w.lat+a.lat-o.lat));w.lng+=((a.lng-o.lng+540)%360)-180;setze(w)}
  if(fertig)zoomZiel=null;else requestAnimationFrame(zoomSchritt);
 }
 function zoomen(faktor,x,y){
@@ -960,7 +965,7 @@ $('globe').addEventListener('pointerdown',()=>zoomZiel=null,true);
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
  if(e.key=='+'||e.key=='=')zoomen(1/1.5);else if(e.key=='-')zoomen(1.5)});
 $('naeher').onclick=()=>zoomen(1/1.6);$('weiter').onclick=()=>zoomen(1.6);
-$('ganzeErde').onclick=()=>{zoomZiel=null;globe.pointOfView({lat:globe.pointOfView().lat*.3,lng:globe.pointOfView().lng,altitude:schmal()?3.2:2},700)};
+$('ganzeErde').onclick=()=>{zoomZiel=null;fahre({lat:globe.pointOfView().lat*.3,lng:globe.pointOfView().lng,altitude:schmal()?3.2:2},700)};
 for(const [i,de,en] of [['naeher','Vergrößern (+)','Zoom in (+)'],['weiter','Verkleinern (−)','Zoom out (−)'],['ganzeErde','Ganze Erde','Whole globe']]){
  const x=L=='en'?en:de;$(i).title=x;$(i).setAttribute('aria-label',x)}
 // ---------- Marken ----------
@@ -1206,7 +1211,7 @@ function stapelZeigen(b){
  // Näher heran nur, wenn sich die Stelle dabei auflöst
  let weit=0;for(const d of b.alle)weit=Math.max(weit,grad(d.lat,d.lon,b.d.lat,b.d.lon));
  const nah=$('stapelNah');nah.hidden=!(weit>.15&&globe.pointOfView().altitude>.12);nah.textContent=L=='de'?'Näher heran':'Zoom in';
- nah.onclick=()=>{const v=globe.pointOfView(), ziel=Math.max(.1,Math.min(v.altitude*.45,weit/25));stapelZu();globe.pointOfView({lat:b.d.lat,lng:b.d.lon,altitude:ziel},900)};
+ nah.onclick=()=>{const v=globe.pointOfView(), ziel=Math.max(.1,Math.min(v.altitude*.45,weit/25));stapelZu();fahre({lat:b.d.lat,lng:b.d.lon,altitude:ziel},900)};
  $('stapelZu').setAttribute('aria-label',L=='de'?'Schließen':'Close');
  $('stapel').hidden=false;$('stapelFilter').scrollLeft=0;ruecke();
 }
@@ -1298,7 +1303,7 @@ function zugEintrag(f){
  const b=document.createElement('button');b.className='eintrag zug';b.style.setProperty('--f',ton2(f));
  b.innerHTML=`<i></i><b>${fmt(f.von)}</b><span>${sicher(f[L])}</span>`;
  b.onclick=()=>{setzeJahr(f.von);const [lat,lng]=f.weg[f.weg.length>>1], breit=Math.max(...f.weg.map(p=>Math.hypot(p[0]-lat,(p[1]-lng)*Math.cos(lat*Math.PI/180))));
-  globe.pointOfView({lat,lng,altitude:Math.min(2.2,Math.max(.6,breit/28))*(schmal()?1.8:1)},900);zeigeZug(f);ueberFenster(document.querySelector('aside'))};
+  fahre({lat,lng,altitude:Math.min(2.2,Math.max(.6,breit/28))*(schmal()?1.8:1)},900);zeigeZug(f);ueberFenster(document.querySelector('aside'))};
  b.ding=f;return b;
 }
 function fuelleFakten(d){
@@ -1410,7 +1415,7 @@ function zeigeZug(f){
 function zeige(d,hier){
  volkWeg();
  if(zug){zug=null;document.querySelector('aside').classList.remove('zug');neuZeichnen=true}
- stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; listeSchliessen(); if(!hier)globe.pointOfView({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
+ stopp(); grenzen(d.jahr); offen=d; history.replaceState(null,'','#'+raute(d)); $('menue').hidden=true; listeSchliessen(); if(!hier)fahre({lat:d.lat,lng:d.lon,altitude:Math.min(globe.pointOfView().altitude,1.4)},900);
  document.querySelector('aside').style.setProperty('--f',KATS[d.kat][1]);$('titel').textContent=feld(d,'name'); $('info').innerHTML=[fmt(d.jahr),katName(d.kat),feld(d,'thema')].map(x=>`<span>${sicher(x)}</span>`).join(''); $('text').textContent=feld(d,'text')||'';
  $('jahr').textContent=fmt(d.jahr);$('epoche').textContent=epoche(d.jahr);
  neuZeichnen=true;fuelleFakten(d);wikipedia(d);verwandt(d);markiere();
@@ -1552,7 +1557,7 @@ function zeigeLand(iso){
  if(dazu&&kwahl.length>=HOECHSTENS)return waehleLand(iso);
  if(f){const g=f.geometry;let beste=null,max=0;
   for(const poly of g.type=='Polygon'?[g.coordinates]:g.coordinates){let a=180,b=90,c=-180,d=-90;for(const [x,y] of poly[0]){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}const gr=(c-a)*(d-b);if(gr>max){max=gr;beste={lat:(b+d)/2,lng:(a+c)/2}}}
-  if(beste)globe.pointOfView({...beste,altitude:globe.pointOfView().altitude},900)}
+  if(beste)fahre({...beste,altitude:globe.pointOfView().altitude},900)}
  waehleLand(iso);
 }
 const fuell=(k,o)=>t(k).replace(/\{(\w)\}/g,(_,x)=>o[x]);
